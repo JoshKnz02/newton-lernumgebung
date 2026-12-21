@@ -59,12 +59,13 @@ Leitfrage, Motivation über das Medikamentenbeispiel (warum man ein Näherungsve
 
 Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Handreichung gedacht. In der Lernumgebung erscheinen sie nicht.
 
-**Vorwissen-Check:** drei kurze Aufgaben (Tangentensteigung, Schnittpunkt einer Geraden mit der x-Achse, Tangente aufstellen). Wer hängt, bekommt genau dazu eine kurze Auffrischung. Wer sicher ist, überspringt sie.
+**Vorwissen-Check:** drei kurze Aufgaben (Tangentensteigung, Schnittpunkt einer Geraden mit der x-Achse, Tangente aufstellen). Wer hängt, bekommt genau dazu eine kurze Auffrischung. Wer sicher ist, überspringt sie. **Umgesetzt als Schritt 2 von Station 2**, also direkt bevor die Tangente gebraucht wird, nicht schon auf der Startseite.
 
 ### Station 1 – Eine Gleichung, die sich wehrt (ca. 15 min)
 - **Auftrag:** Am Graphen von c schätzen, wann die Wirkung endet, dann eine Umformung versuchen.
 - **Sortieraufgabe:** Welche Gleichung ist mit welchem bekannten Verfahren lösbar, welche mit keinem?
 - **Sicherung:** exakte Lösung und Näherungslösung unterscheiden.
+- **Umsetzung (4 Schritte):** Schätzen (Ende der Wirkung am Graphen ablesen) · Umformen (geführte Umformungskette, die im Kreis läuft, dann Frage nach dem Grund) · Sortieren (5 Gleichungen, 4 Verfahren) · Merken (Merkkasten exakt/Näherung, kleine Prüfaufgabe).
 
 ### Station 2 – Topfschlagen (ca. 20 min)
 - **Runde 1:** Der Graph ist verdeckt. Man tippt x-Werte und erfährt nur f(x). Aus dem Vorzeichenwechsel entsteht die Intervallhalbierung.
@@ -72,6 +73,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Frage:** Wie nutzt du die neue Information für den nächsten Tipp?
 - **Ziel:** Die Tangentenidee wird möglichst selbst gefunden, bei Bedarf mit Hilfen.
 - **Sicherungspunkt:** Danach wird die Idee für alle vollständig erklärt.
+- **Umsetzung (4 Schritte):** Suchen (verdeckter Graph von f(t) = c(t) − 5 auf 2 bis 12 h, „Blutproben“, Ziel 0,1 h mit höchstens 8 Proben) · Tangenten-Check (Vorwissen) · Tangente nutzen (gleiches Spiel mit Tangentenstück, Ziel |f(t)| < 0,02 mit höchstens 4 Proben, dann Frage nach der Strategie) · Merken (Idee des Verfahrens, Bildfolge über drei Newton-Schritte ab t₀ = 8).
 
 ### Station 3 – Der Tangente folgen (ca. 30 min)
 - **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.

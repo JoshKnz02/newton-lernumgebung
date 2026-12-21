@@ -16,4 +16,4 @@ Digitale Lernumgebung zum Newton-Verfahren für das Selbststudium im Leistungsfa
 
 ## Stand
 
-Prototyp: Station 3 ist ausgearbeitet, die übrigen Stationen sind als Platzhalter angelegt.
+In Arbeit: Die Stationen 1 bis 3 sind ausgearbeitet, die Stationen 4 bis 7 sind als Platzhalter angelegt.
