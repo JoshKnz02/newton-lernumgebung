@@ -546,7 +546,7 @@ const S1=[
    <button class="btn" id="c14" style="margin-top:12px">Prüfen</button><div class="fb" id="fb14" role="status" hidden></div></div>`,
  hilfe:null,auto:true,heft:0,
  fund:'Du weißt, warum man Näherungsverfahren braucht: Viele Gleichungen lassen sich nicht exakt lösen. Der Merkkasten liegt jetzt in deinem Merkheft.',
- next:'In Station 2 suchst du das Ende der Wirkung, ohne den Graphen zu sehen.',btn:'Weiter: Station 2, Suchen'}
+ next:'Die Wirkschwelle ist nicht bei allen Menschen gleich. In Station 2 suchst du das Ende der Wirkung für andere Patienten, ohne den Graphen zu sehen.',btn:'Weiter: Station 2, Suchen'}
 ];
 
 /* ---------- Station 2: Suchen ---------- */
@@ -554,15 +554,15 @@ const SCHRITTE2=['Suchen','Tangenten-Check','Tangente nutzen','Merken'];
 const FT=f_(T).replace(/<mi>f<\/mi>/,'<mi>f</mi>');
 const S2=[
 {titel:'Suchen ohne Graph',
- auftrag:`Stell dir vor, du kennst den Graphen nicht. Du kannst nur Blutproben nehmen. Das Messgerät zeigt zur Zeit t den Wert ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(5))}. Ist er positiv, wirkt das Medikament noch. Ist er negativ, liegt die Konzentration unter der Schwelle. Zwischen 2 und 12 Stunden endet die Wirkung genau einmal. Kreise das Ende auf 0,1 Stunden genau ein. Schaffst du es mit höchstens 8 Proben?`,
+ auftrag:`Die Wirkschwelle hängt vom Menschen ab, zum Beispiel vom Körpergewicht. Bei Frau B. wirkt dasselbe Schmerzmittel schon ab 4 mg pro Liter. Wann endet die Wirkung bei ihr? Den Graphen kennst du diesmal nicht, du kannst nur Blutproben nehmen. Das Messgerät zeigt zur Zeit t den Wert ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(4))}. Ist er positiv, wirkt das Medikament noch. Ist er negativ, liegt die Konzentration unter der Schwelle. Zwischen 2 und 12 Stunden endet die Wirkung genau einmal. Kreise das Ende auf 0,1 Stunden genau ein. Schaffst du es mit höchstens 8 Proben?`,
  html:`<div id="su21"></div>`,
  hilfe:['Was verrät dir eine einzelne Probe? Liegt das Ende der Wirkung davor oder danach?',
    'Merke dir die späteste Probe mit positivem Wert und die früheste mit negativem Wert. Dazwischen liegt das Ende. Wo bringt die nächste Probe am meisten?',
    'Nimm die Probe genau in der Mitte. Am Anfang weißt du nur: Das Ende liegt zwischen 2 und 12 Stunden. Die Mitte ist 7.',
    `<p>Jede Probe in der Mitte halbiert den Bereich, in dem das Ende liegen kann:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th><th>Ende liegt zwischen</th></tr></thead><tbody>
-   ${[[7,'−0,772','2 und 7'],[4.5,'4,486','4,5 und 7'],[5.75,'1,488','5,75 und 7'],[6.375,'0,263','6,375 und 7'],[6.6875,'−0,278','6,375 und 6,6875'],[6.53125,'−0,014','6,375 und 6,53125'],[6.453125,'0,123','6,453125 und 6,53125']].map((z,q)=>`<tr><td>${q+1}</td><td>${de(z[0],6)}</td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div>
-   <p>Nach sieben Proben ist der Bereich schmaler als 0,1 Stunden. Dieses Vorgehen heißt <strong>Intervallhalbierung</strong>. Es funktioniert immer, ist aber langsam: Es nutzt nur das Vorzeichen. Ob ein Wert knapp neben 0 liegt oder weit davon entfernt, spielt keine Rolle.</p>`],
- mini:['Das Ende liegt zwischen 6 und 7 Stunden. Bei welcher Zeit nimmst du die nächste Probe?',6.5,`Die Mitte zwischen 6 und 7 ist ${M(fr(n(6)+o('+')+n(7),n(2))+o('=')+n('6,5'))}. Eine Probe in der Mitte halbiert den Bereich, ganz gleich, wie sie ausfällt.`,null,'Gesucht ist die Mitte zwischen 6 und 7: Addiere beide Zahlen und teile durch 2.'],
+   ${[[7,'0,228','7 und 12'],[9.5,'−2,356','7 und 9,5'],[8.25,'−1,333','7 und 8,25'],[7.625,'−0,631','7 und 7,625'],[7.3125,'−0,222','7 und 7,3125'],[7.15625,'−0,003','7 und 7,15625'],[7.078125,'0,111','7,078125 und 7,15625']].map((z,q)=>`<tr><td>${q+1}</td><td>${de(z[0],6)}</td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div>
+   <p>Nach sieben Proben ist der Bereich schmaler als 0,1 Stunden: Bei Frau B. endet die Wirkung nach etwa 7,1 Stunden. Dieses Vorgehen heißt <strong>Intervallhalbierung</strong>. Es funktioniert immer, ist aber langsam: Es nutzt nur das Vorzeichen. Ob ein Wert knapp neben 0 liegt oder weit davon entfernt, spielt keine Rolle.</p>`],
+ mini:['Das Ende liegt zwischen 7 und 8 Stunden. Bei welcher Zeit nimmst du die nächste Probe?',7.5,`Die Mitte zwischen 7 und 8 ist ${M(fr(n(7)+o('+')+n(8),n(2))+o('=')+n('7,5'))}. Eine Probe in der Mitte halbiert den Bereich, ganz gleich, wie sie ausfällt.`,null,'Gesucht ist die Mitte zwischen 7 und 8: Addiere beide Zahlen und teile durch 2.'],
  fund:'Mit dem Vorzeichen allein kannst du das Ende einkreisen. Halbiert man den Bereich jedes Mal, heißt das Intervallhalbierung. Hier braucht sie sieben Proben.',
  next:'Gleich liefert das Messgerät mehr Information: eine Tangente. Prüfe vorher kurz, ob du Tangenten sicher beherrschst.',btn:'Weiter: Tangenten-Check'},
 {titel:'Kurzer Check: Tangenten',
@@ -575,7 +575,7 @@ const S2=[
  fund:'Du beherrschst die Tangente: Steigung über die Ableitung, Gleichung aufstellen, Schnitt mit der x-Achse.',
  next:'Jetzt zeigt das Messgerät an jeder Probe ein Stück der Tangente. Nutze es für die Suche.',btn:'Weiter: Tangente nutzen'},
 {titel:'Das Messgerät zeigt mehr',
- auftrag:`Das neue Messgerät liefert zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente. Finde das Ende der Wirkung so genau, dass der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben?`,
+ auftrag:`Herr C. braucht eine höhere Konzentration: Bei ihm wirkt das Mittel nur ab 8 mg pro Liter. Das Messgerät zeigt jetzt ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(8))} und liefert zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente. Finde das Ende der Wirkung so genau, dass der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben?`,
  html:`<div id="su23"></div><fieldset id="q23" hidden><legend>Wie wählst du die nächste Probe, um schnell ans Ziel zu kommen?</legend>
    <label class="opt"><input type="radio" name="q23" value="a"> In der Mitte zwischen zwei Proben</label>
    <label class="opt"><input type="radio" name="q23" value="b"> Dort, wo die verlängerte Tangente die t-Achse schneidet</label>
@@ -584,7 +584,7 @@ const S2=[
  hilfe:['Der Graph ist verdeckt. Was verrät dir das Tangentenstück über seinen Verlauf in der Nähe der Probe?',
    'Stell dir vor, der Graph verliefe geradeaus weiter wie das Tangentenstück. Wo träfe er die t-Achse?',
    'Die Tangenten sind jetzt verlängert eingezeichnet. Lies ab, wo die letzte die t-Achse trifft, und nimm dort die nächste Probe.',
-   `<p>Nahe bei der Probe verläuft der Graph fast wie seine Tangente. Die Tangente ist eine Gerade, ihren Schnittpunkt mit der t-Achse kann man leicht bestimmen. Er ist ein guter Kandidat für das Ende der Wirkung.</p><p>Beispiel mit der ersten Probe bei 8 Stunden: f(8) ≈ −2,07, die Steigung ist etwa −1,10. Die Tangente trifft die t-Achse bei ${M(n(8)+o('−')+Q('−2,07','−1,10')+o('≈')+n('6,12'))}. Die nächsten Proben:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>−2,0695</td></tr><tr><td>2</td><td>6,1168</td><td>0,7452</td></tr><tr><td>3</td><td>6,5023</td><td>0,0366</td></tr><tr><td>4</td><td>6,5233</td><td>0,0001</td></tr></tbody></table></div><p>Vier Proben statt sieben, und das Ergebnis ist viel genauer. Die Tangente nutzt nicht nur das Vorzeichen, sondern auch, wie weit der Wert von 0 entfernt ist und wie schnell er sich ändert.</p>`],
+   `<p>Nahe bei der Probe verläuft der Graph fast wie seine Tangente. Die Tangente ist eine Gerade, ihren Schnittpunkt mit der t-Achse kann man leicht bestimmen. Er ist ein guter Kandidat für das Ende der Wirkung.</p><p>Beispiel mit der ersten Probe bei 7 Stunden: f(7) ≈ −3,77, die Steigung ist etwa −1,51. Die Tangente trifft die t-Achse bei ${M(n(7)+o('−')+Q('−3,77','−1,51')+o('≈')+n('4,50'))}. Die nächsten Proben:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th><th>Steigung</th></tr></thead><tbody><tr><td>1</td><td>7</td><td>−3,7724</td><td>−1,5099</td></tr><tr><td>2</td><td>4,5015</td><td>1,4819</td><td>−2,6346</td></tr><tr><td>3</td><td>5,0640</td><td>0,0517</td><td>−2,4359</td></tr><tr><td>4</td><td>5,0852</td><td>0,0001</td><td></td></tr></tbody></table></div><p>Bei Herrn C. endet die Wirkung also nach etwa 5,09 Stunden.</p><p>Vier Proben statt sieben, und das Ergebnis ist viel genauer. Die Tangente nutzt nicht nur das Vorzeichen, sondern auch, wie weit der Wert von 0 entfernt ist und wie schnell er sich ändert.</p>`],
  mini:['Ein Tangentenstück geht durch den Punkt (8 | −2) und hat die Steigung −1. Wo schneidet die verlängerte Tangente die t-Achse?',6,`Bis zur t-Achse fehlen 2 Einheiten nach oben. Die Tangente fällt mit Steigung −1, nach links steigt sie also um 1 pro Einheit. Für 2 Einheiten nach oben braucht man ${M(Q(2,1)+o('=')+n(2))} Einheiten nach links: ${M(n(8)+o('−')+n(2)+o('=')+n(6))}.`,null,'Die Tangente fällt. Geh von (8 | −2) aus nach links: Wie viele Einheiten brauchst du, um 2 Einheiten nach oben bis zur t-Achse zu kommen?'],
  fund:'Der Schnittpunkt der Tangente mit der t-Achse ist ein sehr guter nächster Tipp. Statt sieben Proben reichen hier etwa vier.',
  next:'Halte die Idee fest. In Station 3 machst du daraus eine Rechenvorschrift.',btn:'Weiter: Idee festhalten'},
@@ -907,7 +907,8 @@ $('#c14').addEventListener('click',()=>{const r=['ex','na','ex','na'],w=r.map((_
  f.length?FB(fb,'no','Noch nicht ganz',`<ul style="margin:4px 0 0 20px">${f.map(q=>`<li><strong>Angabe ${q}:</strong> ${TX[q-1]}</li>`).join('')}</ul>`+TIPP('Eine exakte Lösung ist ein Term ohne Rundung. Eine Näherung ist eine gerundete Dezimalzahl oder ein abgelesener Wert.')):FB(fb,'ok','Richtig',`${M('<msqrt><mn>2</mn></msqrt>')} und ${M(fr(LN(n(7)),n(2)))} sind exakt, 1,4142 und 6,5 Stunden sind Näherungen.`+WARUM(`Die ersten beiden sind Terme, die die Zahl genau beschreiben. 1,4142 ist gerundet: 1,4142² = 1,99996, nicht 2. Die 6,5 Stunden wurden am Graphen abgelesen.`))});
 
 /* ---------- Station 2 ---------- */
-function Suche(root,{tang=false}={}){
+function Suche(root,{tang=false,s=5}={}){
+  const f=t=>MED.c(t)-s,fd=MED.d;
   const id=root.id;let P=[],geschafft=false,lang=false;
   root.className='karte erk ws';
   root.innerHTML=`<div class="ws2"><div><div class="plot"></div><p class="zinfo" id="${id}i">Das Ende liegt zwischen 2 und 12 Stunden.</p></div><div class="steuer">
@@ -915,11 +916,11 @@ function Suche(root,{tang=false}={}){
    <p class="werte" style="color:var(--text2)">Du kannst auch in die Zeichnung tippen, um eine Zeit zu wählen.</p>
    <div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>${M(i('f')+kl(T))}</th>${tang?'<th>Steigung</th>':''}</tr></thead><tbody><tr><td colspan="4" style="color:var(--text2)">Noch keine Probe</td></tr></tbody></table></div>
    <button class="btn" id="${id}neu">Neu beginnen</button></div></div><div class="fb" id="${id}fb" role="status" hidden></div>`;
-  const klammer=()=>{let a=2,b=12;P.forEach(t=>{const v=MED.f(t);if(v>0&&t>a)a=t;if(v<0&&t<b)b=t});return[a,b]};
-  const plot=new Plot($('.plot',root),[1.5,12.5,-5.5,10.5],p=>{let s='';
-    if(geschafft)s+=`<g opacity=".35">${p.curve(MED.f)}</g>`;
+  const klammer=()=>{let a=2,b=12;P.forEach(t=>{const v=f(t);if(v>0&&t>a)a=t;if(v<0&&t<b)b=t});return[a,b]};
+  const plot=new Plot($('.plot',root),[1.5,12.5,-s-2,16.2-s],p=>{let s='';
+    if(geschafft)s+=`<g opacity=".35">${p.curve(f)}</g>`;
     const[a,b]=klammer();s+=`<line x1="${p.X(a)}" x2="${p.X(b)}" y1="${p.Y(0)}" y2="${p.Y(0)}" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" opacity=".3"/>`;
-    P.forEach((t,q)=>{const v=MED.f(t),m=MED.d(t),l=q===P.length-1;
+    P.forEach((t,q)=>{const v=f(t),m=fd(t),l=q===P.length-1;
       s+=p.line(t,0,t,v,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"');
       if(tang){const h=.55;s+=p.line(t-h,v-m*h,t+h,v+m*h,'var(--tang)',`style="stroke-width:${l?4:3}" opacity="${l?1:.55}"`);
         if(lang&&Math.abs(m)>1e-6){const z=t-v/m;if(z>1.5&&z<12.5)s+=p.line(t,v,z,0,'var(--tang)',`stroke-dasharray="7 5" opacity="${l?1:.45}"`)+p.dot(z,0,'var(--tang)',5,false)+(l?p.txt(p.X(z),p.Y(0)+(v>0?20:-12),de(z,2),'var(--tang)'):'')}}
@@ -928,17 +929,17 @@ function Suche(root,{tang=false}={}){
   plot.render();
   ziehbar(plot,v=>{$('#'+id+'t').value=de(Math.max(2,Math.min(12,Math.round(v*100)/100)),2)});
   plot.el.style.cursor='crosshair';
-  const tab=()=>{$('tbody',root).innerHTML=P.map((t,q)=>`<tr class="${q===P.length-1?'akt':''}"><td>${q+1}</td><td>${de(t)}</td><td>${de(MED.f(t))}</td>${tang?`<td>${de(MED.d(t))}</td>`:''}</tr>`).join('')};
+  const tab=()=>{$('tbody',root).innerHTML=P.map((t,q)=>`<tr class="${q===P.length-1?'akt':''}"><td>${q+1}</td><td>${de(t)}</td><td>${de(f(t))}</td>${tang?`<td>${de(fd(t))}</td>`:''}</tr>`).join('')};
   const probe=()=>{const v=zahl($('#'+id+'t').value),fb=$('#'+id+'fb');
     if(v===null)return FB(fb,'hm','Noch keine Zeit','Gib eine Zeit zwischen 2 und 12 Stunden ein, zum Beispiel 7.');
     if(v<2||v>12)return FB(fb,'hm','Außerhalb des Zeitraums','Wähle eine Zeit zwischen 2 und 12 Stunden.');
-    const t=Math.round(v*1e4)/1e4,vor=P[P.length-1],y=MED.f(t),[a0,b0]=klammer(),aussen=P.length&&(t<a0||t>b0);P.push(t);tab();plot.render();
+    const t=Math.round(v*1e4)/1e4,vor=P[P.length-1],y=f(t),[a0,b0]=klammer(),aussen=P.length&&(t<a0||t>b0);P.push(t);tab();plot.render();
     const[a,b]=klammer();$('#'+id+'i').textContent=`Das Ende liegt zwischen ${de(a)} und ${de(b)} Stunden.`;
     if(!geschafft&&(tang?Math.abs(y)<.02:b-a<=.1+1e-9)){geschafft=true;plot.render();
       const n=P.length,txt=tang?`Bei ${de(t)} Stunden liegt der Messwert praktisch bei 0.`+(n<=4?WARUM('Nahe bei einer Probe verläuft der Graph fast wie seine Tangente. Deshalb liegt der Schnittpunkt der Tangente mit der t-Achse sehr nah am gesuchten Ende.'):TIPP('Mit der Tangente geht es noch schneller: Nimm jede Probe dort, wo das verlängerte Tangentenstück die t-Achse trifft. Probier es mit „Neu beginnen“.')):`Das Ende liegt zwischen ${de(a)} und ${de(b)} Stunden. Der Graph ist jetzt aufgedeckt.`+(n<=8?WARUM('Jedes Vorzeichen zeigt, auf welcher Seite das Ende liegt. Damit wird der Bereich mit jeder Probe kleiner. Liegt die Probe in der Mitte, halbiert er sich jedes Mal: von 10 Stunden über 5 und 2,5 bis unter 0,1 Stunden.'):TIPP('Mit sieben Proben geht es: Nimm jede Probe genau in der Mitte zwischen der letzten positiven und der letzten negativen Probe. Probier es mit „Neu beginnen“.'));
       FB(fb,'ok',`Geschafft mit ${n} ${n===1?'Probe':'Proben'}`,txt);root.dispatchEvent(new CustomEvent('geschafft',{detail:n}));return}
     let txt=y>0?'Positiv: Die Konzentration liegt noch über der Schwelle. Das Ende kommt später.':'Negativ: Die Konzentration liegt schon unter der Schwelle. Das Ende war früher.';
-    let gefolgt=false;if(tang&&vor!==undefined){const z=vor-MED.f(vor)/MED.d(vor);if(Math.abs(t-z)<.1){gefolgt=true;txt+=' Du bist der Tangente gefolgt.'}}
+    let gefolgt=false;if(tang&&vor!==undefined){const z=vor-f(vor)/fd(vor);if(Math.abs(t-z)<.1){gefolgt=true;txt+=' Du bist der Tangente gefolgt.'}}
     if(aussen)txt+=TIPP(`Das Ende liegt sicher zwischen ${de(a0)} und ${de(b0)} Stunden. Eine Probe außerhalb davon bringt keine neue Information.`);
     else if(!tang&&P.length>=4&&Math.abs(t-(a0+b0)/2)>.15*(b0-a0))txt+=TIPP('Damit der Bereich so schnell wie möglich schrumpft, nimm die nächste Probe genau in der Mitte des markierten Bereichs.');
     else if(tang&&P.length>=3&&!gefolgt)txt+=TIPP('Nimm die nächste Probe dort, wo das verlängerte Tangentenstück der letzten Probe die t-Achse trifft.');
@@ -949,7 +950,7 @@ function Suche(root,{tang=false}={}){
   return root;
 }
 /* Schritt 1: Intervallhalbierung */
-Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
+Suche($('#su21'),{s:4}).addEventListener('geschafft',()=>fertig(21));
 /* Schritt 2: Tangenten-Check */
 {const ok=new Set(),AUF='<br><button class="btn text" data-heftauf style="padding-left:0">Im Merkheft nachlesen: Tangente aufstellen</button>';
  const pr=q=>{const fb=$('#t'+q+'fb');
@@ -963,7 +964,7 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
  $('#s22').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(b)pr(b.dataset.tc)});
 }
 /* Schritt 3: Suche mit Tangente */
-{const su=Suche($('#su23'),{tang:true});
+{const su=Suche($('#su23'),{tang:true,s:8});
  su.addEventListener('probe',e=>{if(e.detail>=2)$('#q23').hidden=false});su.addEventListener('geschafft',()=>{$('#q23').hidden=false});
  $('#h23').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&b.dataset.h==='2')setTimeout(()=>su._lang(b.getAttribute('aria-expanded')==='true'))});
  $('#c23').addEventListener('click',()=>{const v=$('input[name=q23]:checked')?.value,fb=$('#fb23');if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
@@ -971,11 +972,11 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
   else falsch(23,fb,'Noch nicht',v==='a'?'Das ist die Intervallhalbierung aus der ersten Runde. Sie nutzt nur das Vorzeichen, nicht das Tangentenstück.'+TIPP('Stell dir vor, der Graph liefe wie das Tangentenstück geradeaus weiter. Wo würde er die t-Achse treffen?'):'Wie steil das Stück ist, sagt allein nicht, wo f null wird.'+TIPP('Verlängere das Tangentenstück in Gedanken bis zur t-Achse. Wo trifft es sie?'))});
 }
 /* Schritt 4: Bildfolge */
-{let k=0;const B=[8];for(let q=0;q<3;q++)B.push(B[q]-MED.f(B[q])/MED.d(B[q]));
- const CAP=[`Start: Probe bei ${M('<msub class="cx"><mi>t</mi><mn>0</mn></msub>')} = 8 Stunden. Der Graph ist hier eingezeichnet, damit du ihn mit den Tangenten vergleichen kannst.`,'Die Tangente im Punkt über 8 trifft die t-Achse bei etwa 6,12. Das ist die nächste Näherung.','Von 6,12 aus wiederholt man dasselbe. Die neue Tangente trifft die t-Achse bei etwa 6,50.','Die nächste Näherung 6,5233 liegt schon fast genau auf der Nullstelle. Das Ende der Wirkung ist gefunden.'];
- const p=new Plot($('#b24'),[5.6,8.5,-2.5,1.5],p=>{let s=p.curve(MED.f);
-   for(let q=0;q<Math.min(k,3);q++){const t=B[q],v=MED.f(t),z=B[q+1];s+=p.line(t,0,t,v,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.line(t,v,z,0,'var(--tang)',`stroke-dasharray="7 5" opacity="${q===k-1?1:.4}"`)+p.dot(t,v,'var(--axis)',4.5)+p.dot(t,0,'var(--axis)',4.5)}
-   const t=B[Math.min(k,3)];s+=p.dot(t,0,'var(--naeh)')+p.txt(p.X(t),p.Y(0)+22,p.sub('t',Math.min(k,3)),'var(--naeh)');if(k===0)s+=p.dot(t,MED.f(t),'var(--naeh)');
+{let k=0;const g=t=>MED.c(t)-8,B=[7];for(let q=0;q<3;q++)B.push(B[q]-g(B[q])/MED.d(B[q]));
+ const CAP=[`Herr C., Schwelle 8 mg pro Liter. Start: Probe bei ${M('<msub class="cx"><mi>t</mi><mn>0</mn></msub>')} = 7 Stunden. Der Graph ist hier eingezeichnet, damit du ihn mit den Tangenten vergleichen kannst.`,`Die Tangente im Punkt über 7 trifft die t-Achse bei ${M(n(7)+o('−')+Q('−3,77','−1,51')+o('≈')+n('4,50'))}. Das ist die nächste Näherung. Sie liegt sogar etwas zu weit links.`,`Von 4,50 aus wiederholt man dasselbe. Die neue Tangente trifft die t-Achse bei ${M(n('4,50')+o('−')+Q('1,48','−2,63')+o('≈')+n('5,06'))}.`,'Die nächste Näherung 5,0852 liegt schon fast genau auf der Nullstelle. Das Ende der Wirkung ist gefunden.'];
+ const p=new Plot($('#b24'),[4,7.5,-4.6,2.4],p=>{let s=p.curve(g);
+   for(let q=0;q<Math.min(k,3);q++){const t=B[q],v=g(t),z=B[q+1];s+=p.line(t,0,t,v,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.line(t,v,z,0,'var(--tang)',`stroke-dasharray="7 5" opacity="${q===k-1?1:.4}"`)+p.dot(t,v,'var(--axis)',4.5)+p.dot(t,0,'var(--axis)',4.5)}
+   const t=B[Math.min(k,3)];s+=p.dot(t,0,'var(--naeh)')+p.txt(p.X(t),p.Y(0)+22,p.sub('t',Math.min(k,3)),'var(--naeh)');if(k===0)s+=p.dot(t,g(t),'var(--naeh)');
    return s},{ax:['t in h',''],alt:'Graph von f mit den Tangenten der ersten Newton-Schritte'});
  const ui=()=>{p.render();$('#b24c').innerHTML=CAP[k];$('#b24z').disabled=k===0;$('#b24v').disabled=k===3};
  $('#b24v').addEventListener('click',()=>{k++;ui()});$('#b24z').addEventListener('click',()=>{k--;ui()});ui();
