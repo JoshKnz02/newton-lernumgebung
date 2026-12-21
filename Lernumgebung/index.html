@@ -112,6 +112,8 @@ select{min-height:44px;border:1px solid var(--control);border-radius:10px;backgr
 .werte{font-size:16px;font-variant-numeric:tabular-nums}
 .fb{border-radius:10px;padding:12px 16px;border:1px solid;background:#fff;margin-top:16px;font-size:16px;line-height:25px}
 .fb b{display:block}
+.fb .fbx{margin-top:6px}
+.fb math{max-width:100%;overflow-x:auto;vertical-align:middle}
 .fb.ok{border-color:var(--ok);background:var(--ok-soft)} .fb.ok b{color:var(--ok)}
 .fb.no{border-color:var(--err);background:var(--err-soft)} .fb.no b{color:var(--err)}
 .fb.hm{border-color:var(--warn);background:var(--warn-soft)} .fb.hm b{color:var(--warn)}
@@ -453,6 +455,8 @@ function pruefZahl(v,w){
   if(Math.abs(v-w)<5e-5+1e-9&&(Math.abs(v-w)<1e-9||Math.abs(v-+w.toFixed(4))<1e-9||Math.abs(v*1e4-Math.round(v*1e4))>1e-6))return 'ok';
   for(let d=0;d<4;d++)if(Math.abs(v-+w.toFixed(d))<1e-9&&d>0)return 'fast';
   return Math.abs(v-w)<2e-4?'fast':'no'}
+const TIPP=t=>`<p class="fbx"><strong>Tipp:</strong> ${t}</p>`, WARUM=t=>`<p class="fbx"><strong>Warum?</strong> ${t}</p>`;
+const Q=(a,b)=>fr(n(a),n(b)), MQ=(a,b)=>M(Q(a,b)), FX0=fr(f_(x0),fs_(x0));
 const FB=(el,art,titel,text)=>{el.hidden=false;el.className='fb '+art;el.innerHTML=`<b>${art==='ok'?'✓ ':art==='no'?'✕ ':art==='in'?'':'! '}${titel}</b>${text}`};
 
 /* ---------- Inhalte ---------- */
@@ -485,11 +489,11 @@ const EINGABE={e1:'#e1c',ta:'[data-tc=a]',tb:'[data-tc=b]',tcm:'[data-tc=c]',tcb
 /* ---------- Station 1: Das Problem ---------- */
 const SCHRITTE1=['Schätzen','Umformen','Sortieren','Merken'];
 const SORT=[ // Gleichung, richtiges Verfahren, Begründung
- [p2+o('−')+n(4)+X+o('+')+n(1)+o('=')+n(0),'abc','quadratische Gleichung'],
- [sup(i('e'),n(2)+X)+o('=')+n(7),'ln','x steht nur im Exponenten'],
- [p3+o('−')+n(4)+X+o('=')+n(0),'aus','jeder Summand enthält x'],
- [p3+o('+')+X+o('−')+n(5)+o('=')+n(0),'kein','dritter Grad, und die −5 verhindert das Ausklammern'],
- [sup(i('e'),X)+o('=')+n(3)+o('−')+X,'kein','x steht im Exponenten und außerhalb']];
+ [p2+o('−')+n(4)+X+o('+')+n(1)+o('=')+n(0),'abc','Quadratische Gleichung, der höchste Exponent ist 2.','Welcher Exponent ist der höchste? Für welche Art von Gleichung gibt es eine Lösungsformel?'],
+ [sup(i('e'),n(2)+X)+o('=')+n(7),'ln','x steht nur im Exponenten. Logarithmieren ergibt 2x = ln(7).','x steht nur im Exponenten. Mit welcher Funktion holt man es dort heraus?'],
+ [p3+o('−')+n(4)+X+o('=')+n(0),'aus','Jeder Summand enthält x: x · (x² − 4) = 0.','Enthält jeder Summand ein x? Dann kannst du x ausklammern.'],
+ [p3+o('+')+X+o('−')+n(5)+o('=')+n(0),'kein','Dritter Grad, und die −5 enthält kein x. Ausklammern geht deshalb nicht.','Ist die Gleichung quadratisch? Enthält jeder Summand ein x?'],
+ [sup(i('e'),X)+o('=')+n(3)+o('−')+X,'kein','x steht im Exponenten und außerhalb. Logarithmieren erfasst nur eine der beiden Stellen.','x steht an zwei verschiedenen Stellen. Erfasst eines der Verfahren beide?']];
 const VERF={abc:'Mitternachtsformel (abc- oder pq-Formel)',ln:'Logarithmieren',aus:'Ausklammern und Satz vom Nullprodukt',kein:'mit keinem dieser Verfahren'};
 const S1=[
 {titel:'Wann wirkt die Tablette nicht mehr?',
@@ -502,7 +506,7 @@ const S1=[
    'Suche die Stellen, an denen die Kurve die gestrichelte Linie der Wirkschwelle schneidet. Es gibt zwei. Welche davon gehört zum Ende?',
    'Der erste Schnittpunkt liegt ganz links, kurz nach der Einnahme: Dort beginnt die Wirkung. Der zweite liegt zwischen 6 und 7 Stunden.',
    `<p>Die Kurve steigt nach der Einnahme schnell an, erreicht nach 2 Stunden ihr Maximum und fällt dann langsam ab. Sie schneidet die Wirkschwelle zweimal:</p><ol><li>kurz nach der Einnahme, bei etwa 0,3 Stunden: Hier <strong>beginnt</strong> die Wirkung.</li><li>bei etwa 6,5 Stunden: Hier <strong>endet</strong> die Wirkung.</li></ol><p>Genauer als auf etwa eine Zehntelstunde lässt sich das am Graphen nicht ablesen. Eine Zehntelstunde sind 6 Minuten.</p>`],
- mini:['Lies ab, wann die Wirkung beginnt. Gib die Zeit in Stunden mit einer Nachkommastelle an.',.3,'Die Kurve überschreitet die Schwelle nach etwa 0,3 Stunden, also nach knapp 20 Minuten.',.15],
+ mini:['Lies ab, wann die Wirkung beginnt. Gib die Zeit in Stunden mit einer Nachkommastelle an.',.3,'Nach etwa 0,3 Stunden, also nach knapp 20 Minuten. Dort steigt die Kurve zum ersten Mal über die Wirkschwelle. Ab diesem Zeitpunkt wirkt das Mittel.',.15,'Suche den ersten Schnittpunkt der Kurve mit der gestrichelten Linie. Er liegt ganz links, kurz nach der Einnahme, noch vor einer halben Stunde.'],
  fund:'Am Graphen endet die Wirkung nach etwa 6,5 Stunden. Genauer lässt es sich nicht ablesen.',
  next:'Für eine genaue Antwort musst du eine Gleichung lösen. Versuche es.',btn:'Weiter: Gleichung umformen'},
 {titel:'Versuch, die Gleichung zu lösen',
@@ -517,7 +521,7 @@ const S1=[
    'Teile durch 20 und wende auf beiden Seiten den Logarithmus an. Was passiert dabei mit den beiden t?',
    `Nach dem Logarithmusgesetz erhältst du ${M(LN(T)+o('−')+n('0,5')+T+o('=')+LN(n('0,25')))}. Versuche, t allein auf eine Seite zu bringen.`,
    `<p>In der Gleichung steht t an zwei Stellen: einmal als Faktor vor der e-Funktion, einmal im Exponenten.</p><ul><li>Der Logarithmus holt t aus dem Exponenten. Dafür steht das andere t danach im Logarithmus: ${M(LN(T)+o('−')+n('0,5')+T+o('=')+LN(n('0,25')))}.</li><li>Um ${M(LN(T))} aufzulösen, braucht man wieder die e-Funktion. Dann landet das andere t im Exponenten.</li></ul><p>Jede Umformung beseitigt nur eines der beiden t. Eine Lösungsformel gibt es für diese Gleichung nicht. Trotzdem hat sie Lösungen: Du hast sie am Graphen gesehen.</p>`],
- mini:[`Zum Vergleich ohne den Faktor t: Löse ${M(n(20)+o('·')+EX+o('=')+n(5))}. Runde auf zwei Nachkommastellen.`,2.7726,'e^(−0,5t) = 0,25, also −0,5t = ln(0,25) und t = −2 · ln(0,25) ≈ 2,77. Ohne den Faktor t klappt das Auflösen.',.006],
+ mini:[`Zum Vergleich ohne den Faktor t: Löse ${M(n(20)+o('·')+EX+o('=')+n(5))}. Runde auf zwei Nachkommastellen.`,2.7726,`Durch 20 teilen: ${M(EX+o('=')+n('0,25'))}. Logarithmieren: ${M(o('−')+n('0,5')+T+o('=')+LN(n('0,25')))}. Durch −0,5 teilen: ${M(T+o('=')+fr(LN(n('0,25')),n('−0,5'))+o('≈')+n('2,77'))}. Das klappt, weil t hier nur an einer Stelle steht.`,.006,'Teile zuerst beide Seiten durch 20. Wende dann auf beiden Seiten ln an und teile zum Schluss durch −0,5.'],
  fund:'Die Gleichung lässt sich mit keiner Umformung nach t auflösen. Trotzdem hat sie Lösungen: Man sieht sie am Graphen.',
  next:'Nicht jede Gleichung ist so widerspenstig. Sortiere, welche sich mit bekannten Verfahren lösen lassen.',btn:'Weiter: Gleichungen sortieren'},
 {titel:'Welches Verfahren passt?',
@@ -528,7 +532,7 @@ const S1=[
    'Die Mitternachtsformel gilt für quadratische Gleichungen. Steht x nur im Exponenten, hilft der Logarithmus. Enthält jeder Summand ein x, kann man x ausklammern.',
    'a) gehört zur Mitternachtsformel und c) zum Ausklammern. Prüfe bei den übrigen, ob eines der Verfahren wirklich alle x erfasst.',
    `<div class="neben"><table><thead><tr><th>Gleichung</th><th>Verfahren</th><th>Begründung</th></tr></thead><tbody>${SORT.map(z=>`<tr><td style="white-space:nowrap">${M(z[0])}</td><td>${VERF[z[1]]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div><p>Für Gleichungen dritten Grades gibt es zwar eine Lösungsformel. Sie ist aber so aufwendig, dass man sie in der Schule nicht verwendet. Für Gleichungen wie e) gibt es keine Lösungsformel aus den Funktionen, die du kennst.</p>`],
- mini:[`Löse ${M(sup(i('e'),n(2)+X)+o('=')+n(7))}. Runde auf vier Nachkommastellen.`,Math.log(7)/2,'2x = ln(7), also x = ln(7) : 2 ≈ 0,9730.'],
+ mini:[`Löse ${M(sup(i('e'),n(2)+X)+o('=')+n(7))}. Runde auf vier Nachkommastellen.`,Math.log(7)/2,`Logarithmieren ergibt ${M(n(2)+X+o('=')+LN(n(7)))}, also ${M(X+o('=')+fr(LN(n(7)),n(2))+o('≈')+n('0,9730'))}. Das geht, weil x nur im Exponenten steht.`,null,'Wende auf beiden Seiten ln an. Links bleibt dann 2x stehen. Teile anschließend durch 2.'],
  fund:'Manche Gleichungen lassen sich mit bekannten Verfahren exakt lösen, andere nicht. Für diese braucht man ein Näherungsverfahren.',
  next:'Halte fest, was eine exakte Lösung von einer Näherungslösung unterscheidet.',btn:'Weiter: Merken'},
 {titel:'Exakte Lösung und Näherung',
@@ -558,7 +562,7 @@ const S2=[
    `<p>Jede Probe in der Mitte halbiert den Bereich, in dem das Ende liegen kann:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th><th>Ende liegt zwischen</th></tr></thead><tbody>
    ${[[7,'−0,772','2 und 7'],[4.5,'4,486','4,5 und 7'],[5.75,'1,488','5,75 und 7'],[6.375,'0,263','6,375 und 7'],[6.6875,'−0,278','6,375 und 6,6875'],[6.53125,'−0,014','6,375 und 6,53125'],[6.453125,'0,123','6,453125 und 6,53125']].map((z,q)=>`<tr><td>${q+1}</td><td>${de(z[0],6)}</td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div>
    <p>Nach sieben Proben ist der Bereich schmaler als 0,1 Stunden. Dieses Vorgehen heißt <strong>Intervallhalbierung</strong>. Es funktioniert immer, ist aber langsam: Es nutzt nur das Vorzeichen. Ob ein Wert knapp neben 0 liegt oder weit davon entfernt, spielt keine Rolle.</p>`],
- mini:['Das Ende liegt zwischen 6 und 7 Stunden. Bei welcher Zeit nimmst du die nächste Probe?',6.5,'Die Mitte zwischen 6 und 7 ist 6,5.'],
+ mini:['Das Ende liegt zwischen 6 und 7 Stunden. Bei welcher Zeit nimmst du die nächste Probe?',6.5,`Die Mitte zwischen 6 und 7 ist ${M(fr(n(6)+o('+')+n(7),n(2))+o('=')+n('6,5'))}. Eine Probe in der Mitte halbiert den Bereich, ganz gleich, wie sie ausfällt.`,null,'Gesucht ist die Mitte zwischen 6 und 7: Addiere beide Zahlen und teile durch 2.'],
  fund:'Mit dem Vorzeichen allein kannst du das Ende einkreisen. Halbiert man den Bereich jedes Mal, heißt das Intervallhalbierung. Hier braucht sie sieben Proben.',
  next:'Gleich liefert das Messgerät mehr Information: eine Tangente. Prüfe vorher kurz, ob du Tangenten sicher beherrschst.',btn:'Weiter: Tangenten-Check'},
 {titel:'Kurzer Check: Tangenten',
@@ -580,8 +584,8 @@ const S2=[
  hilfe:['Der Graph ist verdeckt. Was verrät dir das Tangentenstück über seinen Verlauf in der Nähe der Probe?',
    'Stell dir vor, der Graph verliefe geradeaus weiter wie das Tangentenstück. Wo träfe er die t-Achse?',
    'Die Tangenten sind jetzt verlängert eingezeichnet. Lies ab, wo die letzte die t-Achse trifft, und nimm dort die nächste Probe.',
-   `<p>Nahe bei der Probe verläuft der Graph fast wie seine Tangente. Die Tangente ist eine Gerade, ihren Schnittpunkt mit der t-Achse kann man leicht bestimmen. Er ist ein guter Kandidat für das Ende der Wirkung.</p><p>Beispiel mit der ersten Probe bei 8 Stunden: f(8) ≈ −2,07, die Steigung ist etwa −1,10. Die Tangente trifft die t-Achse bei etwa 6,12. Die nächsten Proben:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>−2,0695</td></tr><tr><td>2</td><td>6,1168</td><td>0,7452</td></tr><tr><td>3</td><td>6,5023</td><td>0,0366</td></tr><tr><td>4</td><td>6,5233</td><td>0,0001</td></tr></tbody></table></div><p>Vier Proben statt sieben, und das Ergebnis ist viel genauer. Die Tangente nutzt nicht nur das Vorzeichen, sondern auch, wie weit der Wert von 0 entfernt ist und wie schnell er sich ändert.</p>`],
- mini:['Ein Tangentenstück geht durch den Punkt (8 | −2) und hat die Steigung −1. Wo schneidet die verlängerte Tangente die t-Achse?',6,'Bis zur t-Achse fehlen 2 Einheiten nach oben. Bei Steigung −1 geht es dafür 2 Einheiten nach links: 8 − 2 = 6.'],
+   `<p>Nahe bei der Probe verläuft der Graph fast wie seine Tangente. Die Tangente ist eine Gerade, ihren Schnittpunkt mit der t-Achse kann man leicht bestimmen. Er ist ein guter Kandidat für das Ende der Wirkung.</p><p>Beispiel mit der ersten Probe bei 8 Stunden: f(8) ≈ −2,07, die Steigung ist etwa −1,10. Die Tangente trifft die t-Achse bei ${M(n(8)+o('−')+Q('−2,07','−1,10')+o('≈')+n('6,12'))}. Die nächsten Proben:</p><div class="neben"><table><thead><tr><th>Probe</th><th>t</th><th>f(t)</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>−2,0695</td></tr><tr><td>2</td><td>6,1168</td><td>0,7452</td></tr><tr><td>3</td><td>6,5023</td><td>0,0366</td></tr><tr><td>4</td><td>6,5233</td><td>0,0001</td></tr></tbody></table></div><p>Vier Proben statt sieben, und das Ergebnis ist viel genauer. Die Tangente nutzt nicht nur das Vorzeichen, sondern auch, wie weit der Wert von 0 entfernt ist und wie schnell er sich ändert.</p>`],
+ mini:['Ein Tangentenstück geht durch den Punkt (8 | −2) und hat die Steigung −1. Wo schneidet die verlängerte Tangente die t-Achse?',6,`Bis zur t-Achse fehlen 2 Einheiten nach oben. Die Tangente fällt mit Steigung −1, nach links steigt sie also um 1 pro Einheit. Für 2 Einheiten nach oben braucht man ${M(Q(2,1)+o('=')+n(2))} Einheiten nach links: ${M(n(8)+o('−')+n(2)+o('=')+n(6))}.`,null,'Die Tangente fällt. Geh von (8 | −2) aus nach links: Wie viele Einheiten brauchst du, um 2 Einheiten nach oben bis zur t-Achse zu kommen?'],
  fund:'Der Schnittpunkt der Tangente mit der t-Achse ist ein sehr guter nächster Tipp. Statt sieben Proben reichen hier etwa vier.',
  next:'Halte die Idee fest. In Station 3 machst du daraus eine Rechenvorschrift.',btn:'Weiter: Idee festhalten'},
 {titel:'Die Idee des Newton-Verfahrens',
@@ -604,7 +608,7 @@ const S=[
    `Halte ein Lineal oder die Kante eines Blatts an das Tangentenstück. Lies ab, wo die Kante die x-Achse trifft. Achte darauf: Gesucht ist nicht der Schnittpunkt des Graphen, sondern der Schnittpunkt der Tangente.`,
    `Von ${P0} (1 | −3) aus muss die Tangente 3 Einheiten nach oben, bis sie die x-Achse erreicht. Ihre Steigung ist 4: Pro Einheit nach rechts geht es 4 Einheiten nach oben. Wie weit musst du also nach rechts?`,
    `<p>Die Tangente startet im Punkt ${P0} (1 | −3) und hat die Steigung ${M(fs_(n(1))+o('=')+n(4))}.</p><ol><li>Bis zur x-Achse fehlen 3 Einheiten nach oben.</li><li>Bei Steigung 4 braucht man dafür ${M(fr(n(3),n(4)))} = 0,75 Einheiten nach rechts.</li><li>Der Schnittpunkt liegt also bei 1 + 0,75 = 1,75.</li></ol><p>Diese Stelle nennen wir ${M(x1)}. Sie liegt näher an der Nullstelle des Graphen als der Startwert 1. Genau das ist die Idee: Die Tangente ersetzt für einen Moment den Graphen, weil ihre Nullstelle leicht zu finden ist.</p>`],
- mini:['Eine Gerade geht durch den Punkt (2 | −4) und hat die Steigung 8. Wo schneidet sie die x-Achse?',2.5,'4 Einheiten nach oben, geteilt durch die Steigung 8, sind 0,5 Einheiten nach rechts: 2 + 0,5 = 2,5.'],
+ mini:['Eine Gerade geht durch den Punkt (2 | −4) und hat die Steigung 8. Wo schneidet sie die x-Achse?',2.5,`Bis zur x-Achse fehlen 4 Einheiten nach oben. Bei Steigung 8 sind das ${M(Q(4,8)+o('=')+n('0,5'))} Einheiten nach rechts: ${M(n(2)+o('+')+n('0,5')+o('=')+n('2,5'))}.`,null,'Wie viele Einheiten fehlen vom Punkt (2 | −4) bis zur x-Achse? Teile diesen Abstand durch die Steigung und geh so weit nach rechts.'],
  fund:`Die Tangente schneidet die x-Achse bei ${M(x1+o('=')+n('1,75'))}. Diese Stelle liegt näher an der Nullstelle des Graphen als der Startwert.`,
  next:'Eine Tangente hat geholfen. Jetzt prüfst du, ob eine zweite noch näher heranführt.',btn:'Weiter: zweite Tangente legen'},
 {titel:'Lege die zweite Tangente an',
@@ -616,7 +620,7 @@ const S=[
    `Solange die Gerade den Graphen in ${P1} durchquert, passt die Steigung noch nicht. Die Steigung einer Tangente kannst du auch berechnen: mit der Ableitung.`,
    `Die Ableitung ist ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(1))}. Setze 1,75 ein und stelle das Ergebnis als Steigung ein.`,
    `<p>Die Tangente in ${P1} hat dieselbe Steigung wie der Graph an dieser Stelle. Diese Steigung liefert die Ableitung:</p><span class="fblock">${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+`<msup>${n('1,75')}${n(2)}</msup>`+o('+')+n(1)+o('≈')+n('10,2'))}</span><p>Mit der Steigung 10,2 berührt die Gerade den Graphen. Sie schneidet die x-Achse bei ${M(x2)} ≈ 1,543. Damit sind wir der Nullstelle noch einmal näher gekommen.</p>`],
- mini:[`Welche Steigung hat die Tangente an denselben Graphen bei x = 2?`,13,`f′(2) = 3 · 2² + 1 = 13.`],
+ mini:[`Welche Steigung hat die Tangente an denselben Graphen bei x = 2?`,13,`Die Steigung der Tangente ist die Ableitung an der Berührstelle: ${M(fs_(n(2))+o('=')+n(3)+o('·')+sup(n(2),n(2))+o('+')+n(1)+o('=')+n(13))}.`,null,'Nimm die Ableitung f′(x) = 3x² + 1 und setze x = 2 ein. Quadriere zuerst, dann multipliziere mit 3.'],
  fund:`Auch die zweite Tangente führt näher an die Nullstelle: ${M(x2)} ≈ 1,543.`,
  next:'Du hast zweimal dasselbe getan. Schau dir nun an, was passiert, wenn man es immer weiter wiederholt.',btn:'Weiter: Wiederholung beobachten'},
 {titel:'Was passiert, wenn man es wiederholt?',
@@ -630,7 +634,7 @@ const S=[
    'Vergleiche zwei benachbarte Abstände: Teile den oberen Wert durch den unteren. Kommt ungefähr 2 heraus oder mehr?',
    'Für den Startwert 2 lauten die ersten Abstände 0,3846 und 0,0941. Der zweite ist etwa ein Viertel des ersten. Vergleiche nun den zweiten mit dem dritten.',
    `<p>Für ${KUB} und den Startwert 2 erhältst du:</p><ol><li>Abstand 0,3846</li><li>Abstand 0,0941, etwa ein Viertel</li><li>Abstand 0,0053, etwa ein Achtzehntel</li><li>Abstand kleiner als 0,0001</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Nahe der Nullstelle ist der Graph fast gerade. Deshalb ist die Tangente dort ein besonders guter Ersatz. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander.</p>`],
- mini:['Die Abstände in einer anderen Rechnung sind 0,5 und 0,05. Durch welche Zahl wurde der Abstand geteilt?',10,'0,5 : 0,05 = 10. Das ist deutlich mehr als eine Halbierung.'],
+ mini:['Die Abstände in einer anderen Rechnung sind 0,5 und 0,05. Durch welche Zahl wurde der Abstand geteilt?',10,`${M(Q('0,5','0,05')+o('=')+n(10))}. Der Abstand ist auf ein Zehntel geschrumpft. Das ist deutlich mehr als eine Halbierung.`,null,`Teile den größeren Abstand durch den kleineren: ${MQ('0,5','0,05')}. Überlege: Wie oft passt 0,05 in 0,5?`],
  fund:'Wiederholt man den Schritt, rücken die Näherungen hier sehr schnell an die Nullstelle heran.',
  next:'Bisher hast du die neue Stelle abgelesen. Damit man sie genau berechnen kann, brauchst du eine Formel.',btn:'Weiter: Formel herleiten'},
 {titel:'Vom Bild zur Formel',
@@ -649,7 +653,7 @@ const S=[
    <div class="neben"><table><thead><tr><th>Mit Zahlen</th><th>Allgemein</th><th>Begründung</th></tr></thead><tbody>
    ${[['y = 4 · (x − 1) − 3'],['0 = 4 · (x₁ − 1) − 3'],['3 = 4 · (x₁ − 1)'],['0,75 = x₁ − 1'],['x₁ = 1 + 0,75 = 1,75']].map((z,q)=>`<tr><td style="white-space:nowrap">${z[0]}</td><td style="white-space:nowrap">${M(zeilen[q][0])}</td><td>${zeilen[q][1]}</td></tr>`).join('')}</tbody></table></div>
    <p>Das Ergebnis 1,75 kennst du schon: Es ist die Stelle, die du im ersten Schritt geschätzt hast. Dividieren darf man nur, wenn ${M(fs_(x0))} nicht null ist. Bei ${M(fs_(x0)+o('=')+n(0))} wäre die Tangente waagerecht und hätte keinen einzelnen Schnittpunkt mit der x-Achse.</p>`],
- mini:[`Nutze die Formel für ${M(f_(X)+o('=')+F.qua.ml)} mit x₀ = 1. Wie groß ist x₁?`,2,'f(1) = −2 und f′(1) = 2. Also x₁ = 1 − (−2)/2 = 1 + 1 = 2.'],
+ mini:[`Nutze die Formel für ${M(f_(X)+o('=')+F.qua.ml)} mit x₀ = 1. Wie groß ist x₁?`,2,`f(1) = 1 − 3 = −2 und f′(1) = 2 · 1 = 2. Also ${M(x1+o('=')+n(1)+o('−')+Q('−2',2)+o('=')+n(1)+o('+')+n(1)+o('=')+n(2))}.`,null,`Berechne f(1) und f′(1) mit f′(x) = 2x. Setze dann in ${M(x1+o('=')+x0+o('−')+FX0)} ein. Achte auf das Minus vor dem Bruch.`],
  fund:`Aus der Tangentengleichung folgt ${M(zeilen[4][0])}, falls ${M(fs_(x0)+o('≠')+n(0))}.`,
  next:'Dieselbe Rechnung gilt für jeden weiteren Schritt. Das hältst du jetzt allgemein fest.',btn:'Weiter: Regel festhalten'},
 {titel:'Das Newton-Verfahren',
@@ -666,7 +670,7 @@ const S=[
    `Bilde zuerst die Ableitung. Berechne dann ${M(f_(n(2)))} und ${M(fs_(n(2)))} getrennt, bevor du alles einsetzt.`,
    `Aufgabe a: ${M(fs_(X)+o('=')+n(2)+X)}, also f(2) = 1 und f′(2) = 4. Aufgabe b: ${M(fs_(X)+o('=')+n(3)+p2+o('−')+n(1))}. Setze jeweils in die Vorschrift ein.`,
    `<p><strong>Aufgabe a:</strong> f(2) = 2² − 3 = 1 und f′(2) = 2 · 2 = 4.</p><span class="fblock">${M(x1+o('=')+n(2)+o('−')+fr(n(1),n(4))+o('=')+n('1,75'))}</span><p><strong>Aufgabe b:</strong> f(2) = 2³ − 2 − 4 = 2 und f′(2) = 3 · 2² − 1 = 11.</p><span class="fblock">${M(x1+o('=')+n(2)+o('−')+fr(n(2),n(11))+o('≈')+n('1,8182'))}</span><p>Ist f(x₀) positiv und die Steigung auch, liegt die neue Stelle links vom Startwert. Das passt zum Bild der Tangente.</p>`],
- mini:[`Berechne x₁ für ${M(f_(X)+o('=')+p2+o('−')+n(5))} mit x₀ = 2.`,2.25,'f(2) = −1 und f′(2) = 4. Also x₁ = 2 − (−1)/4 = 2,25.'],
+ mini:[`Berechne x₁ für ${M(f_(X)+o('=')+p2+o('−')+n(5))} mit x₀ = 2.`,2.25,`f(2) = 4 − 5 = −1 und f′(2) = 2 · 2 = 4. Also ${M(x1+o('=')+n(2)+o('−')+Q('−1',4)+o('=')+n(2)+o('+')+n('0,25')+o('=')+n('2,25'))}.`,null,'Berechne f(2) und f′(2) = 2 · 2 einzeln. f(2) ist negativ: Minus vor einem negativen Bruch ergibt Plus.'],
  fund:'Du kannst einen Newton-Schritt berechnen und mit der Tangente begründen. Damit ist Station 3 geschafft.',
  next:'In Station 4 führst du das Verfahren mehrfach aus und entscheidest, wann du aufhören darfst.',btn:'Weiter: Station 4, Rechnen'}
 ];
@@ -675,7 +679,7 @@ const HEFT=[
  ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`,'1/4'],
  ['Tangente aufstellen',2,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`,'2/2'],
  ['Idee des Verfahrens',2,`<p>Nahe am Berührpunkt ist die Tangente ein guter Ersatz für den Graphen. Ihre Nullstelle ist leicht zu berechnen und dient als nächste Näherung.</p><div class="plot" id="hp"></div>`,'2/4'],
- ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist x₁ = 1 − (−3)/4 = 1,75.</p>`,'3/4'],
+ ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.</p>`,'3/4'],
  ['Abbruch und Probe',4,`<p>Man hört auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Danach prüft man das Ergebnis, zum Beispiel mit einem Vorzeichenwechsel von f links und rechts davon.</p>`,'4'],
  ['Guter Startwert',5,`<p>Skizze anfertigen, Vorzeichenwechsel suchen und Abstand zu Extremstellen halten.</p>`,'5'],
  ['Wenn es scheitert',5,`<p>Waagerechte Tangente, Kreislauf zwischen denselben Werten oder eine andere Nullstelle als gesucht.</p>`,'5']
@@ -843,7 +847,7 @@ document.addEventListener('click',e=>{
   if('loesch' in d){if(d.sicher){try{localStorage.removeItem(KEY)}catch(x){}location.hash='#/start';location.reload();return}d.sicher='1';b.textContent='Wirklich löschen? Hier noch einmal tippen.';return}
   if('h' in d){const box=b.closest('.hilfe'),q=+box.id.slice(1),z=+d.h,el=$(`#h${q}-${z}`),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.classList.remove('tipp');
     if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3)fertig(q)}return}
-  if('m' in d){const key=+d.m,v=zahl($('#m'+key).value),fb=$('#fm'+key),[,w,l,tol]=stp(key).mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return (tol?Math.abs(v-w)<=tol+1e-9:pruefZahl(v,w)==='ok')?FB(fb,'ok','Richtig',l):FB(fb,'no','Noch nicht',`Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.`)}
+  if('m' in d){const key=+d.m,v=zahl($('#m'+key).value),fb=$('#fm'+key),[,w,l,tol,tp]=stp(key).mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return (tol?Math.abs(v-w)<=tol+1e-9:pruefZahl(v,w)==='ok')?FB(fb,'ok','Richtig',l):FB(fb,'no','Noch nicht',TIPP(tp||'Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.'))}
   if('u' in d)return ueben(d.u);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!heft.classList.contains('zu'))heftZu();else wegZu()}
@@ -852,7 +856,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!heft.classList.
 /* ---------- Fehlversuche ---------- */
 const vers={};
 function falsch(k,el,titel,text){vers[k]=(vers[k]||0)+1;let zus='';
-  if(vers[k]>=2){const c=$$('.chip',$('#h'+k)).find(b=>b.getAttribute('aria-expanded')==='false'&&!b.disabled);if(c){c.classList.add('tipp');zus=` Unter der Aufgabe hilft dir „${c.textContent}“ weiter.`}}
+  if(vers[k]>=2){const c=$$('.chip',$('#h'+k)).find(b=>b.getAttribute('aria-expanded')==='false'&&!b.disabled);if(c){c.classList.add('tipp');zus=`<p class="fbx">Unter der Aufgabe hilft dir „${c.textContent}“ weiter.</p>`}}
   FB(el,'no',titel,text+zus)}
 
 /* ---------- Station 1 ---------- */
@@ -865,9 +869,9 @@ function falsch(k,el,titel,text){vers[k]=(vers[k]||0)+1;let zus='';
  const set=v=>{g=Math.max(0,Math.min(12,Math.round(v*10)/10));$('#e1').value=de(g,1);$('#e1r').value=g;p.render()};
  $('#e1r').addEventListener('input',e=>set(+e.target.value));$('#e1').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});ziehbar(p,set);
  $('#e1c').addEventListener('click',()=>{const v=zahl($('#e1').value),fb=$('#e1fb');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
-  if(Math.abs(g-MED.ende)<=.3){ok=true;p.render();FB(fb,'ok','Gut abgelesen','Die Wirkung endet nach etwa 6,5 Stunden. Auf die Minute genau lässt sich das am Graphen nicht ablesen.');fertig(11)}
-  else if(g<1)falsch(11,fb,'Das ist der Beginn der Wirkung','Kurz nach der Einnahme steigt die Konzentration über die Schwelle. Gesucht ist der Zeitpunkt, an dem sie wieder darunter fällt.');
-  else falsch(11,fb,g<MED.ende?'Hier wirkt es noch':'Hier wirkt es schon nicht mehr',g<MED.ende?'Bei dieser Zeit liegt die Kurve noch über der Schwelle. Das Ende kommt später.':'Bei dieser Zeit liegt die Kurve schon unter der Schwelle. Das Ende war früher.')});
+  if(Math.abs(g-MED.ende)<=.3){ok=true;p.render();FB(fb,'ok','Gut abgelesen','Die Wirkung endet nach etwa 6,5 Stunden.'+WARUM('Dort schneidet die fallende Kurve die Wirkschwelle. Danach liegen weniger als 5 mg pro Liter im Blut. Auf die Minute genau lässt sich das am Graphen nicht ablesen.'));fertig(11)}
+  else if(g<1)falsch(11,fb,'Das ist der Beginn der Wirkung','Kurz nach der Einnahme steigt die Konzentration über die Schwelle. Gesucht ist der Zeitpunkt, an dem sie wieder darunter fällt.'+TIPP('Folge der Kurve nach rechts über ihr Maximum hinweg, bis sie die gestrichelte Linie ein zweites Mal trifft.'));
+  else falsch(11,fb,g<MED.ende?'Hier wirkt es noch':'Hier wirkt es schon nicht mehr',`Nach ${de(g,1)} Stunden sind noch etwa ${de(MED.c(g),1)} mg pro Liter im Blut, also ${g<MED.ende?'mehr':'weniger'} als 5.`+TIPP(`Schiebe die Markierung nach ${g<MED.ende?'rechts':'links'}, bis sie genau unter dem Punkt steht, an dem die fallende Kurve die gestrichelte Linie schneidet.`))});
 }
 /* Schritt 2: Umformen */
 {const E=[GL, T+o('·')+EX+o('=')+n('0,25'), LN(T+o('·')+EX)+o('=')+LN(n('0,25')), LN(T)+o('−')+n('0,5')+T+o('=')+LN(n('0,25')),
@@ -885,21 +889,22 @@ function falsch(k,el,titel,text){vers[k]=(vers[k]||0)+1;let zus='';
    if(v==='neu')weg=[[0,'']];else weg.push([+v,b.textContent]);bau();$('#u2b button')?.focus()});
  bau();
  $('#c12').addEventListener('click',()=>{const v=$('input[name=q12]:checked')?.value,fb=$('#fb12');if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
-  if(v==='b'){FB(fb,'ok','Richtig','Jede Umformung holt t nur aus einer der beiden Rollen heraus. Eine Lösungsformel gibt es für diese Gleichung nicht.');fertig(12)}
-  else falsch(12,fb,'Noch nicht',v==='a'?'Probier gern andere Wege aus. Achte darauf, wo t nach jeder Umformung steht: Es bleibt immer an zwei Stellen.':'Am Graphen hast du gesehen, dass die Kurve die Schwelle schneidet. Es gibt also Lösungen.')});
+  if(v==='b'){FB(fb,'ok','Richtig','t kommt in zwei Rollen vor.'+WARUM(`Der Logarithmus holt t aus dem Exponenten, dafür steht das andere t danach im ln. Die e-Funktion löst das ln wieder auf, dafür landet das andere t wieder im Exponenten. Jede Umformung erfasst nur eine der beiden Stellen. Deshalb gibt es für diese Gleichung keine Lösungsformel.`));fertig(12)}
+  else falsch(12,fb,'Noch nicht',v==='a'?'Du hast oben alle Wege ausprobieren können. Keiner führt zu „t = Zahl“.'+TIPP('Schreibe nach jeder Umformung auf, an welchen Stellen t steht. Wird es irgendwann nur noch eine Stelle?'):'Am Graphen hast du gesehen, dass die Kurve die Schwelle schneidet. An diesen Stellen ist die Gleichung erfüllt, es gibt also Lösungen.'+TIPP('Die Frage ist nicht, ob es eine Lösung gibt, sondern warum man sie nicht durch Umformen findet. Schau, an welchen Stellen t in der Gleichung steht.'))});
 }
 /* Schritt 3: Sortieren */
 $('#c13').addEventListener('click',()=>{const fb=$('#fb13'),w=SORT.map((z,q)=>$('#sg'+q).value);
  if(w.some(v=>!v))return FB(fb,'hm','Noch nicht vollständig','Wähle für jede Gleichung ein Verfahren aus.');
  const fehl=SORT.map((z,q)=>w[q]===z[1]?null:q).filter(q=>q!==null);
- if(!fehl.length){FB(fb,'ok','Alles richtig','Für Gleichung d) gibt es zwar eine Formel für den dritten Grad. Sie ist aber so aufwendig, dass man sie in der Schule nicht verwendet. Für e) gibt es keine Lösungsformel aus den Funktionen der Schulmathematik.');fertig(13);return}
+ if(!fehl.length){FB(fb,'ok','Alles richtig',WARUM(`</p><ul style="margin:4px 0 0 20px">${SORT.map((z,q)=>`<li><strong>${'abcde'[q]}) ${VERF[z[1]]}.</strong> ${z[2]}</li>`).join('')}</ul><p class="fbx">Für d) gibt es zwar eine Formel für den dritten Grad. Sie ist aber so aufwendig, dass man sie in der Schule nicht verwendet. Für e) gibt es keine Lösungsformel aus den Funktionen, die du kennst.`));fertig(13);return}
  const q=fehl[0],sp={'3aus':'Bei d) enthält die −5 kein x. Deshalb lässt sich x nicht ausklammern.','3abc':'Die Mitternachtsformel gilt nur für quadratische Gleichungen. d) ist vom dritten Grad.','4ln':'Logarithmieren hilft nur, wenn x allein im Exponenten steht. Bei e) steht x auch rechts.','1abc':'In b) steht x im Exponenten. Die Mitternachtsformel hilft da nicht.','2abc':'c) ist vom dritten Grad. Schau, ob jeder Summand ein x enthält.'}[q+w[q]];
- falsch(13,fb,`${fehl.length===1?'Eine Zuordnung stimmt':`${fehl.length} Zuordnungen stimmen`} noch nicht`,`Prüfe ${fehl.map(q=>'abcde'[q]+')').join(', ')}. ${sp||''}`)});
+ falsch(13,fb,`${fehl.length===1?'Eine Zuordnung stimmt':`${fehl.length} Zuordnungen stimmen`} noch nicht`,`<ul style="margin:4px 0 0 20px">${fehl.map(k=>`<li>${k===q&&sp?sp:`<strong>${'abcde'[k]})</strong> ${SORT[k][3]}`}</li>`).join('')}</ul>`)});
 /* Schritt 4: Exakt oder Näherung */
 $('#c14').addEventListener('click',()=>{const r=['ex','na','ex','na'],w=r.map((_,q)=>$('#xn'+q).value),fb=$('#fb14');
  if(w.some(v=>!v))return FB(fb,'hm','Noch nicht vollständig','Wähle bei jeder Angabe aus.');
  const f=r.map((v,q)=>v===w[q]?0:q+1).filter(Boolean);
- f.length?FB(fb,'no','Noch nicht ganz',`Prüfe Angabe ${f.join(' und ')}. Eine exakte Lösung ist ein Term ohne Rundung, eine Näherung ist eine gerundete Dezimalzahl oder ein abgelesener Wert.`):FB(fb,'ok','Richtig','√2 und ln(7) : 2 sind exakt. 1,4142 und 6,5 Stunden sind Näherungen.')});
+ const TX=['Wurde hier gerundet? Eine Wurzel beschreibt eine Zahl genau, auch wenn ihre Dezimaldarstellung nie endet.','Ist 1,4142 der genaue Wert von √2? Rechne 1,4142² nach.','Hier wurde nichts gerundet. Erst der Taschenrechner macht aus dem Bruch eine gerundete Dezimalzahl.','Woher stammt der Wert 6,5? Am Graphen abgelesene Werte sind nie ganz genau.'];
+ f.length?FB(fb,'no','Noch nicht ganz',`<ul style="margin:4px 0 0 20px">${f.map(q=>`<li><strong>Angabe ${q}:</strong> ${TX[q-1]}</li>`).join('')}</ul>`+TIPP('Eine exakte Lösung ist ein Term ohne Rundung. Eine Näherung ist eine gerundete Dezimalzahl oder ein abgelesener Wert.')):FB(fb,'ok','Richtig',`${M('<msqrt><mn>2</mn></msqrt>')} und ${M(fr(LN(n(7)),n(2)))} sind exakt, 1,4142 und 6,5 Stunden sind Näherungen.`+WARUM(`Die ersten beiden sind Terme, die die Zahl genau beschreiben. 1,4142 ist gerundet: 1,4142² = 1,99996, nicht 2. Die 6,5 Stunden wurden am Graphen abgelesen.`))});
 
 /* ---------- Station 2 ---------- */
 function Suche(root,{tang=false}={}){
@@ -927,13 +932,16 @@ function Suche(root,{tang=false}={}){
   const probe=()=>{const v=zahl($('#'+id+'t').value),fb=$('#'+id+'fb');
     if(v===null)return FB(fb,'hm','Noch keine Zeit','Gib eine Zeit zwischen 2 und 12 Stunden ein, zum Beispiel 7.');
     if(v<2||v>12)return FB(fb,'hm','Außerhalb des Zeitraums','Wähle eine Zeit zwischen 2 und 12 Stunden.');
-    const t=Math.round(v*1e4)/1e4,vor=P[P.length-1],y=MED.f(t);P.push(t);tab();plot.render();
+    const t=Math.round(v*1e4)/1e4,vor=P[P.length-1],y=MED.f(t),[a0,b0]=klammer(),aussen=P.length&&(t<a0||t>b0);P.push(t);tab();plot.render();
     const[a,b]=klammer();$('#'+id+'i').textContent=`Das Ende liegt zwischen ${de(a)} und ${de(b)} Stunden.`;
     if(!geschafft&&(tang?Math.abs(y)<.02:b-a<=.1+1e-9)){geschafft=true;plot.render();
-      const n=P.length,txt=tang?`Bei ${de(t)} Stunden liegt der Messwert praktisch bei 0. ${n<=4?'Das war sehr schnell.':'Mit der Tangente geht es noch schneller: Probier es mit „Neu beginnen“.'}`:`Das Ende liegt zwischen ${de(a)} und ${de(b)} Stunden. ${n<=8?'Ziel erreicht.':'Mit geschickt gewählten Proben reichen sieben.'} Der Graph ist jetzt aufgedeckt.`;
+      const n=P.length,txt=tang?`Bei ${de(t)} Stunden liegt der Messwert praktisch bei 0.`+(n<=4?WARUM('Nahe bei einer Probe verläuft der Graph fast wie seine Tangente. Deshalb liegt der Schnittpunkt der Tangente mit der t-Achse sehr nah am gesuchten Ende.'):TIPP('Mit der Tangente geht es noch schneller: Nimm jede Probe dort, wo das verlängerte Tangentenstück die t-Achse trifft. Probier es mit „Neu beginnen“.')):`Das Ende liegt zwischen ${de(a)} und ${de(b)} Stunden. Der Graph ist jetzt aufgedeckt.`+(n<=8?WARUM('Jedes Vorzeichen zeigt, auf welcher Seite das Ende liegt. Damit wird der Bereich mit jeder Probe kleiner. Liegt die Probe in der Mitte, halbiert er sich jedes Mal: von 10 Stunden über 5 und 2,5 bis unter 0,1 Stunden.'):TIPP('Mit sieben Proben geht es: Nimm jede Probe genau in der Mitte zwischen der letzten positiven und der letzten negativen Probe. Probier es mit „Neu beginnen“.'));
       FB(fb,'ok',`Geschafft mit ${n} ${n===1?'Probe':'Proben'}`,txt);root.dispatchEvent(new CustomEvent('geschafft',{detail:n}));return}
     let txt=y>0?'Positiv: Die Konzentration liegt noch über der Schwelle. Das Ende kommt später.':'Negativ: Die Konzentration liegt schon unter der Schwelle. Das Ende war früher.';
-    if(tang&&vor!==undefined){const z=vor-MED.f(vor)/MED.d(vor);if(Math.abs(t-z)<.1)txt+=' Du bist der Tangente gefolgt.'}
+    let gefolgt=false;if(tang&&vor!==undefined){const z=vor-MED.f(vor)/MED.d(vor);if(Math.abs(t-z)<.1){gefolgt=true;txt+=' Du bist der Tangente gefolgt.'}}
+    if(aussen)txt+=TIPP(`Das Ende liegt sicher zwischen ${de(a0)} und ${de(b0)} Stunden. Eine Probe außerhalb davon bringt keine neue Information.`);
+    else if(!tang&&P.length>=4&&Math.abs(t-(a0+b0)/2)>.15*(b0-a0))txt+=TIPP('Damit der Bereich so schnell wie möglich schrumpft, nimm die nächste Probe genau in der Mitte des markierten Bereichs.');
+    else if(tang&&P.length>=3&&!gefolgt)txt+=TIPP('Nimm die nächste Probe dort, wo das verlängerte Tangentenstück der letzten Probe die t-Achse trifft.');
     FB(fb,'in',`Probe ${P.length}: f(${de(t)}) ≈ ${de(y,3)}`,txt);root.dispatchEvent(new CustomEvent('probe',{detail:P.length}))};
   $('#'+id+'go').addEventListener('click',probe);
   $('#'+id+'neu').addEventListener('click',()=>{P=[];geschafft=false;tab();$('tbody',root).innerHTML=`<tr><td colspan="4" style="color:var(--text2)">Noch keine Probe</td></tr>`;$('#'+id+'i').textContent='Das Ende liegt zwischen 2 und 12 Stunden.';$('#'+id+'fb').hidden=true;plot.render()});
@@ -946,12 +954,12 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
 {const ok=new Set(),AUF='<br><button class="btn text" data-heftauf style="padding-left:0">Im Merkheft nachlesen: Tangente aufstellen</button>';
  const pr=q=>{const fb=$('#t'+q+'fb');
   if(q==='c'){const m=zahl($('#tcm').value),b=zahl($('#tcb').value);if(m===null||b===null)return FB(fb,'hm','Noch nicht vollständig','Trage Steigung und y-Achsenabschnitt ein.');
-    if(m===6&&b===-9)return gut(q,fb,'y = 6 · (x − 3) + 9 = 6x − 9.');
-    return FB(fb,'no',m!==6?'Die Steigung stimmt noch nicht':'Der y-Achsenabschnitt stimmt noch nicht',(m!==6?'Die Steigung der Tangente ist f′(3). ':b===9||b===-27?'Multipliziere die Klammer aus: 6 · (x − 3) = 6x − 18. Dann kommt f(3) = 9 dazu. ':'')+`<p style="margin-top:6px"><strong>Auffrischung:</strong> Die Tangente an der Stelle a hat die Gleichung y = f′(a) · (x − a) + f(a). Beispiel für f(x) = x³ an der Stelle 1: f(1) = 1 und f′(1) = 3, also y = 3 · (x − 1) + 1 = 3x − 2.</p>${AUF}`)}
+    if(m===6&&b===-9)return gut(q,fb,'Die Tangente ist y = 6x − 9.',WARUM('Die Steigung ist f′(3) = 6 aus a). Der Berührpunkt ist (3 | f(3)) = (3 | 9). Eingesetzt: y = 6 · (x − 3) + 9 = 6x − 18 + 9 = 6x − 9.'));
+    return FB(fb,'no',m!==6?'Die Steigung stimmt noch nicht':'Der y-Achsenabschnitt stimmt noch nicht',TIPP(m!==6?'Die Steigung der Tangente ist f′(3). Die hast du in a) schon berechnet.':b===-18?'Du hast die Klammer richtig ausmultipliziert. Es fehlt noch der Summand f(3) = 9.':b===9||b===-27?'Multipliziere die Klammer aus: 6 · (x − 3) = 6x − 18. Dann kommt f(3) = 9 dazu.':'Setze in y = f′(3) · (x − 3) + f(3) ein, mit f(3) = 3² = 9. Multipliziere dann die Klammer aus und fasse zusammen.')+`<p class="fbx"><strong>Auffrischung:</strong> Die Tangente an der Stelle a hat die Gleichung y = f′(a) · (x − a) + f(a). Beispiel für f(x) = x³ an der Stelle 1: f(1) = 1 und f′(1) = 3, also y = 3 · (x − 1) + 1 = 3x − 2.</p>${AUF}`)}
   const v=zahl($('#t'+q).value);if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');
-  if(q==='a')return v===6?gut(q,fb,'f′(x) = 2x, also f′(3) = 6.'):FB(fb,'no','Noch nicht',`${v===9?'9 ist der Funktionswert f(3), nicht die Steigung. ':''}<p style="margin-top:6px"><strong>Auffrischung:</strong> Die Steigung der Tangente ist die Ableitung an dieser Stelle. Beispiel: Für f(x) = x³ ist f′(x) = 3x², an der Stelle 2 also 3 · 4 = 12.</p>${AUF}`);
-  return Math.abs(v-1.5)<1e-9?gut(q,fb,'0 = 2x − 3, also x = 1,5.'):FB(fb,'no','Noch nicht',`${v===-3?'−3 ist der Schnittpunkt mit der y-Achse. ':''}<p style="margin-top:6px"><strong>Auffrischung:</strong> Am Schnittpunkt mit der x-Achse ist y = 0. Setze y = 0 und löse nach x auf. Beispiel: 0 = 4x − 2 ergibt x = 0,5.</p>`)};
- const gut=(q,fb,t)=>{ok.add(q);FB(fb,'ok','Richtig',t+(ok.size===3?' Alle drei Aufgaben sind gelöst.':''));if(ok.size===3)fertig(22)};
+  if(q==='a')return v===6?gut(q,fb,'Die Steigung ist 6.',WARUM('Die Steigung der Tangente ist die Ableitung an der Berührstelle: f′(x) = 2x, also f′(3) = 2 · 3 = 6.')):FB(fb,'no','Noch nicht',TIPP(v===9?'9 ist der Funktionswert f(3), nicht die Steigung. Bilde die Ableitung von x² und setze dann x = 3 ein.':v===2?'f′(x) = 2x stimmt. Setze jetzt noch x = 3 ein.':'Bilde die Ableitung von x² und setze x = 3 ein.')+`<p class="fbx"><strong>Auffrischung:</strong> Die Steigung der Tangente ist die Ableitung an dieser Stelle. Beispiel: Für f(x) = x³ ist f′(x) = 3x², an der Stelle 2 also 3 · 4 = 12.</p>${AUF}`);
+  return Math.abs(v-1.5)<1e-9?gut(q,fb,'Die Gerade schneidet die x-Achse bei x = 1,5.',WARUM(`Am Schnittpunkt mit der x-Achse ist y = 0: 0 = 2x − 3, also 2x = 3 und ${M(X+o('=')+Q(3,2)+o('=')+n('1,5'))}.`)):FB(fb,'no','Noch nicht',TIPP(v===-3?'−3 ist der Schnittpunkt mit der y-Achse. Für die x-Achse setzt du y = 0.':v===-1.5?'Achte auf das Vorzeichen: Aus 0 = 2x − 3 wird 2x = +3.':v===3?'Aus 0 = 2x − 3 folgt 2x = 3. Teile noch durch 2.':'Setze y = 0, bringe die −3 auf die andere Seite und teile durch 2.')+`<p class="fbx"><strong>Auffrischung:</strong> Am Schnittpunkt mit der x-Achse ist y = 0. Setze y = 0 und löse nach x auf. Beispiel: 0 = 4x − 2 ergibt x = 0,5.</p>`)};
+ const gut=(q,fb,t,w)=>{ok.add(q);FB(fb,'ok','Richtig',t+(ok.size===3?' Alle drei Aufgaben sind gelöst.':'')+w);if(ok.size===3)fertig(22)};
  $('#s22').addEventListener('click',e=>{const b=e.target.closest('[data-tc]');if(b)pr(b.dataset.tc)});
 }
 /* Schritt 3: Suche mit Tangente */
@@ -959,8 +967,8 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
  su.addEventListener('probe',e=>{if(e.detail>=2)$('#q23').hidden=false});su.addEventListener('geschafft',()=>{$('#q23').hidden=false});
  $('#h23').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&b.dataset.h==='2')setTimeout(()=>su._lang(b.getAttribute('aria-expanded')==='true'))});
  $('#c23').addEventListener('click',()=>{const v=$('input[name=q23]:checked')?.value,fb=$('#fb23');if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
-  if(v==='b'){FB(fb,'ok','Genau','Die Tangente zeigt, wohin der Graph in der Nähe läuft. Ihr Schnittpunkt mit der t-Achse ist ein sehr guter nächster Tipp.');su._lang(true);fertig(23)}
-  else falsch(23,fb,'Noch nicht',v==='a'?'Das ist die Intervallhalbierung aus der ersten Runde. Sie nutzt das Tangentenstück gar nicht.':'Die Steigung allein sagt nicht, wo f null wird. Verlängere das Tangentenstück in Gedanken bis zur t-Achse.')});
+  if(v==='b'){FB(fb,'ok','Genau','Die nächste Probe kommt dorthin, wo die verlängerte Tangente die t-Achse schneidet.'+WARUM('Nahe bei der Probe verläuft der Graph fast wie das Tangentenstück. Die Tangente ist eine Gerade, ihren Schnittpunkt mit der t-Achse kann man leicht bestimmen. Deshalb liegt er nahe am gesuchten Ende. Die verlängerten Tangenten sind jetzt eingezeichnet.'));su._lang(true);fertig(23)}
+  else falsch(23,fb,'Noch nicht',v==='a'?'Das ist die Intervallhalbierung aus der ersten Runde. Sie nutzt nur das Vorzeichen, nicht das Tangentenstück.'+TIPP('Stell dir vor, der Graph liefe wie das Tangentenstück geradeaus weiter. Wo würde er die t-Achse treffen?'):'Wie steil das Stück ist, sagt allein nicht, wo f null wird.'+TIPP('Verlängere das Tangentenstück in Gedanken bis zur t-Achse. Wo trifft es sie?'))});
 }
 /* Schritt 4: Bildfolge */
 {let k=0;const B=[8];for(let q=0;q<3;q++)B.push(B[q]-MED.f(B[q])/MED.d(B[q]));
@@ -986,9 +994,9 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
  const set=v=>{g=Math.max(.2,Math.min(2.5,Math.round(v*100)/100));$('#v1').value=de(g,2);$('#v1r').value=g;p.render()};
  $('#v1r').addEventListener('input',e=>set(+e.target.value));$('#v1').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});ziehbar(p,set);
  $('#c1').addEventListener('click',()=>{const v=zahl($('#v1').value),fb=$('#fb1');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
-  if(Math.abs(g-1.75)<=.08){gez=true;p.render();FB(fb,'ok','Gut geschätzt','Die Tangente schneidet die x-Achse bei 1,75. Du siehst sie jetzt verlängert in der Zeichnung.');fertig(31)}
-  else if(Math.abs(g-F.kub.nst)<.07)falsch(31,fb,'Das ist die Nullstelle des Graphen','Gesucht ist die Stelle, an der die gerade Tangente die x-Achse trifft. Der Graph biegt sich von ihr weg.');
-  else falsch(31,fb,'Noch nicht getroffen',g<1.75?'Verlängere das Tangentenstück nach rechts oben. Es erreicht die x-Achse weiter rechts.':'Das Tangentenstück steigt recht steil. Es erreicht die x-Achse weiter links.')});
+  if(Math.abs(g-1.75)<=.08){gez=true;p.render();FB(fb,'ok','Gut geschätzt','Die Tangente schneidet die x-Achse bei 1,75. Du siehst sie jetzt verlängert in der Zeichnung.'+WARUM(`Von ${P0} (1 | −3) fehlen 3 Einheiten bis zur x-Achse. Die Steigung ist 4, also braucht man ${M(Q(3,4)+o('=')+n('0,75'))} Einheiten nach rechts: 1 + 0,75 = 1,75.`));fertig(31)}
+  else if(Math.abs(g-F.kub.nst)<.07)falsch(31,fb,'Das ist die Nullstelle des Graphen','Gesucht ist die Stelle, an der die gerade Tangente die x-Achse trifft. Der Graph biegt sich von ihr weg.'+TIPP('Halte ein Lineal an das kurze Tangentenstück und verlängere es bis zur x-Achse.'));
+  else falsch(31,fb,'Noch nicht getroffen',(g<1.75?'Verlängere das Tangentenstück nach rechts oben. Es erreicht die x-Achse weiter rechts.':'Das Tangentenstück steigt recht steil. Es erreicht die x-Achse weiter links.')+TIPP(`Bis zur x-Achse fehlen 3 Einheiten nach oben. Pro Einheit nach rechts steigt die Tangente um 4. Wie weit musst du also nach rechts?`))});
  $('#h31').addEventListener('click',e=>{if(e.target.dataset.h==='3'){gez=true;p.render()}});
 }
 /* Schritt 2 */
@@ -1000,15 +1008,15 @@ Suche($('#su21')).addEventListener('geschafft',()=>fertig(21));
  const set=v=>{m=Math.max(1,Math.min(20,Math.round(v*100)/100));$('#v2').value=de(m,2);$('#v2r').value=m;$('#w2').textContent=`Die Gerade schneidet die x-Achse bei ${de(a-y/m,3)}.`;p.render()};
  $('#v2r').addEventListener('input',e=>set(+e.target.value));$('#v2').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});set(3);
  $('#c2').addEventListener('click',()=>{const v=zahl($('#v2').value),fb=$('#fb2');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
-  if(Math.abs(m-10.1875)<=.9){FB(fb,'ok','Passt','Die Gerade berührt den Graphen. Genau berechnet ist die Steigung f′(1,75) ≈ 10,2. Der Schnittpunkt liegt dann bei etwa 1,543.');set(10.19);fertig(32)}
-  else falsch(32,fb,m<10?'Noch zu flach':'Zu steil',m<10?'Rechts von P₁ verläuft der Graph steiler als deine Gerade. Erhöhe die Steigung.':'Deine Gerade ist in P₁ steiler als der Graph. Verringere die Steigung.')});
+  if(Math.abs(m-10.1875)<=.9){FB(fb,'ok','Passt','Die Gerade berührt den Graphen in P₁.'+WARUM(`Eine Tangente hat dieselbe Steigung wie der Graph an der Berührstelle. Genau berechnet: ${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+sup(n('1,75'),n(2))+o('+')+n(1)+o('≈')+n('10,19'))}. Die Tangente schneidet die x-Achse dann bei ${M(n('1,75')+o('−')+Q('2,1094','10,1875')+o('≈')+n('1,543'))}.`));set(10.19);fertig(32)}
+  else falsch(32,fb,m<10?'Noch zu flach':'Zu steil',(m<10?'Rechts von P₁ verläuft der Graph steiler als deine Gerade. Erhöhe die Steigung.':'Deine Gerade ist in P₁ steiler als der Graph. Verringere die Steigung.')+TIPP('Die genaue Steigung liefert die Ableitung f′(x) = 3x² + 1 an der Stelle 1,75.'))});
 }
 /* Schritt 3 */
 Film($('#film3'));
 $('#c3').addEventListener('click',()=>{const v=$('input[name=q3]:checked')?.value,fb=$('#fb3');
  if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
- if(v==='c'){FB(fb,'ok','Richtig','Die Abstände schrumpfen immer schneller. Nahe der Nullstelle ist der Graph fast gerade, deshalb passt die Tangente dort besonders gut.');fertig(33)}
- else falsch(33,fb,'Schau noch einmal in die Tabelle',v==='a'?'Vergleiche den ersten mit dem dritten Abstand.':'Prüfe es nach: Ist der zweite Abstand wirklich halb so groß wie der erste? Und der dritte halb so groß wie der zweite?')});
+ if(v==='c'){FB(fb,'ok','Richtig','Die Abstände schrumpfen immer schneller.'+WARUM(`Beim Startwert 2 sind die Abstände etwa 0,3846, 0,0941 und 0,0053. Es gilt ${M(Q('0,3846','0,0941')+o('≈')+n(4))} und ${M(Q('0,0941','0,0053')+o('≈')+n(18))}: Jeder Schritt verkleinert den Abstand stärker als der vorige. Der Grund: Nahe der Nullstelle ist der Graph fast gerade, deshalb passt die Tangente dort besonders gut.`));fertig(33)}
+ else falsch(33,fb,'Schau noch einmal in die Tabelle',(v==='a'?'Vergleiche den ersten mit dem dritten Abstand: Sie sind sehr verschieden.':'Bei einer Halbierung wäre jeder Abstand halb so groß wie der vorige.')+TIPP(`Teile zwei benachbarte Abstände durcheinander, zum Beispiel ${MQ('0,3846','0,0941')} und ${MQ('0,0941','0,0053')}. Kommt jedes Mal ungefähr 2 heraus?`))});
 /* Schritt 4 */
 {let ord=[3,0,4,1,2],fertigS=false;const ul=$('#sort');
  const bau=()=>{ul.innerHTML=ord.map((z,q)=>`<li><span class="nr">${q+1}</span><div class="in">${M(zeilen[z][0])}${fertigS?`<span class="gr">${zeilen[z][1]}</span>`:''}</div>${fertigS?'':`<button class="btn" data-mv="${q},-1" aria-label="Zeile ${q+1} nach oben" ${q?'':'disabled'}>↑</button><button class="btn" data-mv="${q},1" aria-label="Zeile ${q+1} nach unten" ${q<4?'':'disabled'}>↓</button>`}</li>`).join('')};
@@ -1016,10 +1024,10 @@ $('#c3').addEventListener('click',()=>{const v=$('input[name=q3]:checked')?.valu
    const nb=$(`[data-mv="${r},${d}"]`,ul);(nb.disabled?$(`[data-mv="${r},${-d}"]`,ul):nb).focus();$('#live').textContent=`Zeile steht jetzt an Position ${r+1}`;$('#fb4').hidden=true});
  bau();
  $('#c4').addEventListener('click',()=>{const q=ord.findIndex((z,k)=>z!==k),fb=$('#fb4');
-  if(q<0){fertigS=true;bau();$('#c4').hidden=true;$('#q4').hidden=false;FB(fb,'ok','Richtige Reihenfolge','Neben jeder Zeile steht jetzt die Begründung. Beantworte noch die Frage darunter.')}
-  else falsch(34,fb,q?`Die ${q===1?'erste Zeile stimmt':`ersten ${q} Zeilen stimmen`}`:'Beginne mit der Tangentengleichung',['In der ersten Zeile kommen noch y und x vor, denn sie gilt für jeden Punkt der Tangente.','Prüfe Zeile 2: Hier werden die Koordinaten des Schnittpunkts mit der x-Achse eingesetzt.','Prüfe Zeile 3: Welcher Summand muss weg, damit das Produkt allein steht?','Prüfe Zeile 4: Wie wird aus dem Produkt die Differenz x₁ − x₀?'][q]||'')});
+  if(q<0){fertigS=true;bau();$('#c4').hidden=true;$('#q4').hidden=false;FB(fb,'ok','Richtige Reihenfolge','Neben jeder Zeile steht jetzt die Begründung. Beantworte noch die Frage darunter.'+WARUM('Jede Zeile entsteht aus der vorigen durch eine Umformung, die auf beiden Seiten dasselbe tut. So wird aus der Tangentengleichung Schritt für Schritt eine Formel für x₁.'))}
+  else falsch(34,fb,q?`Die ${q===1?'erste Zeile stimmt':`ersten ${q} Zeilen stimmen`}`:'Beginne mit der Tangentengleichung',TIPP(['In der ersten Zeile kommen noch y und x vor, denn sie gilt für jeden Punkt der Tangente.','Prüfe Zeile 2: Hier werden die Koordinaten des Schnittpunkts mit der x-Achse eingesetzt, also y = 0 und x = x₁.','Prüfe Zeile 3: Welcher Summand muss weg, damit das Produkt allein steht?','Prüfe Zeile 4: Durch welchen Faktor musst du teilen, damit die Differenz x₁ − x₀ allein steht?'][q]||'Prüfe die letzte Zeile: Wie bekommst du x₁ allein?'))});
  $('#c4b').addEventListener('click',()=>{const v=$('input[name=q4]:checked')?.value,fb=$('#fb4b');if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
-  if(v==='c'){FB(fb,'ok','Richtig','Durch null darf man nicht dividieren. Im Bild wäre die Tangente dann waagerecht.');fertig(34)}else falsch(34,fb,'Noch nicht','Bei welcher Rechenart gibt es ein Verbot für die Zahl 0?')});
+  if(v==='c'){FB(fb,'ok','Richtig','Beim Dividieren durch f′(x₀).'+WARUM(`Danach steht f′(x₀) im Nenner des Bruchs ${M(FX0)}. Durch null darf man nicht teilen. Im Bild wäre die Tangente dann waagerecht und hätte keinen Schnittpunkt mit der x-Achse.`));fertig(34)}else falsch(34,fb,'Noch nicht',(v==='a'?'Beim Einsetzen von y = 0 wird nichts geteilt.':'Subtrahieren darf man jede Zahl, auch f(x₀).')+TIPP('Bei welcher Rechenart ist die Zahl 0 verboten? Suche die Zeile, in der diese Rechenart vorkommt.'))});
  new Plot($('#p4'),F.kub.view,p=>tangBild(p,2)+p.line(2.08,0,2.08,5,'var(--f)','style="stroke-width:2"')+p.txt(p.X(2.08)+8,p.Y(2.5),'f(x₀)','var(--f)','text-anchor="start"'),{alt:'Tangente im Punkt über x0. Sie schneidet die x-Achse bei x1.'});
 }
 /* Schritt 5 */
@@ -1029,11 +1037,13 @@ const okU=new Set();
 function ueben(q){const w=q==='a'?1.75:2-2/11,plus=q==='a'?2.25:2+2/11,tausch=q==='a'?-2:-3.5,v=zahl($('#u'+q).value),fb=$('#fbu'+q);
  if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib dein Ergebnis als Zahl ein, zum Beispiel 1,5.');
  const e=pruefZahl(v,w);
- if(e==='ok'){okU.add(q);FB(fb,'ok','Richtig',q==='a'?'f(2) = 1 und f′(2) = 4, also 2 − 1/4 = 1,75.':'f(2) = 2 und f′(2) = 11, also 2 − 2/11 ≈ 1,8182.');if(okU.size===2)fertig(36);else if(okU.size)$('#live').textContent='Es fehlt noch eine Aufgabe.';return}
+ if(e==='ok'){okU.add(q);FB(fb,'ok','Richtig',q==='a'?`${M(x1+o('=')+n('1,75'))}`+WARUM(`f(2) = 2² − 3 = 1 und f′(2) = 2 · 2 = 4. Eingesetzt: ${M(x1+o('=')+n(2)+o('−')+Q(1,4)+o('=')+n(2)+o('−')+n('0,25')+o('=')+n('1,75'))}.`):`${M(x1+o('≈')+n('1,8182'))}`+WARUM(`f(2) = 2³ − 2 − 4 = 2 und f′(2) = 3 · 2² − 1 = 11. Eingesetzt: ${M(x1+o('=')+n(2)+o('−')+Q(2,11)+o('≈')+n('1,8182'))}.`));if(okU.size===2)fertig(36);else if(okU.size)$('#live').textContent='Es fehlt noch eine Aufgabe.';return}
  if(e==='fast')return FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich. Runde auf vier Nachkommastellen und prüfe die letzte Ziffer.');
- if(Math.abs(v-plus)<.006)return falsch(36,fb,'Achte auf das Vorzeichen','In der Vorschrift wird der Bruch abgezogen, nicht addiert.');
- if(Math.abs(v-tausch)<.006)return falsch(36,fb,'Zähler und Nenner vertauscht','Oben steht der Funktionswert, unten die Ableitung.');
- falsch(36,fb,'Noch nicht','Berechne f(2) und f′(2) einzeln und setze sie dann ein.')}
+ const VS=M(x1+o('=')+x0+o('−')+FX0),nurB=q==='a'?.25:2/11;
+ if(Math.abs(v-plus)<.006)return falsch(36,fb,'Achte auf das Vorzeichen','In der Vorschrift wird der Bruch abgezogen, nicht addiert.'+TIPP(`Rechne noch einmal mit ${VS}.`));
+ if(Math.abs(v-tausch)<.006)return falsch(36,fb,'Zähler und Nenner vertauscht','Oben im Bruch steht der Funktionswert, unten die Ableitung.'+TIPP(`Der Bruch ist ${M(FX0)}.`));
+ if(Math.abs(v-nurB)<.006)return falsch(36,fb,'Fast fertig','Du hast den Bruch richtig berechnet.'+TIPP('Er wird noch vom Startwert 2 abgezogen.'));
+ falsch(36,fb,'Noch nicht',TIPP(`Berechne zuerst f(2) und f′(2) einzeln. ${q==='a'?'Die Ableitung ist f′(x) = 2x.':'Die Ableitung ist f′(x) = 3x² − 1.'} Setze dann in ${VS} ein.`))}
 
 /* ---------- Start ---------- */
 heftBauen();
