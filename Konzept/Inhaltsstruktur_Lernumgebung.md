@@ -65,7 +65,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Auftrag:** Am Graphen von c schätzen, wann die Wirkung endet, dann eine Umformung versuchen.
 - **Sortieraufgabe:** Welche Gleichung ist mit welchem bekannten Verfahren lösbar, welche mit keinem?
 - **Sicherung:** exakte Lösung und Näherungslösung unterscheiden.
-- **Umsetzung (4 Schritte):** Schätzen (Ende der Wirkung am Graphen ablesen) · Umformen (geführte Umformungskette, die im Kreis läuft, dann Frage nach dem Grund) · Sortieren (5 Gleichungen, 4 Verfahren) · Merken (Merkkasten exakt/Näherung, kleine Prüfaufgabe).
+- **Umsetzung (4 Schritte):** Schätzen (Ende der Wirkung am Graphen ablesen) · Umformen (mehrere wählbare Umformungen, t bleibt immer an zwei Stellen, dann Frage nach dem Grund) · Sortieren (5 Gleichungen, 4 Verfahren) · Merken (Merkkasten exakt/Näherung, kleine Prüfaufgabe).
 
 ### Station 2 – Topfschlagen (ca. 20 min)
 - **Runde 1:** Der Graph ist verdeckt. Man tippt x-Werte und erfährt nur f(x). Aus dem Vorzeichenwechsel entsteht die Intervallhalbierung.
@@ -74,9 +74,18 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Ziel:** Die Tangentenidee wird möglichst selbst gefunden, bei Bedarf mit Hilfen.
 - **Sicherungspunkt:** Danach wird die Idee für alle vollständig erklärt.
 - **Umsetzung (4 Schritte):** Suchen (Frau B., Wirkschwelle 4 mg/l, verdeckter Graph von f(t) = c(t) − 4 auf 2 bis 12 h, „Blutproben“, Ziel 0,1 h mit höchstens 8 Proben, Ende bei etwa 7,15 h) · Tangenten-Check (Vorwissen) · Tangente nutzen (Herr C., Wirkschwelle 8 mg/l, f(t) = c(t) − 8, Tangentenstück an jeder Probe, Ziel |f(t)| < 0,02 mit höchstens 4 Proben, Ende bei etwa 5,09 h, dann Frage nach der Strategie) · Merken (Idee des Verfahrens, Bildfolge über drei Newton-Schritte für Herrn C. ab t₀ = 7).
-- **Warum andere Schwellen:** In Station 1 wurde das Ende bei 5 mg/l schon auf etwa 6,5 h abgelesen. Mit derselben Schwelle könnte man in Station 2 das Ergebnis einfach eintragen, und die Suche wäre kein echtes Problem mehr. Deshalb bleibt die Konzentrationskurve gleich, aber die Wirkschwelle wechselt (sie hängt vom Menschen ab), und zwar in jeder Runde neu. Die Ausgangsfrage mit 5 mg/l wird erst in Station 6 mit dem Newton-Verfahren genau beantwortet.
+- **Warum andere Schwellen:** In Station 1 wurde das Ende bei 5 mg/l schon auf etwa 6,5 h abgelesen. Mit derselben Schwelle könnte man in Station 2 das Ergebnis einfach eintragen, und die Suche wäre kein echtes Problem mehr. Deshalb bleibt die Konzentrationskurve gleich, aber die Wirkschwelle wechselt (bei stärkeren Schmerzen ist sie höher), und zwar in jeder Runde neu. Die Ausgangsfrage mit 5 mg/l wird erst in Station 6 mit dem Newton-Verfahren genau beantwortet.
 
 ### Station 3 – Der Tangente folgen (ca. 30 min)
+
+**Fachliche und didaktische Festlegungen nach der Begutachtung (Stationen 1 bis 3)**
+- **Lösbarkeit:** Nie „es gibt keine Lösungsformel“, sondern „mit den Funktionen aus der Schule nicht lösbar“. Für x³ + x − 5 = 0 gibt es eine Formel, für die Tablettengleichung hilft die Lambert-W-Funktion.
+- **Tangente:** beschrieben über gleiche Steigung und Anschmiegen, nicht über „berührt nur“.
+- **Vorzeichenwechsel und Intervallhalbierung:** immer mit Voraussetzung (verschiedene Vorzeichen, kein Sprung).
+- **Startseite:** verrät weder das Ergebnis noch das Scheitern der Umformungen aus Station 1.
+- **Herr C.:** Führt eine Tangente aus dem Zeitraum heraus oder ist sie waagerecht, erklärt die Rückmeldung das (Vorgriff auf Station 5). Vergleich mit gleichem Ziel: Intervallhalbierung acht Proben, Tangente ab 7 Stunden vier.
+- **Station 3:** begründet den Wechsel zu x³ + x − 5. Die dritte Übung, f(x) = 10 − x³, hat eine negative Steigung.
+
 - **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.
 - **Herleitung:** Schritte in die richtige Reihenfolge bringen und begründen, von der Tangentengleichung bis x₁ = x₀ − f(x₀)/f′(x₀). Hilfen je Teilschritt (siehe 5.4).
 - **Sicherung (Merke, fürs Regelheft):** Iterationsvorschrift, Bedingung f′(xₙ) ≠ 0, Rolle des Startwerts.
