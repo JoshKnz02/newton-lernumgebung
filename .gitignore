@@ -1,0 +1,9 @@
+# Nicht ins Repository: fremde Arbeiten (Namen, Matrikelnummern) und Literatur
+Vorherige Projekte/
+Literatur/
+
+# System- und Editordateien
+.DS_Store
+.claude/
+*.tmp
+~$*

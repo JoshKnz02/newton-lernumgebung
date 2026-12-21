@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Newton-Verfahren – Lernumgebung (Prototyp)</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F7F8FC;--surface:#fff;--subtle:#F1F4FA;--text:#172033;--text2:#526078;--border:#DCE2ED;--control:#768299;
+  --primary:#4255C7;--primary-h:#3445AA;--primary-soft:#EEF0FF;
+  --ok:#166B49;--ok-soft:#EAF7EF;--warn:#855300;--warn-soft:#FFF4DC;--err:#B42338;--err-soft:#FFF0F1;
+  --f:#4255C7;--tang:#087C73;--naeh:#B45309;--grid:#E2E7EF;--axis:#64748B;
+  --erk-bg:#F1F4FA;--erk-b:#C9D2E3;--erk-h:#3D4A63;--merke:#1E2A44;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/27px var(--font)}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:32px;line-height:40px;font-weight:680;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:32px;font-weight:600}
+h3{font-size:18px;line-height:26px;font-weight:600}
+h1:focus{outline:none}
+math{font-size:1.08em}
+sub{line-height:0}
+math .cf{color:var(--f)} math .ct{color:var(--tang)} math .cx{color:var(--naeh)}
+.cf{color:var(--f)} .ct{color:var(--tang)} .cx{color:var(--naeh)}
+.fblock{display:block;margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.fblock math{font-size:1.25em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:8px}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:12px 16px;z-index:99}
+.skip:focus{left:8px}
+
+.btn{min-height:44px;padding:9px 18px;border-radius:10px;border:1px solid var(--control);background:#fff;font-size:16px;line-height:24px;font-weight:550;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--subtle)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.pri:hover{background:var(--primary-h)}
+.btn.text{border-color:transparent;background:transparent;color:var(--text2);padding-inline:10px}
+.btn.text:hover{color:var(--text);text-decoration:underline}
+.btn:disabled{color:var(--text2);border-color:var(--border);background:var(--subtle);cursor:not-allowed}
+
+/* Kopf */
+.top{position:sticky;top:0;z-index:20;height:64px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 24px}
+.brand{font-weight:650;border:0;background:none;padding:10px 0;cursor:pointer;white-space:nowrap}
+.top .sp{flex:1}
+.wegbtn{display:none;white-space:nowrap}.kurz{display:none}
+.heftbtn{position:relative}
+.heftbtn .neu{margin-left:8px;background:var(--primary);color:#fff;border-radius:20px;padding:1px 8px;font-size:13px;line-height:18px;display:inline-block}
+.return{position:sticky;top:64px;z-index:15;background:var(--merke);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 24px;flex-wrap:wrap}
+.return .btn{background:#fff;color:var(--text);border-color:#fff}
+.return .btn.text{background:transparent;color:#fff}
+
+/* Lernweg */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr)}
+.weg{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;background:#fff;border-right:1px solid var(--border);padding:24px 16px 20px 20px;display:flex;flex-direction:column}
+.weg h2{font-size:15px;line-height:20px;margin-bottom:12px}
+.weg ol{list-style:none;padding:0}
+.weg .st{position:relative;padding-bottom:4px}
+.weg .st::before{content:"";position:absolute;left:12px;top:22px;bottom:-22px;width:2px;background:var(--border)}
+.weg .st:last-child::before{display:none}
+.weg .st.fertig::before{background:var(--primary)}
+.weg button.s{position:relative;display:flex;gap:12px;align-items:center;width:100%;min-height:44px;text-align:left;border:0;background:none;padding:6px 8px 6px 0;font-size:15px;line-height:20px;cursor:pointer;border-radius:8px}
+.weg button.s:hover span.tx{text-decoration:underline}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--control);background:#fff;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:600;color:var(--text2)}
+.akt>button .dot{border-color:var(--primary);background:var(--primary);color:#fff}
+.fertig>button .dot{border-color:var(--primary);color:var(--primary);background:#fff}
+.akt>button .tx{font-weight:650}
+.vt{display:block;font-size:13px;line-height:17px;color:var(--text2);font-weight:400}
+.weg ol.sub{padding:2px 0 8px 0}
+.sub li{position:relative}
+.sub li::before{content:"";position:absolute;left:12px;top:-6px;bottom:-6px;width:2px;background:var(--border)}
+.sub li.fertig::before{background:var(--border);background-image:linear-gradient(var(--primary),var(--primary));background-size:100% 100%;background-repeat:no-repeat}
+.sub li.neu::before{animation:fill .5s ease-out}
+@keyframes fill{from{background-size:100% 0}}
+.sub button.s{min-height:40px;padding-left:5px;gap:17px}
+.sub .dot{width:16px;height:16px;font-size:10px;position:relative}
+.sub li.akt button.s{background:var(--primary-soft)}
+.weg .nach{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.weg .nach h2{margin-bottom:6px}
+.weg .nach ul{list-style:none;padding:0}
+.weg .nach .dot{border-radius:8px;border-color:var(--border);color:var(--primary)}
+.weg .nach .akt>button .dot{background:var(--primary);border-color:var(--primary);color:#fff}
+.weg .nach .akt>button{background:var(--primary-soft)}
+.weg .foot{margin-top:auto;padding-top:20px;font-size:13px;line-height:18px;color:var(--text2)}
+.weg .foot .btn{font-size:14px;padding-left:0}
+
+/* Inhalt */
+main{padding:32px 32px 72px;min-width:0}
+.page{max-width:1040px;margin:0 auto}
+.lese{max-width:720px}
+.page.lese{max-width:1040px}.page.lese>*{max-width:760px}
+.pos{font-size:15px;line-height:20px;color:var(--text2);margin-bottom:6px}
+.auftrag{font-size:18px;line-height:28px;margin:12px 0 24px;max-width:720px}
+.karte{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.erk{background:var(--erk-bg);border-color:var(--erk-b)}
+.ws{container-type:inline-size}
+.ws2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@container (min-width:740px){.ws2{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
+.plot{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;touch-action:pan-y;line-height:0}
+.plot svg{display:block;width:100%}
+.plot text{font:500 14px var(--font);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.plot text.tick{font-size:12.5px;font-weight:400;fill:var(--text2)}
+.steuer{display:grid;gap:16px}
+.feld label{display:block;font-weight:600;font-size:15px;line-height:22px;margin-bottom:6px}
+.zeile{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{width:120px;min-height:44px;border:1px solid var(--control);border-radius:10px;padding:8px 12px;background:#fff;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:130px;height:44px;accent-color:var(--primary)}
+select{min-height:44px;border:1px solid var(--control);border-radius:10px;background:#fff;padding:8px 12px;max-width:100%}
+.werte{font-size:16px;font-variant-numeric:tabular-nums}
+.fb{border-radius:10px;padding:12px 16px;border:1px solid;background:#fff;margin-top:16px;font-size:16px;line-height:25px}
+.fb b{display:block}
+.fb.ok{border-color:var(--ok);background:var(--ok-soft)} .fb.ok b{color:var(--ok)}
+.fb.no{border-color:var(--err);background:var(--err-soft)} .fb.no b{color:var(--err)}
+.fb.hm{border-color:var(--warn);background:var(--warn-soft)} .fb.hm b{color:var(--warn)}
+
+/* Hilfen */
+.hilfe{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.hilfe .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hilfe .chips strong{margin-right:4px;font-size:16px}
+.chip[aria-expanded=true]{background:var(--primary-soft);border-color:var(--primary)}
+.chip.tipp{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+.hl{margin-top:12px;background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:16px 20px}
+.hl h3{font-size:16px;margin-bottom:4px}
+.hl p+p,.hl p+ol,.hl ol+p{margin-top:10px}
+.hl ol{padding-left:22px}
+.mini{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
+.neben{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;line-height:22px;width:100%}
+th{font-weight:600;text-align:left;color:var(--text2);font-size:14px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-align:middle}
+.film table button{border:0;background:none;min-width:44px;min-height:36px;text-align:left;cursor:pointer;color:var(--primary);text-decoration:underline;padding:0}
+.film tr.akt td{background:var(--primary-soft)}
+.film tr.akt td:first-child{padding-left:6px}
+.film .cap{min-height:54px;font-size:16px}
+.film .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.film .ctl .btn{padding-inline:14px;font-size:15px}
+.film .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:20px;color:var(--text2);margin-top:8px}
+.film .leg b{font-weight:400;margin-right:4px}
+.film .zinfo{font-size:14px;line-height:20px;color:var(--text2);margin-top:6px}
+.btn[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-h)}
+.film .rech{min-height:76px;border-top:1px solid var(--border);padding-top:10px;overflow-x:auto;overflow-y:hidden}
+
+/* Auswahl, Sortieren */
+fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+legend{font-weight:600;padding:0;margin-bottom:8px}
+.opt{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--control)}
+.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt input{width:20px;height:20px;accent-color:var(--primary);flex:none;margin:0}
+.sort{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.sort li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--erk-b);border-radius:10px;padding:6px 6px 6px 14px;min-height:56px}
+.sort .nr{color:var(--text2);width:18px;flex:none}
+.sort .in{padding:6px 0;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden}
+.sort .gr{display:block;font-size:14px;line-height:20px;color:var(--text2)}
+.sort .btn{width:44px;padding:0;flex:none}
+@container (max-width:400px){.sort li{flex-wrap:wrap}.sort .in{flex:1 1 calc(100% - 40px)}.sort .in+.btn{margin-left:auto}}
+
+/* Abschluss, Merke */
+.fertigk{margin-top:24px;background:#fff;border:1px solid var(--primary);border-radius:16px;padding:20px 24px;display:grid;gap:14px}
+.fertigk h2{font-size:18px;line-height:26px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.merke{background:#fff;border:1px solid var(--erk-b);border-left:6px solid var(--merke);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.merke h2{font-size:18px;color:var(--merke)}
+.merke p{margin-top:8px}
+.aufg+.aufg{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
+
+/* Merkheft */
+.heft{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:40;background:#fff;border-left:1px solid var(--border);box-shadow:-8px 0 32px rgb(23 32 51/.14);display:flex;flex-direction:column;transform:translateX(0);transition:transform .2s ease-out}
+.heft.zu{transform:translateX(105%);visibility:hidden;transition:transform .2s ease-out,visibility 0s .2s}
+.heft header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 10px 24px;border-bottom:1px solid var(--border)}
+.heft header h2{font-size:20px;line-height:28px}
+.heft .body{overflow:auto;padding:8px 24px 32px;flex:1}
+.eintrag{padding:20px 0;border-bottom:1px solid var(--border)}
+.eintrag h3{margin-bottom:6px}
+.eintrag p+p{margin-top:8px}
+.eintrag .plot{margin:12px 0}
+.eintrag .btn.text{padding-left:0;color:var(--primary)}
+.eintrag .spaeter{font-size:15px;color:var(--text2)}
+.vorhang{position:fixed;inset:0;background:rgb(23 32 51/.4);z-index:30}
+
+/* Start */
+.startliste{list-style:none;padding:0;margin:16px 0 0}
+.startliste li{border-top:1px solid var(--border)}
+.startliste button{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;text-align:left;width:100%;border:0;background:none;padding:14px 4px;cursor:pointer;min-height:64px}
+.startliste button:hover strong{text-decoration:underline}
+.startliste small{display:block;font-size:15px;line-height:22px;color:var(--text2)}
+.startliste .min{font-size:14px;color:var(--text2);white-space:nowrap}
+.motiv{margin-top:28px}
+.motiv .plot{margin:16px 0 8px}
+.motiv .cap2{font-size:15px;line-height:22px;color:var(--text2)}
+.liste{margin:10px 0 0;padding-left:22px}
+.liste li+li{margin-top:6px}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.zwei .karte h3{margin-bottom:6px}
+.regel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:20px;break-inside:avoid}
+.regel h2{display:flex;gap:12px;align-items:center;font-size:22px;line-height:30px;margin-bottom:10px}
+.regel h2 .nr{flex:none;width:30px;height:30px;border-radius:8px;background:var(--primary-soft);color:var(--primary-h);display:grid;place-items:center;font-size:15px}
+.regel h3{font-size:17px;line-height:24px;margin:16px 0 4px}
+.regel p+p{margin-top:8px}
+.regel .fblock{margin:10px 0}
+.regel .merke2{border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.regel table{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+.regel th,.regel td{border-bottom:1px solid var(--border);padding:6px 12px 6px 0;text-align:right}
+.regel th:first-child,.regel td:first-child{text-align:left}
+.regel .quelle{margin-top:14px;font-size:14px;color:var(--text2);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.regel .quelle .btn{font-size:14px}
+.regel.offen{background:none;border-style:dashed}
+.regel.offen h2{color:var(--text2);margin:0}
+.stand{font-size:15px;color:var(--text2)}
+.hinweis{background:var(--primary-soft);border-radius:12px;padding:14px 18px;margin:28px 0 0;font-size:16px;line-height:25px}
+
+@media (max-width:1199px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .brand{display:none}
+  .wegbtn{display:block}
+  .weg{position:fixed;left:0;top:0;height:100%;width:min(320px,88vw);z-index:40;transition:transform .2s ease-out}
+  .weg.zu{transform:translateX(-105%);visibility:hidden;transition:transform .2s ease-out,visibility 0s .2s}
+  .top{padding:0 16px}
+  main{padding:24px 24px 64px}
+}
+@media (min-width:1200px){.wegzu{display:none}}
+@media (max-width:767px){
+  main{padding:20px 16px 56px}
+  h1{font-size:28px;line-height:36px}
+  .karte{padding:14px}
+  .heft{width:100vw}
+  .top .btn{padding-inline:12px;font-size:15px}
+  .return{padding:8px 16px}
+  .fertigk{padding:18px}
+}
+@media (max-width:479px){
+  .lang{display:none}.kurz{display:inline}
+  .top .btn{font-size:14px;padding-inline:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body[data-ansicht=regeln]>*:not(.shell),body[data-ansicht=regeln] .weg,body[data-ansicht=regeln] .regel .btn,body[data-ansicht=regeln] .regel.offen,body[data-ansicht=regeln] #regeln>.zeile{display:none!important}
+  body[data-ansicht=regeln] .shell{display:block}body[data-ansicht=regeln] main{padding:0}
+  body[data-ansicht=regeln] .regel{border:0;padding:0 0 12px;border-bottom:1px solid #ccc;border-radius:0}
+  body:not([data-ansicht=regeln])>*:not(.heft){display:none!important}
+  .heft,.heft.zu{position:static;width:auto;transform:none;visibility:visible;box-shadow:none;border:0}
+  .heft .body{overflow:visible}.heft .btn,.eintrag.offen{display:none}
+  .eintrag{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">Diese Lernumgebung braucht JavaScript. Öffne sie in einem Browser wie Safari, Chrome, Edge oder Firefox, nicht in einer Dateivorschau.</p></noscript>
+<a class="skip" href="#inhalt" id="skip">Zum Inhalt</a>
+<div class="top" id="top">
+  <button class="brand" data-go="start">Newton-Verfahren</button>
+  <button class="btn wegbtn" id="wegbtn" aria-expanded="false" aria-controls="weg">Dein Weg</button>
+  <span class="sp"></span>
+  <button class="btn heftbtn" id="heftbtn" aria-expanded="false" aria-controls="heft">Merkheft<span class="neu" id="heftneu" hidden>neu</span></button>
+</div>
+<div class="return" id="ret" hidden></div>
+<div class="shell" id="shell">
+  <nav class="weg zu" id="weg" aria-label="Lernweg"></nav>
+  <main id="inhalt" tabindex="-1"></main>
+</div>
+<div class="vorhang" id="vorhang" hidden></div>
+<aside class="heft zu" id="heft" aria-label="Merkheft"></aside>
+<div class="sr" id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const de=(v,d=4)=>{let s=v.toFixed(d);if(d&&!(d===4&&Math.abs(v-s)>1e-9))s=s.replace(/\.?0+$/,'');if(s==='-0')s='0';return s.replace('.',',').replace('-','−')};
+const glatt=v=>Math.abs(v*1e4-Math.round(v*1e4))<1e-6;
+const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Formelsatz (MathML) ---------- */
+const M=(s,b)=>`<math displaystyle="true"${b?' display="block" style="text-align:left"':''}>${s}</math>`;
+const o=s=>`<mo>${s}</mo>`, n=s=>`<mn>${s}</mn>`, i=s=>`<mi>${s}</mi>`, row=(...a)=>`<mrow>${a.join('')}</mrow>`;
+const fr=(a,b)=>`<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`;
+const sup=(a,b)=>`<msup><mrow>${a}</mrow><mrow>${b}</mrow></msup>`;
+const kl=s=>`<mo stretchy="false">(</mo>${s}<mo stretchy="false">)</mo>`;
+const xs=k=>`<msub class="cx"><mi>x</mi><mrow>${k}</mrow></msub>`;
+const f_=a=>`<mrow class="cf"><mi>f</mi>${kl(a)}</mrow>`;
+const fs_=a=>`<mrow class="ct"><mi>f</mi><mtext style="font-family:system-ui,sans-serif">′</mtext>${kl(a)}</mrow>`;
+const x0=xs(n(0)),x1=xs(n(1)),x2=xs(n(2)),xn=xs(i('n')),xn1=xs(i('n')+o('+')+n(1)),X=i('x');
+const p2=`<msup>${X}${n(2)}</msup>`,p3=`<msup>${X}${n(3)}</msup>`;
+const NEWTON=xn1+o('=')+xn+o('−')+fr(f_(xn),fs_(xn));
+const F={
+  kub:{f:x=>x**3+x-5,d:x=>3*x*x+1,ml:row(p3,o('+'),X,o('−'),n(5)),view:[-.2,2.6,-6,8.4],nst:1.5159802276928207},
+  qua:{f:x=>x*x-3,d:x=>2*x,ml:row(p2,o('−'),n(3)),view:[-.2,2.6,-3.8,4],nst:Math.sqrt(3)}
+};
+
+/* ---------- Graph ---------- */
+let pid=0;
+class Plot{
+  constructor(el,view,draw,opt={}){
+    this.el=el;this.view=view;this.draw=draw;this.opt=opt;this.id='c'+(++pid);
+    new ResizeObserver(()=>{if(el.clientWidth!==this.w)this.render()}).observe(el);
+  }
+  X(x){const[a,b]=this.view;return (x-a)/(b-a)*this.w}
+  Y(y){const[,,c,d]=this.view;return this.h-(y-c)/(d-c)*this.h}
+  x(px){const[a,b]=this.view;return a+px/this.w*(b-a)}
+  line(a,b,c,d,col,ex=''){return `<line x1="${this.X(a)}" y1="${this.Y(b)}" x2="${this.X(c)}" y2="${this.Y(d)}" stroke="${col}" stroke-width="2.5" ${ex}/>`}
+  dot(x,y,col,r=6,voll=true){return `<circle cx="${this.X(x)}" cy="${this.Y(y)}" r="${r}" fill="${voll?col:'#fff'}" stroke="${voll?'#fff':col}" stroke-width="${voll?1.5:3}"/>`}
+  txt(px,py,s,col,ex='text-anchor="middle"'){return `<text x="${px}" y="${py}" fill="${col}" ${ex}>${s}</text>`}
+  sub(b,k){return `${b}<tspan dy="4" font-size="11">${k}</tspan>`}
+  curve(f,col='var(--f)'){
+    const[a,b,c,d]=this.view,N=160;let s='';const h=d-c;
+    for(let k=0;k<=N;k++){const x=a+(b-a)*k/N,y=Math.max(c-h,Math.min(d+h,f(x)));s+=(k?'L':'M')+this.X(x).toFixed(1)+' '+this.Y(y).toFixed(1)}
+    return `<path d="${s}" fill="none" stroke="${col}" stroke-width="3"/>`;
+  }
+  render(){
+    const w=this.el.clientWidth;if(!w)return;
+    this.w=w;this.h=this.opt.h||Math.round(Math.max(270,Math.min(430,w*.72)));
+    const[a,b,c,d]=this.view,step=(r,px)=>{const t=r/Math.max(2,px),p=10**Math.floor(Math.log10(t));return [1,2,5,10].map(m=>m*p).find(s=>s>=t-1e-12)};
+    const sx=step(b-a,w/80),sy=step(d-c,this.h/52),dx=Math.max(0,-Math.floor(Math.log10(sx)+1e-9)),dy=Math.max(0,-Math.floor(Math.log10(sy)+1e-9));
+    let g='';const klein=this.opt.klein;
+    const y0=Math.max(0,Math.min(this.h,this.Y(0))),xa=this.X(0),achse=xa>=0&&xa<=w;
+    for(let k=Math.ceil(a/sx);k*sx<=b;k++){const x=this.X(k*sx);g+=`<line x1="${x}" x2="${x}" y1="0" y2="${this.h}" stroke="var(--grid)"/>`;
+      if(!klein&&k&&x>14&&x<w-30)g+=`<text class="tick" x="${x}" y="${y0+17}" text-anchor="middle">${de(k*sx,dx)}</text>`}
+    for(let k=Math.ceil(c/sy);k*sy<=d;k++){const y=this.Y(k*sy);g+=`<line y1="${y}" y2="${y}" x1="0" x2="${w}" stroke="var(--grid)"/>`;
+      if(!klein&&k&&y>14&&y<this.h-6)g+=`<text class="tick" x="${achse?xa+7:7}" y="${y+4}">${de(k*sy,dy)}</text>`}
+    g+=`<line x1="0" x2="${w}" y1="${this.Y(0)}" y2="${this.Y(0)}" stroke="var(--axis)" stroke-width="1.5"/>`;
+    if(achse)g+=`<line x1="${xa}" x2="${xa}" y1="0" y2="${this.h}" stroke="var(--axis)" stroke-width="1.5"/>`;
+    const[lx,ly]=this.opt.ax||['x','y'];if(!klein)g+=this.txt(w-8,this.opt.ax?y0+17:y0-8,lx,'var(--text2)','text-anchor="end"')+(achse?this.txt(xa+10,14,ly,'var(--text2)','text-anchor="start"'):'');
+    this.el.innerHTML=`<svg height="${this.h}" viewBox="0 0 ${w} ${this.h}" role="img" aria-label="${this.opt.alt||'Koordinatensystem'}">${g}${this.draw(this)}</svg>`;
+  }
+  /* Näherungen auf der x-Achse beschriften; neuere haben Vorrang */
+  labels(list,f){
+    let s='';const seen=[];
+    [...list].reverse().forEach(({x,k,col})=>{const px=this.X(x),oben=f(x)<0;
+      if(px<8||px>this.w-8||seen.some(q=>q[1]===oben&&Math.abs(q[0]-px)<26))return;
+      seen.push([px,oben]);s+=this.txt(px,this.Y(0)+(oben?-14:37),this.sub('x',k),col)});
+    return s;
+  }
+}
+const ziehbar=(plot,set)=>{
+  let an=false;const el=plot.el;
+  const mv=e=>set(plot.x(e.clientX-el.getBoundingClientRect().left));
+  el.style.cursor='ew-resize';
+  el.addEventListener('pointerdown',e=>{an=true;el.setPointerCapture(e.pointerId);mv(e)});
+  el.addEventListener('pointermove',e=>{if(an)mv(e)});
+  ['pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>an=false));
+};
+
+/* ---------- Newton-Film ---------- */
+function Film(root,{formel=false,start=2}={}){
+  const N=4;let key='kub',x_0=start,k=0,t=1,auto=true,spiel=false,raf=0,vraf=0,timer=0;
+  root.className='karte erk film ws';
+  const u='fi'+(++pid);
+  root.innerHTML=`<div class="ws2"><div><div class="plot"></div>
+    <p class="leg" aria-hidden="true"><span><b style="color:var(--text)">◆</b> Nullstelle</span><span><b class="cx">●</b> aktuelle Näherung</span><span><b class="cx">○</b> nächste Näherung</span></p>
+    <div class="zeile" role="group" aria-label="Ansicht" style="margin-top:10px"><button class="btn" data-a="auto" aria-pressed="true">Automatisch zoomen</button><button class="btn" data-a="voll" aria-pressed="false">Ganze Ansicht</button></div><p class="zinfo"></p></div>
+    <div class="steuer"><p class="cap" aria-live="polite"></p>
+    <div class="ctl"><button class="btn" data-a="play">Abspielen</button><button class="btn" data-a="back">Schritt zurück</button><button class="btn" data-a="next">Schritt vor</button><button class="btn" data-a="neu">Neu starten</button></div>
+    ${formel?'<div class="rech"></div>':''}
+    <div class="neben"><table><thead></thead><tbody></tbody></table></div>
+    <div class="zeile"><div class="feld"><label for="${u}f">Funktion</label><select id="${u}f"><option value="kub">x³ + x − 5</option><option value="qua">x² − 3</option></select></div>
+    <div class="feld"><label for="${u}s">Startwert (1 bis 2,2)</label><input type="text" id="${u}s" inputmode="decimal" value="${de(start)}" style="width:90px"></div></div>
+    <p class="smsg" role="status" hidden></p></div></div>`;
+  const bahn=()=>{const g=F[key],r=[x_0];for(let q=0;q<N;q++)r.push(r[q]-g.f(r[q])/g.d(r[q]));return r};
+  let B=bahn();
+  /* Ausschnitt: im ersten Schritt der ganze Graph, danach so nah, dass alte Näherung, neue Näherung und Nullstelle gerade hineinpassen */
+  const ziel=()=>{const g=F[key],V=g.view,nr=Math.floor(k/3);if(!auto||nr===0)return V;
+    const xa=B[nr],xb=B[nr+1],r=g.nst,lo=Math.min(xa,xb,r),hi=Math.max(xa,xb,r),h=Math.max((hi-lo)/2*1.6,4e-5),cx=(lo+hi)/2;
+    const ar=(V[3]-V[2])/(V[1]-V[0]),fy=g.f(xa),yl=Math.min(0,fy),yh=Math.max(0,fy),sp=Math.max(yh-yl,ar*h),pad=sp*.22,my=(yl+yh)/2;
+    const W=[cx-h,cx+h,my-sp/2-pad,my+sp/2+pad];
+    return (W[1]-W[0]>=V[1]-V[0]||W[3]-W[2]>=V[3]-V[2])?V:W};
+  const faktor=()=>(F[key].view[1]-F[key].view[0])/(plot.view[1]-plot.view[0]);
+  const info=()=>{const f=faktor();$('.zinfo',root).textContent=f<1.05?'Ansicht: ganzer Graph':`Ansicht: etwa ${Math.round(f).toLocaleString('de-DE')}-fach vergrößert`};
+  const plot=new Plot($('.plot',root),F[key].view,p=>{
+    const g=F[key],nr=Math.floor(k/3),ph=k%3,x=B[nr],y=g.f(x),z=B[nr+1],m=g.d(x),zm=faktor()>1.5;let s='';
+    for(let q=0;q<nr;q++){const yq=g.f(B[q]);s+=p.line(B[q],yq,B[q+1],0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')}
+    s+=p.curve(g.f);
+    if(!zm)s+=p.txt(p.X(key==='kub'?2.12:2.3)-26,p.Y(key==='kub'?6.6:2.7),'f','var(--f)');
+    s+=p.line(x,0,x,ph?y:y*t,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
+    if(ph){const e=ph===1?t:1,ue=.12*(z-x);
+      s+=p.line(x-(z-x)*.25*e,y-m*(z-x)*.25*e,x+(z-x+ue)*e,y+m*(z-x+ue)*e,'var(--tang)','stroke-dasharray="7 5"');
+      if(e>.6&&!zm)s+=p.txt(p.X(x)+(z>x?18:16),p.Y(y)+(y<0?14:-4),'Tangente','var(--tang)',z>x?'text-anchor="start"':`text-anchor="${p.X(x)>p.w-100?'end':'start'}" dx="${p.X(x)>p.w-100?-34:0}"`)}
+    const rx=p.X(g.nst),ry=p.Y(0);s+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`;
+    for(let q=0;q<nr;q++)s+=p.dot(B[q],0,'var(--axis)',4.5);
+    s+=p.dot(x,0,'var(--naeh)');if(ph||t>.95)s+=p.dot(x,y,'var(--naeh)');
+    const L=B.slice(0,nr).map((v,q)=>({x:v,k:q,col:'var(--text2)'}));L.push({x,k:nr,col:'var(--naeh)'});
+    if(ph===2){s+=`<g opacity="${t}">${p.dot(z,0,'var(--naeh)',6,false)}</g>`;L.push({x:z,k:nr+1,col:'var(--naeh)'})}
+    s+=p.labels(L,g.f);
+    if(zm){const[a,b,c,d]=g.view,iw=118,ih=82,ix=8,iy=8,qx=v=>ix+(v-a)/(b-a)*iw,qy=v=>iy+ih-(v-c)/(d-c)*ih;let pa='';
+      for(let q=0;q<=40;q++){const v=a+(b-a)*q/40;pa+=(q?'L':'M')+qx(v)+' '+Math.max(iy,Math.min(iy+ih,qy(g.f(v))))}
+      const vw=p.view,rw=Math.max(9,(vw[1]-vw[0])/(b-a)*iw),rh=Math.max(9,(vw[3]-vw[2])/(d-c)*ih),mx=qx((vw[0]+vw[1])/2),my=qy((vw[2]+vw[3])/2);
+      s+=`<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#fff" stroke="var(--control)" rx="6"/><line x1="${ix}" x2="${ix+iw}" y1="${qy(0)}" y2="${qy(0)}" stroke="var(--axis)"/><path d="${pa}" fill="none" stroke="var(--f)" stroke-width="1.5"/><rect x="${mx-rw/2}" y="${my-rh/2}" width="${rw}" height="${rh}" fill="none" stroke="var(--text)" stroke-width="2"/>`}
+    return s;
+  },{alt:'Graph mit Tangenten. Der aktuelle Zustand ist daneben als Text beschrieben.'});
+  const zoome=(sofort)=>{const Z=ziel(),A=plot.view.slice();cancelAnimationFrame(vraf);
+    if(A.every((v,q)=>Math.abs(v-Z[q])<1e-12*Math.max(1,Math.abs(v)))){info();return}
+    if(sofort||ruhig()){plot.view=Z;plot.render();info();return}
+    const cA=[(A[0]+A[1])/2,(A[2]+A[3])/2],hA=[(A[1]-A[0])/2,(A[3]-A[2])/2],cZ=[(Z[0]+Z[1])/2,(Z[2]+Z[3])/2],hZ=[(Z[1]-Z[0])/2,(Z[3]-Z[2])/2];let s0=0;
+    const st=ts=>{s0=s0||ts;const e=Math.min(1,(ts-s0)/750),q=e<.5?2*e*e:1-(-2*e+2)**2/2;
+      const c=[0,1].map(j=>cA[j]+(cZ[j]-cA[j])*q),h=[0,1].map(j=>hA[j]*(hZ[j]/hA[j])**q);
+      plot.view=[c[0]-h[0],c[0]+h[0],c[1]-h[1],c[1]+h[1]];plot.render();if(e<1)vraf=requestAnimationFrame(st);else{plot.view=Z;plot.render();info()}};
+    vraf=requestAnimationFrame(st)};
+  const cap=()=>{const nr=Math.floor(k/3),ph=k%3,a=M(xs(n(nr))),b=M(xs(n(nr+1)));
+    return ph===0?(nr?`${a} ist die neue Näherung. Von dort geht es wieder senkrecht zum Graphen.`:`Start: Von ${a} = ${de(x_0)} geht es senkrecht zum Graphen.`)
+      :ph===1?`An diesem Punkt des Graphen wird die Tangente angelegt.`
+      :`Die Tangente schneidet die x-Achse bei ${b} ${glatt(B[nr+1])?'=':'≈'} ${de(B[nr+1])}. Das ist die nächste Näherung.`};
+  const ui=()=>{
+    const g=F[key],nr=Math.floor(k/3),ph=k%3;$('.cap',root).innerHTML=cap();
+    $('thead',root).innerHTML=`<tr><th>Schritt</th><th>alt</th>${formel?'':'<th>neu</th><th>Abstand</th>'}${formel?`<th>${M(f_(xn))}</th><th>${M(fs_(xn))}</th><th>neu</th>`:''}</tr>`;
+    let h='';for(let q=0;q<N;q++){if(!(q<nr||(q===nr&&ph===2)))break;const a=B[q],b=B[q+1];
+      h+=`<tr class="${q===nr?'akt':''}"><td><button data-r="${q}" aria-label="Schritt ${q+1} im Graphen zeigen">${q+1}</button></td><td>${de(a)}</td>`+(formel?`<td>${de(g.f(a))}</td><td>${de(g.d(a))}</td><td>${de(b)}</td>`:`<td>${de(b)}</td><td>${Math.abs(b-a)<5e-5?'&lt; 0,0001':de(Math.abs(b-a))}</td>`)+'</tr>'}
+    $('tbody',root).innerHTML=h||`<tr><td colspan="5" style="color:var(--text2)">Hier erscheinen die Näherungen.</td></tr>`;
+    if(formel){const a=B[nr],y=g.f(a);
+      $('.rech',root).innerHTML=M(xs(n(nr+1))+o('=')+xs(n(nr))+o('−')+fr(f_(xs(n(nr))),fs_(xs(n(nr))))+(ph===2?o([a,y,g.d(a)].every(glatt)?'=':'≈')+`<mn class="cx">${de(a)}</mn>`+o('−')+fr(`<mn class="cf">${de(y)}</mn>`,`<mn class="ct">${de(g.d(a))}</mn>`)+o(glatt(B[nr+1])?'=':'≈')+n(de(B[nr+1])):''),1)}
+    $('[data-a=play]',root).textContent=spiel?'Anhalten':'Abspielen';
+    $('[data-a=back]',root).disabled=k===0;$('[data-a=next]',root).disabled=k===3*N-1;
+    $('[data-a=auto]',root).setAttribute('aria-pressed',auto);$('[data-a=voll]',root).setAttribute('aria-pressed',!auto);
+  };
+  const zeig=sofort=>{plot.render();ui();zoome(sofort)};
+  const halt=()=>{spiel=false;cancelAnimationFrame(raf);clearTimeout(timer);t=1};
+  const vor=weiter=>{if(k>=3*N-1){halt();zeig();return}k++;
+    if(ruhig()){t=1;zeig();if(weiter&&spiel)timer=setTimeout(()=>vor(true),1200);return}
+    t=0;ui();zoome();let s0=0;const lauf=z=>{s0=s0||z;const e=Math.min(1,(z-s0)/800);t=1-(1-e)**2;plot.render();if(e<1)raf=requestAnimationFrame(lauf);else{t=1;if(weiter&&spiel)timer=setTimeout(()=>vor(true),k%3===2?900:450)}};
+    raf=requestAnimationFrame(lauf)};
+  root.addEventListener('click',e=>{const r=e.target.closest('[data-r]'),a=e.target.closest('[data-a]')?.dataset.a;
+    if(r){const q=+r.dataset.r;halt();k=q*3+2;zeig();$(`[data-r="${q}"]`,root)?.focus();return}
+    if(!a)return;
+    if(a==='play'){if(spiel){halt();zeig()}else{if(k>=3*N-1)k=0;halt();spiel=true;zeig();timer=setTimeout(()=>vor(true),350)}}
+    if(a==='next'){halt();vor(false)} if(a==='back'){halt();k--;zeig()}
+    if(a==='neu'){halt();k=0;zeig()}
+    if(a==='auto'){auto=true;ui();zoome()} if(a==='voll'){auto=false;ui();zoome()}
+  });
+  const neu=()=>{const v=zahl($('#'+u+'s').value),ms=$('.smsg',root);ms.hidden=true;
+    if(v===null||v<1||v>2.2){ms.hidden=false;ms.textContent='Wähle einen Startwert von 1 bis 2,2. Andere Startwerte untersuchst du in Station 5.';return}
+    halt();x_0=v;key=$('#'+u+'f').value;k=0;B=bahn();plot.view=F[key].view;zeig(true)};
+  $('#'+u+'s')?.addEventListener('change',neu);
+  root.querySelector('select').addEventListener('change',neu);
+  root._stopp=()=>{if(spiel){halt();zeig()}};
+  ui();info();return root;
+}
+
+/* ---------- Eingaben ---------- */
+function zahl(s){s=String(s).trim().replace(/[−–]/g,'-').replace(',','.');
+  let m=s.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+)$/);if(m&&+m[2])return m[1]/m[2];
+  return /^-?\d*\.?\d+$|^-?\d+\.$/.test(s)?+s:null}
+function pruefZahl(v,w){
+  if(Math.abs(v-w)<5e-5+1e-9&&(Math.abs(v-w)<1e-9||Math.abs(v-+w.toFixed(4))<1e-9||Math.abs(v*1e4-Math.round(v*1e4))>1e-6))return 'ok';
+  for(let d=0;d<4;d++)if(Math.abs(v-+w.toFixed(d))<1e-9&&d>0)return 'fast';
+  return Math.abs(v-w)<2e-4?'fast':'no'}
+const FB=(el,art,titel,text)=>{el.hidden=false;el.className='fb '+art;el.innerHTML=`<b>${art==='ok'?'✓ ':art==='no'?'✕ ':'! '}${titel}</b>${text}`};
+
+/* ---------- Inhalte ---------- */
+const STATIONEN=[
+ ['Das Problem','Eine Gleichung, die sich nicht auflösen lässt','ca. 15 min','Eine Konzentrationskurve zeigt, wie lange ein Medikament wirkt. Du versuchst, das Ende der Wirkung zu berechnen, und merkst, warum bekannte Verfahren hier nicht reichen.'],
+ ['Suchen','Eine Nullstelle finden, ohne den Graphen zu sehen','ca. 20 min','Wie beim Topfschlagen tippst du Stellen an und bekommst nur wenig Information zurück. Du findest heraus, wie ein Tangentenstück die Suche verbessert.'],
+ ['Tangente','Der Tangente folgen und die Formel herleiten','ca. 30 min',''],
+ ['Rechnen','Schritt für Schritt wie ein Algorithmus','ca. 30 min','Du führst das Verfahren rechnerisch durch, zuerst mit Hilfe, dann allein, und entscheidest, wann ein Ergebnis genau genug ist.','Vertiefung: Wettrennen'],
+ ['Scheitern','Wann das Verfahren in die Irre führt','ca. 35 min','Du untersuchst Startwerte, bei denen das Verfahren stehen bleibt, im Kreis läuft oder eine unerwartete Nullstelle findet.'],
+ ['Anwenden','Die Anfangsfrage beantworten','ca. 35 min','Du berechnest, wann das Medikament nicht mehr wirkt, und wendest das Verfahren auf eine zweite Situation an.'],
+ ['Forschung','Außen messen, auf das Innere schließen','ca. 15 min','Du erfährst, wie Verfahren vom Newton-Typ in der medizinischen Bildgebung helfen.','Vertiefung']
+];
+const SCHRITTE=['Vermuten','Anlegen','Beobachten','Herleiten','Merken','Üben'];
+const KUB=M(f_(X)+o('=')+F.kub.ml), P0='P<sub>0</sub>', P1='P<sub>1</sub>';
+
+const zeilen=[ // richtige Reihenfolge der Herleitung
+ [i('y')+o('=')+fs_(x0)+o('·')+kl(X+o('−')+x0)+o('+')+f_(x0),'Tangente durch den Punkt des Graphen bei x₀'],
+ [n(0)+o('=')+fs_(x0)+o('·')+kl(x1+o('−')+x0)+o('+')+f_(x0),'Am Schnittpunkt mit der x-Achse ist y = 0 und x = x₁'],
+ [o('−')+f_(x0)+o('=')+fs_(x0)+o('·')+kl(x1+o('−')+x0),'f(x₀) auf beiden Seiten subtrahieren'],
+ [o('−')+fr(f_(x0),fs_(x0))+o('=')+x1+o('−')+x0,'durch f′(x₀) dividieren'],
+ [x1+o('=')+x0+o('−')+fr(f_(x0),fs_(x0)),'x₀ auf beiden Seiten addieren']
+];
+
+const S=[
+{titel:'Wohin führt die Tangente?',
+ auftrag:`Der Graph gehört zu ${KUB}. Wir starten bei ${M(x0+o('=')+n(1))}. Du siehst ein kurzes Stück der Tangente in ${P0}. Schätze, an welcher Stelle die verlängerte Tangente die x-Achse schneidet.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p1"></div><div class="steuer">
+   <div class="feld"><label for="v1">Deine Vermutung</label><div class="zeile"><input type="range" id="v1r" min="0.2" max="2.5" step="0.01" value="1.2" aria-label="Vermutung verschieben"><input type="text" id="v1" inputmode="decimal" value="1,2" style="width:86px"></div></div>
+   <p class="werte" style="color:var(--text2)">Du kannst auch direkt in die Zeichnung tippen.</p>
+   <button class="btn pri" id="c1">Vermutung prüfen</button></div></div><div class="fb" id="fb1" role="status" hidden></div></div>`,
+ hilfe:[`Die Tangente ist eine Gerade. Wie verläuft sie weiter, wenn du das kurze Stück in Gedanken verlängerst?`,
+   `Halte ein Lineal oder die Kante eines Blatts an das Tangentenstück. Lies ab, wo die Kante die x-Achse trifft. Achte darauf: Gesucht ist nicht der Schnittpunkt des Graphen, sondern der Schnittpunkt der Tangente.`,
+   `Von ${P0} (1 | −3) aus muss die Tangente 3 Einheiten nach oben, bis sie die x-Achse erreicht. Ihre Steigung ist 4: Pro Einheit nach rechts geht es 4 Einheiten nach oben. Wie weit musst du also nach rechts?`,
+   `<p>Die Tangente startet im Punkt ${P0} (1 | −3) und hat die Steigung ${M(fs_(n(1))+o('=')+n(4))}.</p><ol><li>Bis zur x-Achse fehlen 3 Einheiten nach oben.</li><li>Bei Steigung 4 braucht man dafür ${M(fr(n(3),n(4)))} = 0,75 Einheiten nach rechts.</li><li>Der Schnittpunkt liegt also bei 1 + 0,75 = 1,75.</li></ol><p>Diese Stelle nennen wir ${M(x1)}. Sie liegt näher an der Nullstelle des Graphen als der Startwert 1. Genau das ist die Idee: Die Tangente ersetzt für einen Moment den Graphen, weil ihre Nullstelle leicht zu finden ist.</p>`],
+ mini:['Eine Gerade geht durch den Punkt (2 | −4) und hat die Steigung 8. Wo schneidet sie die x-Achse?',2.5,'4 Einheiten nach oben, geteilt durch die Steigung 8, sind 0,5 Einheiten nach rechts: 2 + 0,5 = 2,5.'],
+ fund:`Die Tangente schneidet die x-Achse bei ${M(x1+o('=')+n('1,75'))}. Diese Stelle liegt näher an der Nullstelle des Graphen als der Startwert.`,
+ next:'Eine Tangente hat geholfen. Jetzt prüfst du, ob eine zweite noch näher heranführt.',btn:'Weiter: zweite Tangente legen'},
+{titel:'Lege die zweite Tangente an',
+ auftrag:`Wir machen bei ${M(x1+o('=')+n('1,75'))} weiter. Drehe die Gerade um ${P1}, bis sie den Graphen dort nur noch berührt.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p2"></div><div class="steuer">
+   <div class="feld"><label for="v2">Steigung der Geraden</label><div class="zeile"><input type="range" id="v2r" min="1" max="20" step="0.1" value="3" aria-label="Steigung verändern"><input type="text" id="v2" inputmode="decimal" value="3" style="width:86px"></div></div>
+   <p class="werte" id="w2"></p><button class="btn pri" id="c2">Gerade prüfen</button></div></div><div class="fb" id="fb2" role="status" hidden></div></div>`,
+ hilfe:[`Schau dir den Graphen ganz nah bei ${P1} an. Verläuft deine Gerade dort steiler oder flacher als der Graph?`,
+   `Solange die Gerade den Graphen in ${P1} durchquert, passt die Steigung noch nicht. Die Steigung einer Tangente kannst du auch berechnen: mit der Ableitung.`,
+   `Die Ableitung ist ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(1))}. Setze 1,75 ein und stelle das Ergebnis als Steigung ein.`,
+   `<p>Die Tangente in ${P1} hat dieselbe Steigung wie der Graph an dieser Stelle. Diese Steigung liefert die Ableitung:</p><span class="fblock">${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+`<msup>${n('1,75')}${n(2)}</msup>`+o('+')+n(1)+o('≈')+n('10,2'))}</span><p>Mit der Steigung 10,2 berührt die Gerade den Graphen. Sie schneidet die x-Achse bei ${M(x2)} ≈ 1,543. Damit sind wir der Nullstelle noch einmal näher gekommen.</p>`],
+ mini:[`Welche Steigung hat die Tangente an denselben Graphen bei x = 2?`,13,`f′(2) = 3 · 2² + 1 = 13.`],
+ fund:`Auch die zweite Tangente führt näher an die Nullstelle: ${M(x2)} ≈ 1,543.`,
+ next:'Du hast zweimal dasselbe getan. Schau dir nun an, was passiert, wenn man es immer weiter wiederholt.',btn:'Weiter: Wiederholung beobachten'},
+{titel:'Was passiert, wenn man es wiederholt?',
+ auftrag:'Gehe die Schritte einzeln durch oder spiele sie ab. Achte in der Tabelle auf den Abstand zwischen alter und neuer Näherung. Ab dem zweiten Schritt zoomt die Ansicht automatisch heran. Mit „Ganze Ansicht“ siehst du wieder den ganzen Graphen.',
+ html:`<div id="film3"></div><fieldset id="q3"><legend>Wie verändert sich der Abstand zwischen zwei aufeinanderfolgenden Näherungen?</legend>
+   <label class="opt"><input type="radio" name="q3" value="a"> Er bleibt ungefähr gleich.</label>
+   <label class="opt"><input type="radio" name="q3" value="b"> Er halbiert sich in jedem Schritt.</label>
+   <label class="opt"><input type="radio" name="q3" value="c"> Er wird von Schritt zu Schritt viel stärker als um die Hälfte kleiner.</label>
+   <button class="btn pri" id="c3">Antwort prüfen</button></fieldset><div class="fb" id="fb3" role="status" hidden></div>`,
+ hilfe:['Lass den Film bis zum vierten Schritt laufen und lies nur die Spalte „Abstand“ von oben nach unten.',
+   'Vergleiche zwei benachbarte Abstände: Teile den oberen Wert durch den unteren. Kommt ungefähr 2 heraus oder mehr?',
+   'Für den Startwert 2 lauten die ersten Abstände 0,3846 und 0,0941. Der zweite ist etwa ein Viertel des ersten. Vergleiche nun den zweiten mit dem dritten.',
+   `<p>Für ${KUB} und den Startwert 2 erhältst du:</p><ol><li>Abstand 0,3846</li><li>Abstand 0,0941, etwa ein Viertel</li><li>Abstand 0,0053, etwa ein Achtzehntel</li><li>Abstand kleiner als 0,0001</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Nahe der Nullstelle ist der Graph fast gerade. Deshalb ist die Tangente dort ein besonders guter Ersatz. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander.</p>`],
+ mini:['Die Abstände in einer anderen Rechnung sind 0,5 und 0,05. Durch welche Zahl wurde der Abstand geteilt?',10,'0,5 : 0,05 = 10. Das ist deutlich mehr als eine Halbierung.'],
+ fund:'Wiederholt man den Schritt, rücken die Näherungen hier sehr schnell an die Nullstelle heran.',
+ next:'Bisher hast du die neue Stelle abgelesen. Damit man sie genau berechnen kann, brauchst du eine Formel.',btn:'Weiter: Formel herleiten'},
+{titel:'Vom Bild zur Formel',
+ auftrag:`Die fünf Zeilen führen von der Tangentengleichung zu einer Formel für ${M(x1)}. Bringe sie in die richtige Reihenfolge. Beginne mit der Gleichung der Tangente.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div><ol class="sort" id="sort"></ol><div class="zeile" style="margin-top:14px"><button class="btn pri" id="c4">Reihenfolge prüfen</button></div><div class="fb" id="fb4" role="status" hidden></div></div>
+   <div><div class="plot" id="p4"></div><p style="font-size:15px;line-height:23px;margin-top:10px">Die Tangente beginnt über ${M(x0)} in der Höhe ${M(f_(x0))} und trifft die x-Achse bei ${M(x1)}.</p></div></div>
+   <fieldset id="q4" hidden><legend>Bei welcher Umformung muss ${M(fs_(x0)+o('≠')+n(0))} gelten?</legend>
+   <label class="opt"><input type="radio" name="q4" value="a"> Beim Einsetzen von y = 0</label>
+   <label class="opt"><input type="radio" name="q4" value="b"> Beim Subtrahieren von f(x₀)</label>
+   <label class="opt"><input type="radio" name="q4" value="c"> Beim Dividieren durch f′(x₀)</label>
+   <button class="btn pri" id="c4b">Antwort prüfen</button><div class="fb" id="fb4b" role="status" hidden></div></fieldset></div>`,
+ hilfe:[`Welcher Punkt der Tangente ist gesucht? Was gilt dort für die y-Koordinate?`,
+   `Die erste Zeile ist die einzige, in der noch y und x vorkommen. In der zweiten Zeile werden y = 0 und x = x₁ eingesetzt. Danach wird Schritt für Schritt nach x₁ aufgelöst.`,
+   `Die ersten beiden Zeilen lauten:<span class="fblock">${M(zeilen[0][0])}</span><span class="fblock">${M(zeilen[1][0])}</span>Was musst du nun zuerst auf die andere Seite bringen, damit das Produkt allein steht?`,
+   `<p>Links steht die Rechnung mit Zahlen für ${KUB} und x₀ = 1, rechts dieselbe Rechnung allgemein. Dabei ist f(1) = −3 und f′(1) = 4.</p>
+   <div class="neben"><table><thead><tr><th>Mit Zahlen</th><th>Allgemein</th><th>Begründung</th></tr></thead><tbody>
+   ${[['y = 4 · (x − 1) − 3'],['0 = 4 · (x₁ − 1) − 3'],['3 = 4 · (x₁ − 1)'],['0,75 = x₁ − 1'],['x₁ = 1 + 0,75 = 1,75']].map((z,q)=>`<tr><td style="white-space:nowrap">${z[0]}</td><td style="white-space:nowrap">${M(zeilen[q][0])}</td><td>${zeilen[q][1]}</td></tr>`).join('')}</tbody></table></div>
+   <p>Das Ergebnis 1,75 kennst du schon: Es ist die Stelle, die du im ersten Schritt geschätzt hast. Dividieren darf man nur, wenn ${M(fs_(x0))} nicht null ist. Bei ${M(fs_(x0)+o('=')+n(0))} wäre die Tangente waagerecht und hätte keinen einzelnen Schnittpunkt mit der x-Achse.</p>`],
+ mini:[`Nutze die Formel für ${M(f_(X)+o('=')+F.qua.ml)} mit x₀ = 1. Wie groß ist x₁?`,2,'f(1) = −2 und f′(1) = 2. Also x₁ = 1 − (−2)/2 = 1 + 1 = 2.'],
+ fund:`Aus der Tangentengleichung folgt ${M(zeilen[4][0])}, falls ${M(fs_(x0)+o('≠')+n(0))}.`,
+ next:'Dieselbe Rechnung gilt für jeden weiteren Schritt. Das hältst du jetzt allgemein fest.',btn:'Weiter: Regel festhalten'},
+{titel:'Das Newton-Verfahren',
+ auftrag:'Lies den Merkkasten und übertrage ihn in dein Regelheft. Spiele danach den Film ab und verfolge, wie Bild, Rechnung und Tabelle zusammengehören.',
+ html:`<div class="merke"><h2>Merke</h2><p>Mit dem <strong>Newton-Verfahren</strong> bestimmt man Nullstellen näherungsweise. Man wählt einen Startwert ${M(x0)} und berechnet Schritt für Schritt</p><span class="fblock">${M(NEWTON)}</span><p>Dabei muss in jedem Schritt ${M(fs_(xn)+o('≠')+n(0))} gelten.</p><p>Bei einem passenden Startwert nähern sich die Werte einer Nullstelle an. Garantiert ist das nicht: Es hängt von der Funktion und vom Startwert ab.</p></div><div id="film5"></div>`,
+ hilfe:null,
+ fund:'Du kennst jetzt die Rechenvorschrift und weißt, woher sie kommt. Der Merkkasten liegt ab sofort in deinem Merkheft.',
+ next:'Wende die Vorschrift an zwei neuen Funktionen selbst an.',btn:'Weiter: Üben'},
+{titel:'Jetzt du',
+ auftrag:`Berechne jeweils ${M(x1)} mit der Rechenvorschrift. Runde auf vier Nachkommastellen, wenn nötig. Die Vorschrift findest du auch im Merkheft.`,
+ html:`<div class="karte">${[['a',F.qua.ml,2],['b',row(p3,o('−'),X,o('−'),n(4)),2]].map(([q,ml,s])=>`<div class="aufg"><h2 style="font-size:18px;line-height:26px;margin-bottom:8px">Aufgabe ${q}</h2><p style="margin-bottom:12px">${M(f_(X)+o('=')+ml)} mit dem Startwert ${M(x0+o('=')+n(s))}</p>
+   <div class="zeile"><label for="u${q}">${M(x1+o('='))}</label><input type="text" id="u${q}" inputmode="decimal"><button class="btn pri" data-u="${q}">Antwort prüfen</button></div><div class="fb" id="fbu${q}" role="status" hidden></div></div>`).join('')}</div>`,
+ hilfe:['Welche drei Werte brauchst du, um die Vorschrift auszufüllen?',
+   `Bilde zuerst die Ableitung. Berechne dann ${M(f_(n(2)))} und ${M(fs_(n(2)))} getrennt, bevor du alles einsetzt.`,
+   `Aufgabe a: ${M(fs_(X)+o('=')+n(2)+X)}, also f(2) = 1 und f′(2) = 4. Aufgabe b: ${M(fs_(X)+o('=')+n(3)+p2+o('−')+n(1))}. Setze jeweils in die Vorschrift ein.`,
+   `<p><strong>Aufgabe a:</strong> f(2) = 2² − 3 = 1 und f′(2) = 2 · 2 = 4.</p><span class="fblock">${M(x1+o('=')+n(2)+o('−')+fr(n(1),n(4))+o('=')+n('1,75'))}</span><p><strong>Aufgabe b:</strong> f(2) = 2³ − 2 − 4 = 2 und f′(2) = 3 · 2² − 1 = 11.</p><span class="fblock">${M(x1+o('=')+n(2)+o('−')+fr(n(2),n(11))+o('≈')+n('1,8182'))}</span><p>Ist f(x₀) positiv und die Steigung auch, liegt die neue Stelle links vom Startwert. Das passt zum Bild der Tangente.</p>`],
+ mini:[`Berechne x₁ für ${M(f_(X)+o('=')+p2+o('−')+n(5))} mit x₀ = 2.`,2.25,'f(2) = −1 und f′(2) = 4. Also x₁ = 2 − (−1)/4 = 2,25.'],
+ fund:'Du kannst einen Newton-Schritt berechnen und mit der Tangente begründen. Damit ist Station 3 geschafft.',
+ next:'In Station 4 führst du das Verfahren mehrfach aus und entscheidest, wann du aufhören darfst.',btn:'Weiter: Station 4, Rechnen'}
+];
+
+const HEFT=[
+ ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`],
+ ['Tangente aufstellen',1,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`],
+ ['Idee des Verfahrens',2,`<p>Nahe am Berührpunkt ist die Tangente ein guter Ersatz für den Graphen. Ihre Nullstelle ist leicht zu berechnen und dient als nächste Näherung.</p><div class="plot" id="hp"></div>`],
+ ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist x₁ = 1 − (−3)/4 = 1,75.</p>`,5],
+ ['Abbruch und Probe',4,`<p>Man hört auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Danach prüft man das Ergebnis, zum Beispiel mit einem Vorzeichenwechsel von f links und rechts davon.</p>`],
+ ['Guter Startwert',5,`<p>Skizze anfertigen, Vorzeichenwechsel suchen und Abstand zu Extremstellen halten.</p>`],
+ ['Wenn es scheitert',5,`<p>Waagerechte Tangente, Kreislauf zwischen denselben Werten oder eine andere Nullstelle als gesucht.</p>`]
+];
+
+/* ---------- Zustand ---------- */
+const KEY='newton-prototyp-1';
+let Z={fertig:[],letzte:0,heft:false};
+try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&Array.isArray(g.fertig))Z={...Z,...g}}catch(e){}
+const sichern=()=>{try{localStorage.setItem(KEY,JSON.stringify(Z))}catch(e){}};
+let ort={s:0,k:0},zurueck=null,offenHeft=new Set(),neuFertig=-1;
+
+/* ---------- Seiten aufbauen (bleiben erhalten, damit Eingaben bleiben) ---------- */
+const main=$('#inhalt');
+main.innerHTML=`<div class="page" id="start"></div>`+
+ S.map((s,q)=>`<section class="page" id="s${q+1}" hidden><p class="pos">Station 3: Tangente · Schritt ${q+1} von ${S.length}</p><h1 tabindex="-1">${s.titel}</h1><p class="auftrag">${s.auftrag}</p>${s.html}
+  ${s.hilfe?`<div class="hilfe" id="h${q+1}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${q+1}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
+   ${s.hilfe.map((t,z)=>`<div class="hl lese" id="h${q+1}-${z}" hidden><h3>${['Denkanstoß','Ansatz','Teilschritt','Erklärung'][z]}</h3>${z<3?`<div>${t}</div>`:`${t}<div class="mini"><h3>Kurz selbst probieren</h3><p>${s.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${q+1}" aria-label="Deine Antwort"><button class="btn" data-m="${q}">Prüfen</button></div><div class="fb" id="fm${q+1}" role="status" hidden></div></div>`}</div>`).join('')}</div>`:''}
+  <div class="fertigk" id="k${q+1}" hidden><div><h2>Das hast du herausgefunden</h2><p>${s.fund}</p></div><div><h2>Als Nächstes</h2><p>${s.next}</p></div><div><button class="btn pri" data-weiter="${q}">${s.btn}</button></div></div>
+  <div class="nav"><button class="btn" data-zur="${q}">Zurück</button><button class="btn text" data-skip="${q}">Schritt überspringen</button></div></section>`).join('')+
+ `<div class="page lese" id="leer" hidden></div><div class="page lese" id="regeln" hidden></div>`;
+
+/* ---------- Navigation ---------- */
+const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===3?`Station 3, Schritt ${o.k}`:`Station ${o.s}`;
+const hash=o=>o.s===8?'#/regeln':o.s?`#/${o.s}${o.s===3?'/'+o.k:''}`:'#/start';
+const geh=(s,k=0)=>{const z=hash({s,k});if(location.hash===z)zeige();else location.hash=z};
+function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:s===3?Math.min(6,Math.max(1,+(m[2]||1))):0}}
+const roll={};
+function zeige(erst){
+  roll[hash(ort)]=scrollY;$$('.film').forEach(f=>f._stopp&&f._stopp());
+  const rueck=zurueck&&zurueck._geh;ort=lese();
+  if(zurueck&&(rueck||hash(zurueck)===hash(ort)))zurueck=null;
+  $('#start').hidden=ort.s!==0;$('#leer').hidden=ort.s===0||ort.s===3||ort.s===8;$('#regeln').hidden=ort.s!==8;document.body.dataset.ansicht=ort.s===8?'regeln':'';
+  S.forEach((_,q)=>$('#s'+(q+1)).hidden=!(ort.s===3&&ort.k===q+1));
+  if(ort.s===3){Z.letzte=ort.k;if(ort.k===5&&!Z.heft){Z.heft=true;$('#heftneu').hidden=false;$('#live').textContent='Neuer Eintrag im Merkheft: Rechenvorschrift';heftBauen()}if(ort.k===5)fertig(5);sichern()}
+  if(ort.s===0)startBauen();
+  if(ort.s===8)regelnBauen();
+  if(ort.s&&ort.s!==3&&ort.s!==8)leerBauen();
+  wegBauen();retBauen();wegZu(false);
+  $('#wegbtn').innerHTML=ort.s===3?`Station 3<span class="lang"> von 7 · Schritt ${ort.k} von ${S.length}</span><span class="kurz"> · Schritt ${ort.k}/${S.length}</span>`:ort.s===8?'Regelaufschrieb':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
+  document.title=(ort.s?ortName(ort)+' – ':'')+'Newton-Verfahren (Prototyp)';
+  if(!erst){const h=$('h1',ort.s===0?$('#start'):ort.s===3?$('#s'+ort.k):ort.s===8?$('#regeln'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
+}
+function fertig(k){
+  if(!Z.fertig.includes(k)){Z.fertig.push(k);neuFertig=k;sichern();wegBauen();neuFertig=-1}
+  $('#k'+k).hidden=false;$(`[data-skip="${k-1}"]`).hidden=true;
+}
+const IC={heft:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 1.5h7l2 2v9h-9z"/><path d="M5 6h4.5M5 9h4.5"/></svg>',
+ regel:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 2.5h4.5a1.5 1.5 0 0 1 1 .5 1.5 1.5 0 0 1 1-.5h4.5v9H8a1 1 0 0 0-1 1 1 1 0 0 0-1-1H1.5z"/><path d="M7 3v9.5"/></svg>'};
+function wegBauen(){
+  const alle=Z.fertig.length===S.length;
+  $('#weg').innerHTML=`<div class="zeile" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0">Dein Weg</h2><button class="btn text wegzu" data-wegzu>Schließen</button></div>
+  <ol><li class="st ${ort.s===0?'akt':''}"><button class="s" data-go="start" ${ort.s===0?'aria-current="page"':''}><span class="dot" aria-hidden="true"></span><span class="tx">Start</span></button></li>`+
+  STATIONEN.map((t,q)=>{const s=q+1,a=ort.s===s,f=s===3&&alle;
+   return `<li class="st ${a?'akt':f?'fertig':''}"><button class="s" data-go="${s}" ${a&&s!==3?'aria-current="page"':''}><span class="dot" aria-hidden="true">${f&&!a?'✓':s}</span><span class="tx">${t[0]}${t[4]?`<span class="vt">${t[4]}</span>`:''}</span></button>`+
+   (a&&s===3?`<ol class="sub">${SCHRITTE.map((n,z)=>{const d=Z.fertig.includes(z+1),c=ort.k===z+1;return `<li class="${c?'akt ':''}${d?'fertig ':''}${neuFertig===z+1?'neu':''}"><button class="s" data-go="3/${z+1}" ${c?'aria-current="step"':''}><span class="dot" aria-hidden="true">${d?'✓':''}</span><span class="tx">${n}<span style="position:absolute;clip-path:inset(50%)">${d?' (bearbeitet)':' (offen)'}</span></span></button></li>`}).join('')}</ol>`:'')+`</li>`}).join('')+
+  `</ol><div class="nach"><h2>Nachschlagen</h2><ul>
+   <li class="st"><button class="s" data-heftauf><span class="dot" aria-hidden="true">${IC.heft}</span><span class="tx">Merkheft<span class="vt">Kurz, neben der Aufgabe</span></span></button></li>
+   <li class="st ${ort.s===8?'akt':''}"><button class="s" data-go="regeln" ${ort.s===8?'aria-current="page"':''}><span class="dot" aria-hidden="true">${IC.regel}</span><span class="tx">Regelaufschrieb<span class="vt">Ausführlich, zum Übernehmen</span></span></button></li></ul></div>
+  <div class="foot">Dein Lernstand wird nur in diesem Browser gespeichert.<br><button class="btn text" data-loesch>Lernstand löschen</button></div>`;
+}
+function startBauen(){
+  const da=Z.letzte>0,k=Math.max(1,Z.letzte);
+  $('#start').innerHTML=`<div class="lese"><h1 tabindex="-1">Wie findet man eine Nullstelle, die man nicht ausrechnen kann?</h1>
+  <section class="motiv"><h2>Wann wirkt die Tablette nicht mehr?</h2>
+  <p style="margin-top:8px">Nach der Einnahme eines Medikaments steigt seine Konzentration im Blut zuerst an und sinkt dann langsam. Für ein Schmerzmittel gilt ${M(i('c')+kl(i('t'))+o('=')+n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t')))}, mit t in Stunden und c in mg pro Liter. Es wirkt, solange mindestens 5 mg pro Liter im Blut sind.</p>
+  <div class="plot" id="sp"></div><p class="cap2">Die Kurve fällt nach etwa sechs bis sieben Stunden unter die Wirkschwelle. Aber wann genau?</p>
+  <p style="margin-top:16px">Dazu musst du die Gleichung ${M(n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t'))+o('=')+n(5))} lösen. Versuch es ruhig: t steht einmal als Faktor und einmal im Exponenten. Weder Ausklammern noch Logarithmieren hilft. <strong>Für diese Gleichung gibt es keine Lösungsformel.</strong></p></section>
+  <section class="motiv"><h2>Das ist kein Einzelfall</h2><ul class="liste">
+   <li>Beim Ratenkauf steht der Zinssatz in einer Gleichung, die sich nicht nach ihm auflösen lässt.</li>
+   <li>Schon ${M(sup(X,n(3))+o('+')+X+o('−')+n(5)+o('=')+n(0))} ist mit der Schulmathematik nicht exakt lösbar.</li>
+   <li>Wenn dein Taschenrechner oder ein Computerprogramm eine solche Nullstelle ausgibt, hat er sie mit einem Näherungsverfahren berechnet.</li></ul>
+  <p style="margin-top:12px">In sieben Stationen entdeckst du selbst ein solches Verfahren: das <strong>Newton-Verfahren</strong>. Am Ende beantwortest du die Frage nach der Tablette.</p></section>
+  <div class="zwei"><div class="karte"><h3>Am Ende kannst du</h3><ul class="liste"><li>Nullstellen so genau berechnen, wie du willst</li><li>erklären, warum das Verfahren funktioniert</li><li>erkennen, wann es scheitert</li></ul></div>
+  <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
+  <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="3/${k}">${da?`Weiter bei Station 3, Schritt ${k}`:'Station 3 ausprobieren'}</button></div>
+  <p class="hinweis"><strong>Prototyp:</strong> Nur Station 3 ist ausgearbeitet. Die anderen Stationen zeigen, was dort geplant ist.</p>
+  <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}</ol>
+  <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich, mit Beispielen, zum Übernehmen ins Heft.</p></div>`;
+  const c=t=>20*t*Math.exp(-.5*t),T=6.5234;
+  new Plot($('#sp'),[-.7,12.6,-2.2,17.5],p=>{const w=p.Y(5);
+    return p.line(-.7,5,12.6,5,'var(--axis)','stroke-dasharray="6 5" style="stroke-width:2"')+p.txt(p.X(.8),w+20,'Wirkschwelle 5 mg/l','var(--text2)','text-anchor="start"')+
+     p.curve(c)+p.txt(p.X(3.1)+6,p.Y(c(3.1))-6,'c','var(--f)','text-anchor="start"')+
+     p.line(T,0,T,5,'var(--naeh)','stroke-dasharray="3 4" style="stroke-width:1.75"')+p.dot(T,5,'var(--naeh)',7,false)+p.txt(p.X(T)+14,p.Y(5)-12,'?','var(--naeh)','text-anchor="start" font-size="22" font-weight="700"')},
+    {ax:['t in h','c in mg/l'],alt:'Konzentrationskurve: steigt bis etwa 14,7 mg/l nach 2 Stunden und fällt nach etwa 6,5 Stunden unter die Wirkschwelle von 5 mg/l'}).render();
+}
+function leerBauen(){const t=STATIONEN[ort.s-1];
+  $('#leer').innerHTML=`<p class="pos">Station ${ort.s} von 7</p><h1 tabindex="-1">${t[1]}</h1><p class="auftrag">${t[3]}</p><p class="hinweis"><strong>Prototyp:</strong> Diese Station ist noch nicht ausgearbeitet.</p><div class="nav"><button class="btn pri" data-go="3/${Math.max(1,Z.letzte)}">Zu Station 3</button></div>`}
+function retBauen(){const r=$('#ret');r.hidden=!zurueck;if(zurueck)r.innerHTML=`<button class="btn" data-ret>Zurück zu ${ortName(zurueck)}</button><button class="btn text" data-retzu>Hier bleiben</button>`}
+
+/* ---------- Regelaufschrieb: dieselben Einträge wie im Merkheft, ausführlich wie ein Heftaufschrieb ---------- */
+const REGEL=[
+ ()=>`<p>Eine <strong>Nullstelle</strong> einer Funktion f ist eine Stelle x, an der f(x) = 0 gilt. Am Graphen ist das ein Schnittpunkt mit der x-Achse.</p>
+  <p>Viele Gleichungen lassen sich nicht nach x auflösen, zum Beispiel ${M(sup(X,n(3))+o('+')+X+o('−')+n(5)+o('=')+n(0))} oder ${M(n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t'))+o('=')+n(5))}. Dann berechnet man eine <strong>Näherung</strong>.</p>
+  <div class="merke2">Zu einer Näherung gehört immer die Angabe, wie genau sie ist. Beispiel: x ≈ 1,516 auf drei Nachkommastellen genau.</div>`,
+ ()=>`<p>Die Tangente an den Graphen von f im Punkt P(a | f(a)) geht durch P und hat dort dieselbe Steigung wie der Graph, also f′(a).</p>
+  <div class="merke2">Tangentengleichung:<span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span></div>
+  <h3>Beispiel</h3><p>${KUB}, Berührstelle a = 1.</p>
+  <ol class="liste"><li>Funktionswert: f(1) = 1 + 1 − 5 = −3</li><li>Ableitung: f′(x) = 3x² + 1, also f′(1) = 4</li><li>Einsetzen: y = 4 · (x − 1) + (−3) = 4x − 7</li></ol>`,
+ ()=>`<p>Nahe am Berührpunkt verläuft die Tangente fast genauso wie der Graph. Deshalb liegt ihre Nullstelle meist näher an der gesuchten Nullstelle als der Startwert. Die Nullstelle einer Geraden ist leicht zu berechnen.</p>
+  <h3>Vorgehen</h3><ol class="liste"><li>Wähle einen Startwert x₀ in der Nähe der Nullstelle.</li><li>Lege im Punkt (x₀ | f(x₀)) die Tangente an den Graphen.</li><li>Die Nullstelle der Tangente ist die nächste Näherung x₁.</li><li>Wiederhole das mit x₁, x₂, … bis die Näherung genau genug ist.</li></ol>
+  <div class="plot" id="rp"></div><p class="cap2">Skizze: Die Tangente in x₀ schneidet die x-Achse bei x₁, nahe an der Nullstelle.</p>`,
+ ()=>`<h3>Herleitung</h3><p>Die Tangente in x₀ hat die Gleichung y = f′(x₀) · (x − x₀) + f(x₀). An ihrer Nullstelle x₁ ist y = 0:</p>
+  <span class="fblock">${M(n(0)+o('=')+fs_(xs(n(0)))+o('·')+kl(xs(n(1))+o('−')+xs(n(0)))+o('+')+f_(xs(n(0))))}</span>
+  <p>Man subtrahiert f(x₀), teilt durch f′(x₀) und addiert x₀:</p>
+  <span class="fblock">${M(xs(n(1))+o('=')+xs(n(0))+o('−')+fr(f_(xs(n(0))),fs_(xs(n(0)))))}</span>
+  <div class="merke2"><strong>Newton-Verfahren.</strong> Ausgehend von einem Startwert x₀ berechnet man nacheinander<span class="fblock">${M(NEWTON)}</span>für n = 0, 1, 2, … Bedingung: ${M(fs_(xn)+o('≠')+n(0))}.</div>
+  <h3>Beispiel</h3><p>${KUB}, f′(x) = 3x² + 1, Startwert x₀ = 1. Gerundet auf vier Nachkommastellen:</p>
+  <div class="neben"><table><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr></thead><tbody>
+  <tr><td>0</td><td>1</td><td>−3</td><td>4</td><td>1,75</td></tr><tr><td>1</td><td>1,75</td><td>2,1094</td><td>10,1875</td><td>1,5429</td></tr><tr><td>2</td><td>1,5429</td><td>0,2162</td><td>8,1420</td><td>1,5164</td></tr><tr><td>3</td><td>1,5164</td><td>0,0032</td><td>7,8983</td><td>1,5160</td></tr></tbody></table></div>
+  <p>Die Nullstelle liegt bei x ≈ 1,516.</p>`,
+ ()=>`<p>Man hört auf, wenn sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern. Danach prüft man mit einem Vorzeichenwechsel: Ist f links und rechts der Näherung verschieden, liegt die Nullstelle dazwischen.</p>`,
+ ()=>`<ol class="liste"><li>Skizze anfertigen oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li></ol>`,
+ ()=>`<p>Das Verfahren kann scheitern: bei einer waagerechten Tangente (f′(xₙ) = 0), wenn es zwischen denselben Werten hin und her springt oder wenn es eine andere Nullstelle findet als gesucht.</p>`
+];
+function regelnBauen(){
+  const zahl=HEFT.filter((_,q)=>frei(q)).length;
+  $('#regeln').innerHTML=`<p class="pos">Nachschlagen</p><h1 tabindex="-1">Regelaufschrieb</h1>
+  <p class="auftrag">Hier steht ausführlich, was im Merkheft kurz zusammengefasst ist. Du kannst es in dein Heft übernehmen oder ausdrucken. Neue Regeln kommen dazu, sobald du sie in einer Station erarbeitet hast.</p>
+  <div class="zeile" style="justify-content:space-between"><p class="stand">${zahl} von ${HEFT.length} Regeln erarbeitet</p><button class="btn" data-druck>Regelaufschrieb drucken</button></div>`+
+  HEFT.map((e,q)=>frei(q)?`<section class="regel"><h2><span class="nr">${q+1}</span>${e[0]}</h2>${REGEL[q]()}<p class="quelle">Erarbeitet in Station ${e[1]}<button class="btn text" data-link="${e[1]===3?'3/4':e[1]}">In der Station ansehen</button></p></section>`
+    :`<section class="regel offen"><h2><span class="nr">${q+1}</span>${e[0]}</h2><p class="spaeter">Kommt in Station ${e[1]} dazu.</p></section>`).join('');
+  const rp=$('#rp');if(rp)new Plot(rp,[-.2,2.6,-6,8.4],p=>tangBild(p,2),{h:220,alt:'Graph mit Tangente in x0, die die x-Achse bei x1 nahe der Nullstelle schneidet'}).render();
+}
+
+/* ---------- Merkheft und Lernweg öffnen ---------- */
+const heft=$('#heft'),weg=$('#weg'),schmal=()=>innerWidth<900;
+const frei=q=>q<3||(q===3&&Z.heft);
+function heftBauen(){
+  heft.innerHTML=`<header><h2 tabindex="-1">Merkheft</h2><button class="btn" data-heftzu>Zurück zur Aufgabe</button></header><div class="body">`+
+  HEFT.map((e,q)=>{const da=frei(q),auf=da||offenHeft.has(q);
+   return `<section class="eintrag ${da?'':'offen'}"><h3>${e[0]}</h3>${auf?e[2]+`<button class="btn text" data-link="${e[1]===3?'3/4':e[1]}">Ausführlich in Station ${e[1]}</button>`:`<p class="spaeter">Kommt in Station ${e[1]} dazu.</p><button class="btn text" data-auf="${q}">Trotzdem ansehen</button>`}</section>`}).join('')+
+  `<div class="zeile" style="margin-top:20px"><button class="btn" data-link="regeln">Ausführlicher Regelaufschrieb</button><button class="btn" data-druck>Merkheft drucken</button></div></div>`;
+  new Plot($('#hp'),[-.2,2.6,-6,8.4],p=>tangBild(p,2),{h:190,klein:true,alt:'Graph mit Tangente, die die x-Achse nahe der Nullstelle schneidet'}).render();
+}
+const tangBild=(p,x)=>{const g=F.kub,y=g.f(x),m=g.d(x),z=x-y/m;return p.curve(g.f)+p.line(x,0,x,y,'var(--axis)','stroke-dasharray="3 4"')+p.line(z-.12,-.12*m,x+.15,y+.15*m,'var(--tang)','stroke-dasharray="7 5"')+p.dot(x,0,'var(--naeh)')+p.dot(x,y,'var(--naeh)')+p.dot(z,0,'var(--naeh)',6,false)+p.txt(p.X(x),p.Y(0)+(p.opt.klein?22:37),p.sub('x',0),'var(--naeh)')+p.txt(p.X(z),p.Y(0)+(p.opt.klein?22:37),p.sub('x',1),'var(--naeh)')};
+function heftAuf(){heft.classList.remove('zu');$('#heftbtn').setAttribute('aria-expanded','true');$('#heftneu').hidden=true;if(schmal()){$('#shell').inert=true;$('#top').inert=true}$('h2',heft).focus({preventScroll:true})}
+function heftZu(fokus=true){if(heft.classList.contains('zu'))return;heft.classList.add('zu');$('#heftbtn').setAttribute('aria-expanded','false');$('#shell').inert=false;$('#top').inert=false;if(fokus)$('#heftbtn').focus({preventScroll:true})}
+function wegAuf(){weg.classList.remove('zu');$('#vorhang').hidden=false;$('#wegbtn').setAttribute('aria-expanded','true');main.inert=true;$('[data-wegzu]').focus()}
+function wegZu(fokus=true){if(weg.classList.contains('zu'))return;weg.classList.add('zu');$('#vorhang').hidden=true;$('#wegbtn').setAttribute('aria-expanded','false');main.inert=false;if(fokus)$('#wegbtn').focus()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(e.target.id==='vorhang')return wegZu();
+  if(e.target.id==='skip'){e.preventDefault();main.focus();return}
+  if(!b)return;const d=b.dataset;
+  if(b.id==='heftbtn')return heft.classList.contains('zu')?heftAuf():heftZu();
+  if(b.id==='wegbtn')return wegAuf();
+  if('wegzu' in d)return wegZu();
+  if('heftauf' in d){wegZu(false);return heftAuf()}
+  if('heftzu' in d)return heftZu();
+  if('druck' in d)return print();
+  if('auf' in d){const y=$('.body',heft).scrollTop;offenHeft.add(+d.auf);heftBauen();$('.body',heft).scrollTop=y;$(`.eintrag:nth-of-type(${+d.auf+1}) button`,heft)?.focus({preventScroll:true});return}
+  if('link' in d){const von={...ort};heftZu(false);const[s,k]=d.link==='regeln'?[8,0]:d.link.split('/');if(hash({s:+s,k:+k||0})!==hash(ort))zurueck=zurueck||von;return geh(+s,+k||0)}
+  if('ret' in d){const z=zurueck;zurueck._geh=true;return geh(z.s,z.k)}
+  if('retzu' in d){zurueck=null;return retBauen()}
+  if('go' in d){zurueck=null;if(d.go==='start')return geh(0);if(d.go==='regeln')return geh(8);const[s,k]=d.go.split('/');return geh(+s,+k||(+s===3?1:0))}
+  if('weiter' in d){const q=+d.weiter;return q<S.length-1?geh(3,q+2):geh(4)}
+  if('skip' in d){const q=+d.skip;return q<S.length-1?geh(3,q+2):geh(4)}
+  if('zur' in d){const q=+d.zur;return q?geh(3,q):geh(0)}
+  if('loesch' in d){if(d.sicher){try{localStorage.removeItem(KEY)}catch(x){}location.hash='#/start';location.reload();return}d.sicher='1';b.textContent='Wirklich löschen? Hier noch einmal tippen.';return}
+  if('h' in d){const box=b.closest('.hilfe'),q=+box.id.slice(1),z=+d.h,el=$(`#h${q}-${z}`),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.classList.remove('tipp');
+    if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3)fertig(q)}return}
+  if('m' in d){const q=+d.m,v=zahl($('#m'+(q+1)).value),fb=$('#fm'+(q+1)),[,w,l]=S[q].mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return pruefZahl(v,w)==='ok'?FB(fb,'ok','Richtig',l):FB(fb,'no','Noch nicht',`Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.`)}
+  if('u' in d)return ueben(d.u);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!heft.classList.contains('zu'))heftZu();else wegZu()}
+  if(e.key==='Enter'&&e.target.matches('input[type=text]')){const x={v1:'#c1',v2:'#c2',ua:'[data-u=a]',ub:'[data-u=b]'}[e.target.id]||(e.target.id[0]==='m'?`[data-m="${e.target.id.slice(1)-1}"]`:null);if(x)$(x).click()}});
+
+/* ---------- Fehlversuche ---------- */
+const vers={};
+function falsch(k,el,titel,text){vers[k]=(vers[k]||0)+1;let zus='';
+  if(vers[k]>=2){const c=$$('.chip',$('#h'+k)).find(b=>b.getAttribute('aria-expanded')==='false'&&!b.disabled);if(c){c.classList.add('tipp');zus=` Unter der Aufgabe hilft dir „${c.textContent}“ weiter.`}}
+  FB(el,'no',titel,text+zus)}
+
+/* Schritt 1 */
+{let g=1.2,gez=false;
+ const p=new Plot($('#p1'),F.kub.view,p=>{const e=.3;let s=p.curve(F.kub.f)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)');
+   if(gez)s+=p.line(.55,-3-4*.45,2.35,-3+4*1.35,'var(--tang)','stroke-dasharray="7 5"')+p.txt(p.X(2.3),p.Y(1.15),'Tangente','var(--tang)');
+   s+=p.line(1-e,-3-4*e,1+e,-3+4*e,'var(--tang)','style="stroke-width:4"')+p.line(1,0,1,-3,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')+p.dot(1,0,'var(--naeh)')+p.dot(1,-3,'var(--naeh)')+p.txt(p.X(1)+20,p.Y(-3)+18,p.sub('P',0),'var(--naeh)')+p.txt(p.X(1),p.Y(0)-14,p.sub('x',0),'var(--naeh)');
+   const px=p.X(g),py=p.Y(0);
+   s+=`<path d="M${px} ${py-4} l-9 -16 h18 z" fill="var(--text)"/>`+p.txt(Math.max(60,Math.min(p.w-60,px)),py-28,'deine Vermutung','var(--text)');
+   if(gez)s+=p.dot(1.75,0,'var(--naeh)',6,false)+p.txt(p.X(1.75),py+37,p.sub('x',1),'var(--naeh)');
+   return s},{alt:'Graph von f mit Punkt P0 bei x gleich 1, y gleich minus 3 und einem kurzen Tangentenstück'});
+ const set=v=>{g=Math.max(.2,Math.min(2.5,Math.round(v*100)/100));$('#v1').value=de(g,2);$('#v1r').value=g;p.render()};
+ $('#v1r').addEventListener('input',e=>set(+e.target.value));$('#v1').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});ziehbar(p,set);
+ $('#c1').addEventListener('click',()=>{const v=zahl($('#v1').value),fb=$('#fb1');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
+  if(Math.abs(g-1.75)<=.08){gez=true;p.render();FB(fb,'ok','Gut geschätzt','Die Tangente schneidet die x-Achse bei 1,75. Du siehst sie jetzt verlängert in der Zeichnung.');fertig(1)}
+  else if(Math.abs(g-F.kub.nst)<.07)falsch(1,fb,'Das ist die Nullstelle des Graphen','Gesucht ist die Stelle, an der die gerade Tangente die x-Achse trifft. Der Graph biegt sich von ihr weg.');
+  else falsch(1,fb,'Noch nicht getroffen',g<1.75?'Verlängere das Tangentenstück nach rechts oben. Es erreicht die x-Achse weiter rechts.':'Das Tangentenstück steigt recht steil. Es erreicht die x-Achse weiter links.')});
+ $('#h1').addEventListener('click',e=>{if(e.target.dataset.h==='3'){gez=true;p.render()}});
+}
+/* Schritt 2 */
+{let m=3;const a=1.75,y=F.kub.f(a);
+ const p=new Plot($('#p2'),F.kub.view,p=>p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.curve(F.kub.f)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')
+   +p.line(a-3,y-3*m,a+3,y+3*m,'var(--tang)','stroke-dasharray="7 5"')+p.line(a,0,a,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')
+   +p.dot(1,0,'var(--axis)',4.5)+p.dot(a,0,'var(--naeh)')+p.dot(a,y,'var(--naeh)')+p.txt(p.X(a)+20,p.Y(y)+16,p.sub('P',1),'var(--naeh)')
+   +p.dot(a-y/m,0,'var(--naeh)',6,false)+p.labels([{x:1,k:0,col:'var(--text2)'},{x:a,k:1,col:'var(--naeh)'}],F.kub.f),{alt:'Graph von f mit einer drehbaren Geraden durch P1'});
+ const set=v=>{m=Math.max(1,Math.min(20,Math.round(v*100)/100));$('#v2').value=de(m,2);$('#v2r').value=m;$('#w2').textContent=`Die Gerade schneidet die x-Achse bei ${de(a-y/m,3)}.`;p.render()};
+ $('#v2r').addEventListener('input',e=>set(+e.target.value));$('#v2').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});set(3);
+ $('#c2').addEventListener('click',()=>{const v=zahl($('#v2').value),fb=$('#fb2');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
+  if(Math.abs(m-10.1875)<=.9){FB(fb,'ok','Passt','Die Gerade berührt den Graphen. Genau berechnet ist die Steigung f′(1,75) ≈ 10,2. Der Schnittpunkt liegt dann bei etwa 1,543.');set(10.19);fertig(2)}
+  else falsch(2,fb,m<10?'Noch zu flach':'Zu steil',m<10?'Rechts von P₁ verläuft der Graph steiler als deine Gerade. Erhöhe die Steigung.':'Deine Gerade ist in P₁ steiler als der Graph. Verringere die Steigung.')});
+}
+/* Schritt 3 */
+Film($('#film3'));
+$('#c3').addEventListener('click',()=>{const v=$('input[name=q3]:checked')?.value,fb=$('#fb3');
+ if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
+ if(v==='c'){FB(fb,'ok','Richtig','Die Abstände schrumpfen immer schneller. Nahe der Nullstelle ist der Graph fast gerade, deshalb passt die Tangente dort besonders gut.');fertig(3)}
+ else falsch(3,fb,'Schau noch einmal in die Tabelle',v==='a'?'Vergleiche den ersten mit dem dritten Abstand.':'Prüfe es nach: Ist der zweite Abstand wirklich halb so groß wie der erste? Und der dritte halb so groß wie der zweite?')});
+/* Schritt 4 */
+{let ord=[3,0,4,1,2],fertigS=false;const ul=$('#sort');
+ const bau=()=>{ul.innerHTML=ord.map((z,q)=>`<li><span class="nr">${q+1}</span><div class="in">${M(zeilen[z][0])}${fertigS?`<span class="gr">${zeilen[z][1]}</span>`:''}</div>${fertigS?'':`<button class="btn" data-mv="${q},-1" aria-label="Zeile ${q+1} nach oben" ${q?'':'disabled'}>↑</button><button class="btn" data-mv="${q},1" aria-label="Zeile ${q+1} nach unten" ${q<4?'':'disabled'}>↓</button>`}</li>`).join('')};
+ ul.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const[q,d]=b.dataset.mv.split(',').map(Number),r=q+d;[ord[q],ord[r]]=[ord[r],ord[q]];bau();
+   const nb=$(`[data-mv="${r},${d}"]`,ul);(nb.disabled?$(`[data-mv="${r},${-d}"]`,ul):nb).focus();$('#live').textContent=`Zeile steht jetzt an Position ${r+1}`;$('#fb4').hidden=true});
+ bau();
+ $('#c4').addEventListener('click',()=>{const q=ord.findIndex((z,k)=>z!==k),fb=$('#fb4');
+  if(q<0){fertigS=true;bau();$('#c4').hidden=true;$('#q4').hidden=false;FB(fb,'ok','Richtige Reihenfolge','Neben jeder Zeile steht jetzt die Begründung. Beantworte noch die Frage darunter.')}
+  else falsch(4,fb,q?`Die ${q===1?'erste Zeile stimmt':`ersten ${q} Zeilen stimmen`}`:'Beginne mit der Tangentengleichung',['In der ersten Zeile kommen noch y und x vor, denn sie gilt für jeden Punkt der Tangente.','Prüfe Zeile 2: Hier werden die Koordinaten des Schnittpunkts mit der x-Achse eingesetzt.','Prüfe Zeile 3: Welcher Summand muss weg, damit das Produkt allein steht?','Prüfe Zeile 4: Wie wird aus dem Produkt die Differenz x₁ − x₀?'][q]||'')});
+ $('#c4b').addEventListener('click',()=>{const v=$('input[name=q4]:checked')?.value,fb=$('#fb4b');if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
+  if(v==='c'){FB(fb,'ok','Richtig','Durch null darf man nicht dividieren. Im Bild wäre die Tangente dann waagerecht.');fertig(4)}else falsch(4,fb,'Noch nicht','Bei welcher Rechenart gibt es ein Verbot für die Zahl 0?')});
+ new Plot($('#p4'),F.kub.view,p=>tangBild(p,2)+p.line(2.08,0,2.08,5,'var(--f)','style="stroke-width:2"')+p.txt(p.X(2.08)+8,p.Y(2.5),'f(x₀)','var(--f)','text-anchor="start"'),{alt:'Tangente im Punkt über x0. Sie schneidet die x-Achse bei x1.'});
+}
+/* Schritt 5 */
+Film($('#film5'),{formel:true,start:1});
+/* Schritt 6 */
+const okU=new Set();
+function ueben(q){const w=q==='a'?1.75:2-2/11,plus=q==='a'?2.25:2+2/11,tausch=q==='a'?-2:-3.5,v=zahl($('#u'+q).value),fb=$('#fbu'+q);
+ if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib dein Ergebnis als Zahl ein, zum Beispiel 1,5.');
+ const e=pruefZahl(v,w);
+ if(e==='ok'){okU.add(q);FB(fb,'ok','Richtig',q==='a'?'f(2) = 1 und f′(2) = 4, also 2 − 1/4 = 1,75.':'f(2) = 2 und f′(2) = 11, also 2 − 2/11 ≈ 1,8182.');if(okU.size===2)fertig(6);else if(okU.size)$('#live').textContent='Es fehlt noch eine Aufgabe.';return}
+ if(e==='fast')return FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich. Runde auf vier Nachkommastellen und prüfe die letzte Ziffer.');
+ if(Math.abs(v-plus)<.006)return falsch(6,fb,'Achte auf das Vorzeichen','In der Vorschrift wird der Bruch abgezogen, nicht addiert.');
+ if(Math.abs(v-tausch)<.006)return falsch(6,fb,'Zähler und Nenner vertauscht','Oben steht der Funktionswert, unten die Ableitung.');
+ falsch(6,fb,'Noch nicht','Berechne f(2) und f′(2) einzeln und setze sie dann ein.')}
+
+/* ---------- Start ---------- */
+heftBauen();
+S.forEach((_,q)=>{if(Z.fertig.includes(q+1))fertig(q+1)});
+addEventListener('hashchange',()=>zeige());
+zeige(true);
+</script>
+</body>
+</html>

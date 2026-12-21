@@ -1,0 +1,246 @@
+# Lernumgebung Newton-Verfahren: Inhaltsstruktur
+
+Entwurf 3 · 21.12.2026 · zur Abstimmung in der Gruppe
+
+## 1. Eckdaten
+
+| | Vorschlag |
+|---|---|
+| Zielgruppe | Leistungsfach Mathematik, Klasse 11/12, Selbststudium |
+| Voraussetzungen | Ableitung als Tangentensteigung, Tangentengleichung, Nullstellen; für den Leitkontext e-Funktion und Produktregel |
+| Umfang | Kernweg etwa 2 Doppelstunden, mit Vertiefung etwa 3 (Schätzwerte, vor Abgabe erproben) |
+| Form | eine HTML-Datei, offline nutzbar, ohne Konto und ohne Datenübertragung; dazu ein druckbares Begleitheft |
+| Leitfrage | Wie findet man eine Nullstelle, die man nicht ausrechnen kann, und wann darf man dem Ergebnis trauen? |
+
+**Bildungsplanbezug.** Das Thema ist im Leistungsfach nicht außercurricular. Der Bildungsplan (V2) verlangt unter 3.4.1 (2), „ein iteratives Verfahren zur näherungsweisen Bestimmung von Nullstellen“ zu begründen und durchzuführen. Das Newton-Verfahren selbst wird nicht genannt. Im Basisfach fehlt der Punkt; dort wäre es eine Erweiterung.
+
+Anknüpfungspunkte aus früheren Klassen:
+- iteratives Verfahren zur Bestimmung einer Wurzel (Klasse 7/8)
+- Nullstellen näherungsweise mit digitalen Hilfsmitteln (Klasse 9/10, 3.3.1 (9))
+- Tangente als lineare Approximation (Klasse 9/10, 3.3.4 (17))
+
+Prozessbezogen: Probleme lösen 2.2 (3, 5, 6, 15), Modellieren 2.3 (5, 10–12), Umgang mit symbolischen, formalen und technischen Elementen 2.4 (5–7, 10).
+
+## 2. Lernziele
+
+Die Lernenden können …
+1. begründen, warum man Näherungsverfahren braucht.
+2. einen Newton-Schritt am Graphen ausführen und beschreiben.
+3. die Iterationsvorschrift aus der Tangente herleiten.
+4. das Verfahren mit passendem Startwert und Abbruchkriterium durchführen.
+5. erklären, warum es scheitern oder eine andere Nullstelle liefern kann.
+6. ein Ergebnis im Sachzusammenhang deuten und prüfen.
+
+## 3. Roter Faden
+
+**Suchen mit wenig Information.** Beim Topfschlagen kennt man nur „kälter“ oder „wärmer“. Genauso kennt ein Rechner nicht den ganzen Graphen, sondern nur einzelne Werte. Das Bild stammt aus dem Umfeld der Podcastfolge: Dort ist Topfschlagen eine Idee, um Lösungsfindung zu veranschaulichen. Die Übertragung auf die Nullstellensuche ist unsere eigene.
+
+**Leitkontext Medikament.** Ein vereinfachtes, erfundenes Modell für die Konzentration im Blut (t in Stunden, c in mg/l):
+
+c(t) = 20t · e^(−0,5t), wirksam ab 5 mg/l. Wann endet die Wirkung?
+
+Zu lösen ist f(t) = c(t) − 5 = 0. Durch Umformen gelingt das mit Schulmitteln nicht. Der Kontext eröffnet die Einheit, kehrt in Station 6 zurück und enthält die typischen Schwierigkeiten selbst:
+
+| Startwert | Ergebnis | Bedeutung |
+|---|---|---|
+| 5 | 6,3029 → 6,5169 → 6,5234 | Ende der Wirkung nach etwa 6 h 31 min |
+| 0,5 | 0,2613 → 0,2884 → 0,2888 | Beginn der Wirkung, richtig gerechnet, aber falsche Frage |
+| 2 | kein Schritt möglich, f′(2) = 0 | Startwert liegt genau am Maximum |
+| 1,9 | erster Schritt: −23,17 | negative Zeit, im Kontext sinnlos |
+
+## 4. Stationen
+
+Für alle Aufgaben gilt das Hilfekonzept aus Abschnitt 5.
+
+Kernweg: Stationen 1 bis 6. Vertiefung (V) ist freiwillig. Alles bleibt frei zugänglich, nichts wird gesperrt.
+
+### Start
+Leitfrage, Motivation über das Medikamentenbeispiel (warum man ein Näherungsverfahren braucht), Lernziele, Übersicht der Stationen ohne Zeitangaben, Hinweise zur Bedienung (Hilfen, Merkheft, Regelaufschrieb).
+
+Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Handreichung gedacht. In der Lernumgebung erscheinen sie nicht.
+
+**Vorwissen-Check:** drei kurze Aufgaben (Tangentensteigung, Schnittpunkt einer Geraden mit der x-Achse, Tangente aufstellen). Wer hängt, bekommt genau dazu eine kurze Auffrischung. Wer sicher ist, überspringt sie.
+
+### Station 1 – Eine Gleichung, die sich wehrt (ca. 15 min)
+- **Auftrag:** Am Graphen von c schätzen, wann die Wirkung endet, dann eine Umformung versuchen.
+- **Sortieraufgabe:** Welche Gleichung ist mit welchem bekannten Verfahren lösbar, welche mit keinem?
+- **Sicherung:** exakte Lösung und Näherungslösung unterscheiden.
+
+### Station 2 – Topfschlagen (ca. 20 min)
+- **Runde 1:** Der Graph ist verdeckt. Man tippt x-Werte und erfährt nur f(x). Aus dem Vorzeichenwechsel entsteht die Intervallhalbierung.
+- **Runde 2:** Zusätzlich wird an der getippten Stelle ein kurzes Tangentenstück sichtbar.
+- **Frage:** Wie nutzt du die neue Information für den nächsten Tipp?
+- **Ziel:** Die Tangentenidee wird möglichst selbst gefunden, bei Bedarf mit Hilfen.
+- **Sicherungspunkt:** Danach wird die Idee für alle vollständig erklärt.
+
+### Station 3 – Der Tangente folgen (ca. 30 min)
+- **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.
+- **Herleitung:** Schritte in die richtige Reihenfolge bringen und begründen, von der Tangentengleichung bis x₁ = x₀ − f(x₀)/f′(x₀). Hilfen je Teilschritt (siehe 5.4).
+- **Sicherung (Merke, fürs Regelheft):** Iterationsvorschrift, Bedingung f′(xₙ) ≠ 0, Rolle des Startwerts.
+
+### Station 4 – Rechnen wie der Algorithmus (ca. 30 min)
+- **Beispiel mit abnehmender Hilfe:** erster Schritt vorgerechnet, zweiter mit Lücken, dritter selbst.
+- Kontrollwerte: 1 → 1,75 → 1,5429 → 1,5164 → 1,5160 (von Hand gut beginnbar, da f(1) = −3 und f′(1) = 4).
+- **Abbruch:** Wann ist es genau genug? Kleine Änderung und Probe durch Einsetzen oder Vorzeichenwechsel.
+- **Werkzeug:** Vorgehen mit der ANS-Taste des Taschenrechners.
+- **V – Wettrennen:** Newton gegen Intervallhalbierung an derselben Funktion. Newton liegt ab x₀ = 1 nach 4 Schritten weniger als 0,0000001 daneben. Die Halbierung auf [1; 2] kann diese Genauigkeit erst nach 23 Schritten garantieren.
+- **V – Alte Bekannte:** Newton für x² − a ergibt das Heron-Verfahren.
+
+### Station 5 – Wenn es schiefgeht (ca. 35 min)
+- **Fehlerfälle untersuchen:** erst vorhersagen, dann ausprobieren, dann erklären.
+  - waagerechte Tangente: x³ − 3x + 1 mit x₀ = 1
+  - Kreislauf: x³ − 5x mit x₀ = 1, liefert 1, −1, 1, −1, …
+  - falsche Nullstelle: siehe Startwert-Landkarte
+- **Startwert-Landkarte (Kernstück):** Für x³ − 3x + 1 wird jeder Startwert in der Farbe der Nullstelle markiert, bei der er landet. Die Lernenden erzeugen die Karte selbst Stück für Stück.
+
+| Startwert | landet bei |
+|---|---|
+| 0,8 | 0,3473 |
+| 0,9 | 1,5321 |
+| 0,95 | −1,8794 |
+
+- **Erkenntnis:** Newton findet nicht automatisch die nächstgelegene Nullstelle.
+- **Sicherung:** Checkliste für gute Startwerte (Skizze, Vorzeichenwechsel, Abstand zu Extremstellen, Probe).
+- **V – Mehrfache Nullstelle:** x³ − 3x + 2 bei x = 1. Der Fehler halbiert sich je Schritt nur noch ungefähr.
+
+### Station 6 – Anwenden und prüfen (ca. 35 min)
+- **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
+- **Wahl A: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
+- **Wahl B: Extremstellen.** Newton auf f′ anwenden. Das Verfahren unterscheidet nicht zwischen Hoch- und Tiefpunkt.
+- **Fehleranalyse:** Eine fremde Rechnung mit Vorzeichenfehler prüfen und verbessern.
+
+### Station 7 – Blick in die Forschung (V, ca. 15 min)
+- Elektrische Impedanztomographie: außen messen, auf das Innere schließen. Verfahren vom Newton-Typ helfen dabei.
+- Podcast Modellansatz, Folge 084, als Link mit zwei bis drei Hörfragen.
+- Brücke: auch dort wird Kompliziertes lokal durch Lineares ersetzt.
+
+### Abschluss
+- Selbsttest mit einer Aufgabe je Lernziel und Verweis auf die passende Station.
+- Eigene Erklärung in fünf Sätzen: „Erkläre das Verfahren jemandem, der gefehlt hat.“ Mit Musterlösung zum Vergleich.
+- Übersicht der Merkkästen zum Drucken.
+
+## 5. Leitprinzip: selbst entdecken mit gestuften Hilfen
+
+**Grundsatz:** Jede Person kann jede Station abschließen und das Verfahren am Ende verstehen, mit so viel Hilfe wie nötig und so wenig wie möglich. Entdeckendes Lernen ist anspruchsvoller als Vormachen und Üben. Deshalb darf ein nicht gefundener Schritt niemanden aufhalten.
+
+### 5.1 Vier Hilfestufen
+
+| Stufe | Name | Was sie leistet |
+|---|---|---|
+| 1 | Denkanstoß | lenkt den Blick mit einer Frage, verrät nichts |
+| 2 | Ansatz | nennt den nächsten Schritt oder das passende Werkzeug |
+| 3 | Teilschritt | macht den Anfang vor, der Rest bleibt offen |
+| 4 | Erklärung | erklärt den ganzen Schritt ausführlich, mit Bild, Zahlenbeispiel und Begründung |
+
+Stufe 4 ist mehr als eine Musterlösung: Sie ersetzt an dieser Stelle die Erklärung durch die Lehrkraft. Danach folgt eine kurze Aufgabe mit anderen Zahlen, damit das Gelesene selbst angewendet wird.
+
+### 5.2 Regeln
+
+- **Freiwillig:** Hilfen sind zugeklappt und jederzeit abrufbar. Sie werden der Reihe nach angeboten; die Erklärung ist zusätzlich direkt erreichbar.
+- **Ohne Nachteil:** kein Punktabzug, kein Zähler, keine Wertung.
+- **Angebot bei Schwierigkeiten:** Nach zwei erfolglosen Versuchen weist die Rückmeldung auf die nächste Hilfe hin. Sie öffnet sich nicht von selbst.
+- **Passend zum Fehler:** Häufige Fehler erhalten eine eigene Rückmeldung, etwa ein Vorzeichenfehler in der Formel oder vertauschtes f und f′.
+- **Je Teilschritt:** Lange Aufgaben haben Hilfen für jeden Schritt, nicht nur eine Hilfe für das Ganze.
+- **Sicherungspunkt:** Jede Entdeckungsphase endet mit einer vollständigen Erklärung für alle. Die nächste Station setzt nur diese voraus, nicht die eigene Entdeckung.
+- **Grundlagen:** Hilfen verlinken bei Bedarf auf die passende Auffrischung, zum Beispiel zur Tangentengleichung.
+
+### 5.3 Drei Wege durch dieselben Inhalte
+
+| | Vorgehen |
+|---|---|
+| Selbstständig | ohne Hilfen; Bekanntes überspringen, danach Vertiefungen und „Weiterdenken“ |
+| Begleitet | mit einzelnen Hilfen dort, wo es hakt |
+| Geführt | Erklärung (Stufe 4) lesen, dann die Aufgabe mit anderen Zahlen lösen |
+
+Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und Merkkästen sind für alle gleich.
+
+### 5.4 Hilfen an den schwierigen Stellen
+
+**Station 1: Warum lässt sich 20t · e^(−0,5t) = 5 nicht auflösen?**
+1. An welchen Stellen kommt t vor?
+2. Teile durch 20 und wende den Logarithmus an. Was passiert mit t?
+3. Du erhältst ln(t) − 0,5t = ln(0,25). Versuche, t allein auf eine Seite zu bringen.
+4. Erklärung: t steht einmal im Logarithmus und einmal außerhalb. Jede Umformung beseitigt nur eines davon. Am Graphen ist die Lösung trotzdem sichtbar, also gibt es sie.
+
+**Station 2: Wie hilft das Tangentenstück beim nächsten Tipp?**
+1. Der Graph ist verdeckt. Was verrät dir das Tangentenstück über seinen Verlauf in der Nähe?
+2. Stell dir vor, der Graph verliefe geradeaus weiter. Wo träfe er die x-Achse?
+3. Die Tangente wird verlängert eingezeichnet. Lies den Schnittpunkt ab und nutze ihn als nächsten Tipp.
+4. Erklärung: Die Tangente ist nahe beim Berührpunkt ein guter Ersatz für den Graphen, und ihre Nullstelle ist leicht zu berechnen. Animierte Bildfolge über zwei Schritte.
+
+**Station 3: Herleitung der Formel**
+1. Welcher Punkt der Tangente ist gesucht? Was gilt dort für y?
+2. Stelle die Tangente durch (x₀ | f(x₀)) mit der Steigung f′(x₀) auf.
+3. Die Tangente ist y = f′(x₀) · (x − x₀) + f(x₀). Setze y = 0 und x = x₁ und löse nach x₁ auf.
+4. Erklärung: Zahlenrechnung und allgemeine Rechnung nebeneinander. Für x³ + x − 5 mit x₀ = 1 ist y = 4(x − 1) − 3, also x₁ = 1 + 3/4 = 1,75.
+
+**Station 4: Zweiter Newton-Schritt**
+1. Welcher Wert übernimmt jetzt die Rolle von x₀?
+2. Berechne zuerst f(1,75) und f′(1,75) einzeln.
+3. f(1,75) ≈ 2,1094 und f′(1,75) = 10,1875. Setze beides in die Vorschrift ein.
+4. Erklärung: vollständige Rechnung bis x₂ ≈ 1,5429 mit Bild der zweiten Tangente und Eingabe am Taschenrechner.
+
+**Station 5: Warum läuft x³ − 5x ab x₀ = 1 im Kreis?**
+1. Berechne x₁ und x₂. Was fällt dir auf?
+2. Zeichne beide Tangenten ein und verfolge, wohin sie führen.
+3. f(1) = −4 und f′(1) = −2, also x₁ = −1. Rechne von dort weiter.
+4. Erklärung: Aus −1 folgt wieder 1. Gleicher Startwert heißt gleicher nächster Wert, also wiederholt sich alles. Ein etwas anderer Startwert verlässt den Kreislauf.
+
+**Station 6: Ende der Medikamentenwirkung**
+1. Der Graph schneidet die Höhe 5 zweimal. Welche Stelle beantwortet die Frage?
+2. Suche die Nullstelle von f(t) = 20t · e^(−0,5t) − 5. Der Startwert sollte rechts vom Maximum liegen.
+3. f′(t) = 20e^(−0,5t) · (1 − 0,5t). Beginne mit t₀ = 5.
+4. Erklärung: vollständige Rechnung bis t ≈ 6,5234, Umrechnung in etwa 6 h 31 min und Probe.
+
+### 5.5 Gemeinsamer Aufbau der Stationen
+
+- **Ablauf:** Vermuten → Ausprobieren → Erklären → Merken → Üben
+- **Rückmeldung:** benennt den nächsten Denkschritt, nicht nur richtig oder falsch
+- **Begleitheft:** kennzeichnet, was handschriftlich festgehalten wird
+- **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar
+
+## 6. Abgrenzung zur Arbeit aus dem WS 2025/26
+
+| | Vorjahr | Unser Entwurf |
+|---|---|---|
+| Format | Foliensatz mit QR-Codes zu LearningApps, GeoGebra, YouTube | eine zusammenhängende Lernumgebung mit eigenen Applets |
+| Einstieg | Tangente wiederholen, dann Verfahren zeigen | Problem und Suchspiel, Idee selbst finden |
+| Beispiele | x³+2x−1, x³+3x²−8, x³−2x+2, sin x − 1/3 u. a. | x³+x−5, x³−3x+c, x³−5x |
+| Anwendung | Wasserstand in der Halbkugel | Medikament als Leitkontext, Ratenkauf |
+| Scheitern | an Beispielen gezeigt | selbst untersucht, Startwert-Landkarte |
+| Geschwindigkeit | nicht behandelt | Wettrennen mit der Intervallhalbierung |
+| Lösungen | bei der Lehrkraft | gestufte Hilfen und direkte Rückmeldung |
+| Newton als Person | eigener Exkurs | entfällt oder ein Satz |
+
+Gleich bleiben zwangsläufig Iterationsvorschrift, Herleitung über die Tangente und die Grundtypen des Scheiterns. Abbildungen, Texte und Aufgaben übernehmen wir nicht. Die Arbeit gehört als Vorarbeit ins Literaturverzeichnis.
+
+## 7. Fachliche Punkte, auf die wir achten
+
+- „Differenzierbar und eine Nullstelle vorhanden“ garantiert noch keinen Erfolg. Das Vorjahr formuliert den Merksatz zu stark.
+- „Die Zahl richtiger Stellen verdoppelt sich“ gilt ungefähr, nahe der Lösung und bei einfachen Nullstellen.
+- Laut Podcast-Zusammenfassung findet Newton das Extremum, das dem Startwert am nächsten liegt. Allgemein stimmt das nicht, wie die Startwert-Landkarte zeigt.
+- Die Podcast-Zusammenfassung beruht auf der Episodenbeschreibung, nicht auf dem Ton. Für Zitate und Zeitmarken die Folge selbst anhören.
+
+## 8. Design
+
+Grundlage ist DESIGN.md 1.2. Alle Anpassungen für dieses Projekt stehen in Designgrundlagen/DESIGN_Newton.md: Lernweg, Merkheft, vierstufige Hilfen, Graphfarben, Newton-Film und Technik.
+
+## 9. Handreichung: was daraus folgt
+
+| Kapitel | Inhalt |
+|---|---|
+| 1 Einleitung | Idee, Ziel, Podcastbezug |
+| 2 Sachanalyse | Herleitung, Konvergenz, Voraussetzungen, Grenzen, Anwendungen |
+| 3 Didaktik | Bildungsplan, Lernziele, **didaktische Reduktion**, entdeckendes Lernen mit gestuften Hilfen, Begründung des digitalen Formats, erwartete Schwierigkeiten |
+| 4 Einsatz im Unterricht | Verlaufsplan mit Zeitangaben, Kurzfassung, Differenzierung über drei Wege, Übersicht aller Hilfen für die Lehrkraft, Technik |
+| 5 Reflexion und Ausblick | Grenzen des Selbststudiums, Erprobung |
+| Anhang | Regelaufschrieb als Druckfassung, Begleitheft, Lösungen, Bildschirmfotos, Link und HTML-Datei, Erklärungen |
+
+Reduktion in der Lernumgebung: kein Konvergenzbeweis, „Folge“ und „Konvergenz“ nur anschaulich, nur eine Variable.
+
+## 10. Offene Entscheidungen
+
+1. Umfang: alle sieben Stationen oder nur der Kernweg?
+2. Mit Frau Thäter klären: Reicht die Lernumgebung als Materialteil? Welche Angaben zum Einsatz von KI werden erwartet?
+
+Festgelegt: Leistungsfach als Zielgruppe, Medikament als Leitkontext.

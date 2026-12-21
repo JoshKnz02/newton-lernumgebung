@@ -1,0 +1,197 @@
+# Designsystem – Digitale Lernumgebung Mathematik
+Version 1.2 · Gymnasiale Oberstufe · Designleitfaden für die bestehende Lernumgebung
+
+**Änderungen in 1.2:** Kartentypen mit eigener Tönung (Definition/Zusammenhang, Erkunden, Merke, Weiterdenken, Exkurs), Pfadfarben für Baumdiagramm und Vierfeldertafel, Kennzeichnung von Exkursen. Übernommen aus der überarbeiteten Lerneinheit „Vierfeldertafel und bedingte Wahrscheinlichkeit“ und so angepasst, dass keine Karten- oder Pfadfarbe einer Rückmeldefarbe gleicht: Erkunden neutral statt bernstein, Merke weiß mit dunklem Balken statt grün, Exkurs-Marke dunkel statt rot, Pfad 2 magenta statt orange, Pfad 3 braun statt grün. Kontraste geprüft (siehe §2 und §6).
+
+## 1. Ziel und Gestaltungsprinzipien
+Diese Richtlinie definiert ein eigenständiges Designsystem für bestehende und zukünftige digitale Mathematik-Lernumgebungen. Die Referenzen sind Brilliant (Lernarchitektur), Quizlet (visuelle Sprache und Lernkarten), Linear (Navigation und Minimalismus) und Mathigon (mathematische Interaktion). Es handelt sich um eine eigene Synthese, nicht um eine Kopie der Marken oder ihrer offiziellen Designsysteme.
+
+**Pflicht.** Mathematische Korrektheit, zugängliche Bedienung und der Erhalt bestehender Inhalte und Funktionen sind Voraussetzungen für die Abnahme. Zielstandard für Zugänglichkeit ist WCAG 2.2 AA. Wenn zwei Gestaltungsvarianten diese Anforderungen erfüllen, hat die Variante mit dem größeren didaktischen Nutzen Vorrang. Offene Konflikte bei der Pilotabnahme benennen. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+**Standard.** Die Oberfläche wirkt ruhig, erwachsen und freundlich. Mathematik steht im Mittelpunkt. Die vorgeschlagenen Farben, Maße, Breakpoints und Lernphasen bilden den Ausgangspunkt. Begründete Anpassungen zentral vornehmen und im Änderungsbericht festhalten. Deutsch ist die Standardsprache. iPad im Hoch- und Querformat, Desktop und Smartphone gehören zum Prüfumfang.
+
+**Optional.** Inhaltsverzeichnis, Lernkarten und zusätzliche Visualisierungen nur einsetzen, wenn sie Orientierung oder Verständnis verbessern. Flächen, Konturen und Abstände unterstützen die visuelle Hierarchie. Das Standardlayout verwendet flache Flächen und dezente Konturen. Schatten bleiben schwebenden Elementen vorbehalten. Animationen haben eine konkrete Funktion.
+
+## 2. Design-Tokens (Quizlet + Linear)
+Die folgenden Werte sind Startwerte. Tokens zentral definieren und vorhandene Theme-Strukturen nutzen. Helles Design ist der Standard. Dunkelmodus setzt vollständige Unterstützung einschließlich Graphen und Formeln voraus.
+
+```css
+:root {
+  color-scheme: light;
+  --color-bg: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F4FA;
+  --color-text: #172033;
+  --color-text-secondary: #526078;
+  --color-border: #DCE2ED;
+  --color-control-border: #768299;
+  --color-primary: #4255C7;
+  --color-primary-hover: #3445AA;
+  --color-primary-soft: #EEF0FF;
+  --color-success: #166B49;
+  --color-success-soft: #EAF7EF;
+  --color-warning: #855300;
+  --color-warning-soft: #FFF4DC;
+  --color-error: #B42338;
+  --color-error-soft: #FFF0F1;
+  --color-info: #2456A6;
+  --color-info-soft: #EDF4FF;
+  --graph-f: #4255C7;
+  --graph-d1: #087C73;
+  --graph-d2: #B45309;
+  --graph-grid: #E2E7EF;
+  --graph-axis: #64748B;
+  /* Kartentypen (§5): Hintergrund, Kontur, Überschrift */
+  --card-definition-bg: #EEF0FF;   --card-definition-border: #CCD3F7;   --card-definition-head: #3445AA;
+  --card-erkunden-bg: #F1F4FA;     --card-erkunden-border: #C9D2E3;     --card-erkunden-head: #3D4A63;
+  --card-merke-bg: #FFFFFF;        --card-merke-border: #C9D2E3;        --card-merke-head: #1E2A44;   /* plus Balken links 6px #1E2A44 */
+  --card-weiterdenken-bg: #E6F5F6; --card-weiterdenken-border: #9CD0D6; --card-weiterdenken-head: #0E6670;
+  --card-exkurs-bg: #1E2A44;       --card-exkurs-border: #1E2A44;       --card-exkurs-head: #FFFFFF;   /* Marke: weiße Schrift auf Dunkel */
+  /* Pfadfarben (§6): Linie und Kontur, Feldhintergrund, Text */
+  --path-1: #2F5DB3; --path-1-soft: #EEF3FC; --path-1-text: #1E3F80;
+  --path-2: #B0307A; --path-2-soft: #FBEAF3; --path-2-text: #8A2361;
+  --path-3: #8A5A2B; --path-3-soft: #F6EFE7; --path-3-text: #5E3B19;
+  --path-4: #7B3FB5; --path-4-soft: #F4EDFA; --path-4-text: #5A2C86;
+  --font-ui: Inter, system-ui, -apple-system, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --space-7: 48px; --space-8: 64px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --shadow-card: 0 2px 8px rgb(23 32 51 / 5%);
+  --sidebar-width: 248px; --header-height: 64px;
+  --content-width: 1040px; --reading-width: 720px;
+}
+```
+
+- Primärfarbe für aktive Navigation, primäre Aktion und Fokus. Nicht für jeden Titel oder jede Karte.
+- Statusfarben ausschließlich semantisch verwenden; stets zusätzlich Text oder Icon. Graphfarben sind eigene semantische Tokens, keine Richtig/Falsch-Codierung.
+- Kartentönungen (`--card-*`) und Pfadfarben (`--path-*`) sind eigene Tokens und dürfen keiner Statusfarbe gleichen: kein Grün (richtig), kein Rot (falsch), kein Bernstein (Hinweis) für Karten oder Pfade. Grund: Erkunden-Karten enthalten Rückmeldungen, und die Merke-Karte folgt direkt darunter; gleiche Farben würden dort ineinanderlaufen oder als „richtig“ gelesen. Erkunden ist deshalb neutral getönt, Merke weiß mit dunklem Balken. Merke und Exkurs tragen immer ihre Überschrift als Text; Rückmeldungen tragen immer Icon und Titel.
+- Geprüfte Kontraste (1.2): Überschrift Erkunden 8,1:1, Merke 14,3:1, Exkurs-Marke 14,3:1; Rückmeldetitel auf Erkunden-Tönung 5,9:1; Pfadtexte auf ihrem Feld 7,3:1 bis 8,7:1; Pfadlinien auf Weiß 5,9:1 und mehr. Farbiger Fließtext in Formeln nutzt die `-text`-Variante, nicht die Linienfarbe.
+- Inter lokal einbinden, wenn verfügbar; Systemschrift als Fallback. Formeln mit vorhandener KaTeX-/MathJax-Integration rendern, sonst geeignete Integration ergänzen; niemals Formeln als Screenshots für gewöhnlichen Text verwenden.
+- H1: 32/40 px, 650–700; mobil 28/36. H2: 24/32, 600; H3: 18/26, 600. Fließtext: 17/27, 400; UI-Text: 14/20; Metadaten: 13/18. Formeln mindestens auf Textniveau, wichtige Blockformeln leicht größer. Keine langen Versaltexte.
+- Abstände aus der Skala; innerhalb von Karten 16–24 px, zwischen Abschnitten 24–32 px, zwischen Hauptbereichen 48 px. Kartenradius 12 px; große interaktive Flächen 16 px. Standardkarte: weiß, dezente 1-px-Kontur, kein Schatten; Schatten höchstens für schwebende Elemente.
+- **Pflicht für die Abnahme.** Normale Texte erreichen mindestens 4,5:1, große Texte mindestens 3:1. Visuelle Informationen, die zum Erkennen von Bedienelementen, Fokuszuständen oder wesentlichen Grafikdetails nötig sind, erreichen mindestens 3:1 zu den relevanten angrenzenden Farben. Kontrast in den tatsächlichen Kombinationen prüfen. `--color-control-border` gilt für nötige Kontrollkonturen. `--color-border` dient der Gliederung. Bei einem Primärbutton mit indigofarbenem Fokus kann ein Abstand zum Fokusring den Ring vom Button abheben. 44 × 44 CSS-px sind die Projektzielgröße für zentrale Touch-Bedienelemente. [WCAG 2.2, Textkontrast](https://www.w3.org/TR/WCAG22/#contrast-minimum) · [WCAG 2.2, Nicht-Text-Kontrast](https://www.w3.org/TR/WCAG22/#non-text-contrast) · [WCAG 2.2, Zielgröße](https://www.w3.org/TR/WCAG22/#target-size-minimum)
+
+## 3. Informationsarchitektur (Linear)
+Standardhierarchie: Lernumgebung → Themengebiet → Kapitel → Lerneinheit → Lernschritt. Bestehende fachliche Reihenfolge und Deep Links erhalten. Änderungen an Routen oder fachlicher Reihenfolge erfordern eine gesonderte Freigabe.
+
+Desktop ab 1200 px: linke Sidebar 248 px, Kopfzeile 64 px, Hauptinhalt zentriert mit maximal 1040 px Breite; längere Texte maximal 720 px. Sidebar enthält Kapitel und Lerneinheiten mit aktiver Markierung (heller Primärhintergrund, Text, ggf. linker Marker), Status und einklappbaren Gruppen. Keine verschachtelten Karten in der Navigation. Optionales Inhaltsverzeichnis rechts nur bei langen Einheiten und genügend Platz; nicht standardmäßig.
+
+Tablet 768–1199 px: Sidebar einklappbar oder als Drawer. Ab ca. 900 px können Grafik und Steuerung nebeneinanderstehen, sofern der Inhaltsbereich ausreichend breit ist. Mobil unter 768 px: eine Spalte, kompakter Header, Navigation über beschriftete Menüschaltfläche. Außenabstände als Startwerte: Desktop 32 px, Tablet 24 px, Mobil 16 px. Ausschlaggebend ist die verfügbare Breite im Inhaltsbereich, auch direkt nach Einblenden der festen Sidebar. Mathematisch notwendige breite Darstellungen dürfen lokal scrollen. Textkarten passen ihre Höhe dem Inhalt an.
+
+Kopfzeile: Name der Lernumgebung, Kapitelkontext/Breadcrumb, optional Hilfe. Lernfortschritt nur anzeigen, wenn echte Zustandsdaten vorliegen. Unterseite: vorheriger/nächster Lernschritt, jederzeit freie Rückkehr. Keine künstliche Sperrung, außer didaktisch ausdrücklich erforderlich. Sticky-Elemente dürfen Inhalte oder Fokus nicht verdecken.
+
+Übersichtsseite: kurzer Titel und Lernziel, Kapitel-/Einheitenkarten mit Titel, Kurzbeschreibung, optional Dauer (nur wenn sinnvoll geschätzt), Status und eindeutigem Einstieg. Keine Marketing-Hero-Sektion, keine rein dekorativen Statistiken.
+
+## 4. Aufbau einer Lerneinheit (Brilliant)
+Die sieben Phasen sind ein didaktisches Muster. Für das visuelle Redesign gilt die vorhandene Lerneinheit als Ausgangspunkt. Neue Inhalte, Kürzungen und Änderungen an der fachlichen Abfolge setzen eine gesonderte Freigabe voraus.
+
+1. Orientierung: Titel, ein beobachtbares Lernziel, ggf. nötiges Vorwissen.
+2. Aktivierung: kurze Frage, Problem oder Vorhersage, ohne die zentrale Erkenntnis vorwegzunehmen.
+3. Entdecken: interaktive Darstellung mit konkretem Arbeitsauftrag. Erst vermuten, dann variieren und beobachten.
+4. Verstehen: Beobachtungen versprachlichen; grafische, numerische, symbolische und sprachliche Darstellung verbinden.
+5. Sichern: präzise Definition, Satz, Bedingung oder Merksatz; Voraussetzungen und Ausnahmen explizit.
+6. Anwenden: ein nachvollziehbares Beispiel, danach selbstständige Aufgaben mit abgestufter Hilfe.
+7. Transfer und Reflexion: neue Situation, Begründung oder Fehleranalyse; kurze Selbstkontrolle.
+
+Jeder Lernschritt hat genau einen dominanten Auftrag, eine klar erkennbare Aktion und einen sinnvollen Abschluss. Nicht jede Einheit muss ein Quiz oder Applet enthalten. Interaktion ist nur einzusetzen, wenn sie Erkenntnis ermöglicht. Lernende dürfen zwischen Schritten zurückgehen; Eingaben dabei erhalten, soweit technisch vorgesehen. Keine automatische Weiterleitung nach einer Antwort. Lernfortschritt und Richtigkeit getrennt behandeln. Keine Lösung direkt unter einer noch unbeantworteten Entdeckungsfrage offen anzeigen.
+
+## 5. Komponentenbibliothek (Quizlet + Linear)
+Alle Komponenten sollen wiederverwendbar sein, einen klaren Zweck und konsistente Zustände haben. Bestehende Komponenten bevorzugt anpassen statt duplizieren.
+
+| Komponente | Regel |
+|---|---|
+| LessonHeader | Kapitelkontext, Titel, Lernziel, optional Fortschritt; keine übergroße Hero-Fläche |
+| LessonCard | Titel, Kurzbeschreibung, Status, eindeutige Aktion; gesamte Karte nur bei eindeutiger Navigation klickbar |
+| TaskCard | Aufgabennummer, Arbeitsauftrag, mathematische Darstellung, Antwortfläche, Feedback; weiße Fläche |
+| ExploreCard | Interaktionsauftrag, Visualisierung, Steuerung, Beobachtungsfrage, Reset |
+| DefinitionCard | Tönung `--card-definition-*`, Überschrift „Definition“, exakte mathematische Aussage. Dieselbe Tönung mit Überschrift „Zusammenhang“ für einführende Einordnungen |
+| TakeawayCard | Weiß mit dunklem Balken links (`--card-merke-*`), Überschrift „Merke“, kurze gesicherte Erkenntnis |
+| ExploreTone | neutrale Tönung `--card-erkunden-*`, Überschrift „Erkunden“ für Entdecken-Abschnitte und Selbsttests; enthält Auftrag, Interaktion, Beobachtung |
+| ReflectCard | Tönung `--card-weiterdenken-*` (petrol), Überschrift „Weiterdenken“ für Vermutungen, Grenzen eines Modells, Reflexion; Auflösung in einer aufklappbaren „Beobachtung vergleichen“ |
+| ExcursionMark | Kennzeichnung `--card-exkurs-*` als Marke „Exkurs: Thema“ an Aufgabenkarten und Aufgabenkopf, mit Textverweis auf den Grundlagenabschnitt; Exkurs-Abschnitte stehen in der Navigation vor „So üben Sie“ |
+| ExampleBlock | neutraler Hintergrund, schrittweise Rechnung, Begründungen neben relevanten Schritten |
+| HintDisclosure | „Hinweis anzeigen“, stufenweise Hilfe, jederzeit auf-/zuklappbar |
+| SolutionDisclosure | „Lösung anzeigen“, erst auf ausdrückliche Aktion; nachvollziehbarer Lösungsweg |
+| FeedbackInline | direkt an der Antwort, Status-Icon + Text, fachlich konkreter Hinweis; kein bloßes Rot/Grün |
+| ProgressIndicator | „Schritt 2 von 5“ als Positionsanzeige. Ein Abschlussbalken oder Abschlussstatus setzt echte Fortschrittsdaten voraus. |
+| StepNavigation | „Zurück“ sekundär und „Weiter“ am Schrittende. Wenn „Antwort prüfen“ gleichzeitig die dominante Aktion ist, „Weiter“ dezent darstellen. |
+| Flashcard | optional für Definitionen/Begriffe, Vorder-/Rückseite eindeutig, auch per Tastatur bedienbar |
+| ErrorState | verständliche Fehlermeldung, Wiederholen oder Ersatzinhalt; keine technischen Fehlercodes als alleinige Erklärung |
+
+Buttons: Primäraktion gefüllt, Sekundäraktion weiß mit sichtbarer Kontur, tertiär als Textbutton. Maximal eine dominierende Primäraktion pro Aufgabenbereich. Labels als Verben: „Antwort prüfen“, „Hinweis anzeigen“, „Zurücksetzen“. Zustände default, hover, focus-visible, active, disabled und loading implementieren. Disabled nur mit nachvollziehbarem Grund. Icons sparsam, einheitliche Strichstärke, bei unklarer Bedeutung mit Text. Native Formularsemantik verwenden; echte Labels, keine reinen Platzhalter.
+
+## 6. Mathematische Visualisierung und Interaktion (Mathigon)
+Visualisierungen dienen einer konkreten Frage, nicht der Dekoration. Vor jeder Interaktion steht ein Arbeitsauftrag; danach eine Beobachtungs- oder Begründungsfrage. Relevante Parameter veränderbar, irrelevante verstecken. Änderungen müssen sofort sichtbar werden, ohne automatische Ablenkung.
+
+Standardaufbau: Titel → Auftrag → Grafik → Regler/Steuerung → aktuelle Werte → Beobachtungsfrage. Desktop bei ausreichendem Platz Grafik links (ca. 60 %) und Steuerung rechts (40 %), auf iPad/Mobil ggf. gestapelt. Typische Grafikhöhe 320–480 px, mobil ab 260 px, fachlich anpassbar. Seitenverhältnis und Maßstab bei geometrischen Aufgaben korrekt halten. Achsen beschriften, Skalierung nachvollziehbar, Raster zurückhaltend. Keine unnötigen 3D-Perspektiven bei 2D-Mathematik.
+
+- Funktionen: f indigo, f′ petrol, f″ orange, jeweils beschriften und bei gemeinsamem Plot durch Linienmuster oder direkte Labels zusätzlich unterscheiden. Farben in Formeln, Legenden und Graphen konsistent verwenden.
+- Baumdiagramm und Vierfeldertafel: Jeder der vier Pfade hat eine feste Farbe (`--path-1` bis `--path-4`, Reihenfolge A∩B, A∩B̄, Ā∩B, Ā∩B̄). Dieselbe Farbe tragen Pfadlinie, Feld am Pfadende und das zugehörige innere Feld der Tafel, auch im umgekehrten Baum. Die Farbe ergänzt die Beschriftung, sie ersetzt sie nicht. Pfadfarben erscheinen erst, wenn die Zuordnung nichts mehr vorwegnimmt (Erkunden-Abschnitt nach Auswahl, Aufgaben erst nach Schritt 3).
+- Zähler und Nenner bedingter Wahrscheinlichkeiten bleiben petrol (`--graph-d1`) und orange (`--graph-d2`). Deshalb enthalten die Pfadfarben kein Orange und kein Petrol.
+- Dynamische Geometrie: Ziehpunkte sichtbar, große unsichtbare Touch-Trefferflächen, alternative Tastatur-/Zahleneingabe; abhängige Objekte reagieren mathematisch korrekt.
+- Parameter: verständliche Namen, sichtbare aktuelle Werte, sinnvolle Grenzen und Schrittweiten, numerische Alternative für präzise Werte. Slider nicht allein als Eingabemöglichkeit.
+- Interaktion: Reset auf didaktisch sinnvollen Ausgangszustand. Zoom und Verschieben nur einsetzen, wenn sie helfen. Eine Rückkehr zur Standardansicht anbieten. Lernrelevante Ziehaktionen zusätzlich per Tastatur und ohne Ziehbewegung bedienbar machen, etwa über ein beschriftetes Zahlenfeld, das auch per Tippen erreichbar ist. Wesentliche Funktionen beim Antippen und per Tastatur verfügbar machen. [WCAG 2.2, Ziehbewegungen](https://www.w3.org/TR/WCAG22/#dragging-movements)
+- GeoGebra: vorhandene Applets und IDs bewahren; responsive Container, aussagekräftiger iframe-Titel, Lade-/Fehlerzustand, optional Vollbild und textliche Alternativen. Nicht blind durch eigene Implementierungen ersetzen. Drittanbieter-Einbettungen und Datenübertragung im schulischen Kontext vor Einsatz prüfen.
+- Eigene Graphen: bestehende Bibliothek bevorzugen; SVG/Canvas nur wenn passend. Mathematische Berechnung unabhängig von Darstellung; Definitionslücken nicht überzeichnen, Singularitäten behandeln, Werte und Rundung korrekt darstellen.
+- Barrierefreiheit: Textzusammenfassung zentraler mathematischer Beziehungen, beschriftete Bedienelemente, relevante Werte auch als Text. Bei fremden Applets zugängliche alternative Aufgabenstellung anbieten.
+
+## 7. Aufgaben, Feedback und mathematische Qualität
+Unterstützte Formate nach Lernziel: Single-/Multiple-Choice, numerische Eingabe, symbolische Eingabe, Zuordnung, offene Begründung und dynamische Exploration. Multiple-Choice mit fachlich plausiblen Distraktoren; keine unnötigen Trickfragen. Hinweise abgestuft: Denkimpuls → konkreter Ansatz → vollständige Lösung. Fehlermeldungen erklären den nächsten Denk- oder Rechenschritt, ohne sofort alles vorzugeben.
+
+Symbolische Antworten nicht bloß anhand eines Strings vergleichen; äquivalente Ausdrücke unter passendem Definitionsbereich berücksichtigen. Numerische Toleranzen aufgabenbezogen definieren. Gerundete Ergebnisse: vier Nachkommastellen (in Prozent zwei). Ein richtig, aber auf weniger Stellen gerundeter Wert und ein falsch gerundeter Wert gelten als „fast richtig“ mit Hinweis auf die Rundung, nicht als richtig und nicht als falsch. Dezimalkomma unterstützen; wenn sinnvoll auch Dezimalpunkt. Eingaben niemals als unsicheren ausführbaren Code auswerten. Offene Begründungen ohne verlässliche Bewertungslogik als Selbstkontrolle/Musterlösung kennzeichnen, keine scheinbar automatische fachliche Bewertung vortäuschen. Fehlerzustände und nicht beantwortete Aufgaben von fachlich falschen Antworten unterscheiden.
+
+Fachliche Standards: konsistente Notation, Definitionsbereiche, Einheiten, korrekte Achsen und Vorzeichen; notwendige und hinreichende Bedingungen nicht verwechseln. Beispiel Wendepunkt: f″(x)=0 allein reicht nicht; Krümmungswechsel prüfen. Bestehende mathematische Inhalte und Lösungen bei der Migration bewahren; mögliche Fehler gesondert dokumentieren statt stillschweigend ändern.
+
+## 8. Sprache und Mikrokopie
+Direkte, sachliche Du-Ansprache (oder vorhandene einheitliche Ansprache übernehmen; in der Applet-Sammlung „Sie“). Kurze aktive Sätze, fachliche Operatoren: „Beschreibe“, „Begründe“, „Untersuche“, „Vergleiche“. Nicht infantil, nicht übermäßig motivierend. Keine Ausrufezeichenflut, Emojis oder Gamification als Standard. Formeln und Text verbinden. Feedback: „Prüfe, wie sich das Vorzeichen von f″ links und rechts der Stelle verändert.“ statt „Falsch!“.
+
+## 9. Beispiel einer Lerneinheit: Krümmungsverhalten
+Lernziel: Zusammenhang zwischen Veränderung der Tangentensteigung und zweiter Ableitung erklären.
+Aktivierung: Zwei Graphenausschnitte vergleichen; bei welchem nimmt die Steigung zu? Entdecken: f(x)=x³, beweglicher Punkt mit Tangente und Anzeige von f′(x) und f″(x); x von −2 bis 2 variieren. Auftrag: Beobachte, wie sich die Steigung links und rechts von x=0 verändert. Verstehen: f′(x)=3x², f″(x)=6x; f′ nimmt links ab und rechts zu, obwohl f selbst links und rechts steigt. Sichern: f″ beschreibt die momentane Änderungsrate von f′; f″=0 ist allein kein Nachweis eines Wendepunkts. Anwenden: Vorzeichen von f″ in Intervallen zuordnen. Transfer: f(x)=x⁴ als Gegenbeispiel zur Behauptung, jede Nullstelle von f″ sei ein Wendepunkt. Reflexion: Unterschied zwischen Steigung und Veränderung der Steigung formulieren.
+
+### 9.1 Visuelle Musterseite für Desktop und iPad
+
+![Musterlayout für Krümmungsverhalten. Desktop mit fester Kapitelnavigation und Steuerung rechts vom Graphen. iPad im Hochformat mit Menüschaltfläche und gestapelter Darstellung. Die Rückmeldung steht in beiden Ansichten bei der Antwort.](DESIGN-Musterlektion.png)
+
+Der statische Entwurf zeigt den Lernschritt „Entdecken“ nach einer geprüften Antwort. „Krümmungsverhalten“ illustriert den Aufbau. Für die Pilotmigration eine tatsächlich vorhandene Lerneinheit verwenden.
+
+| Bereich | Desktop | iPad im Hochformat |
+|---|---|---|
+| Navigation | Feste Sidebar mit aktiver Lerneinheit. Kapitelkontext über dem Titel. | Beschriftete Schaltfläche „Kapitel“ öffnet den Drawer. Der Kapitelkontext bleibt oberhalb des Titels sichtbar. |
+| Lernziel und Auftrag | Kurzes Lernziel unter dem Titel. Arbeitsauftrag direkt über der Grafik. | Gleiche Abfolge. Längere Texte brechen um. |
+| Graph und Steuerung | Graph links. Regler, präzise Eingabe, Werte und Reset rechts, wenn genug Platz vorhanden ist. | Graph über der Steuerung. Regler und Zahlenfeld können bei Platzmangel umbrechen. |
+| Frage und Rückmeldung | Beobachtungsfrage, Eingabe, Prüfaktion und Rückmeldung als zusammengehörige Gruppe unter der Visualisierung. | Dieselbe Lesereihenfolge. Das Feedback folgt unmittelbar auf die Antwortsteuerung. |
+| Schrittnavigation | Unter dem Aufgabenbereich. Nach abgeschlossener Prüfung kann „Weiter“ die Hauptaktion übernehmen. | Unter dem Aufgabenbereich im normalen Seitenfluss. Die Navigation überdeckt weder Eingabe noch Rückmeldung. |
+
+Die Beispielposition x = 1 zeigt f(1) = 1, f′(1) = 3 und f″(1) = 6. Für die Beobachtungsfrage wird die Tangentensteigung beim Durchlaufen des Intervalls von links nach rechts betrachtet. Beim Redesign vorhandene Aufgabenformate und fachliche Inhalte übernehmen.
+
+## 10. Technische Umsetzung und Datenschutz
+Vorhandenen Tech-Stack, Routing, Hosting und Datenmodell beibehalten, sofern keine zwingende technische Änderung nötig ist. Keine neue Framework-Migration nur für das Design. Tokens zentral (CSS-Variablen oder vorhandenes Theme); Komponenten statt Inline-Stil-Duplikate; Inhalte von Präsentationslogik trennen, wenn ohne unnötigen Umbau möglich. Bestehende Mathematikbibliotheken, Applets, Links, Antwortlogik und Lernstände nicht beschädigen. Keine neuen Accounts, Analytics, Tracking oder personenbezogenen Daten als Nebenprodukt des Redesigns. Lokaler Fortschritt nur falls benötigt, klar als gerätebezogen kenntlich machen; keine Synchronisation vortäuschen. Externe Ressourcen, Schriften, Applets und Speicherung im Schulkontext prüfen. Keine vertraulichen Schülerdaten in öffentlichen Repositories.
+
+Performance: Medien und Applets bei Bedarf laden, Platz vorreservieren und Inhalte auch bei fehlgeschlagener Einbettung lesbar halten. Für funktionale Übergänge sind 120–200 ms ein Startwert. `prefers-reduced-motion` berücksichtigen. Logische Tastaturreihenfolge, Skip-Link, semantische Überschriften und sichtbarer Fokus gehören zur Grundstruktur. Beim modalen Drawer Fokus beim Öffnen hineinsetzen, Escape zum Schließen unterstützen und Fokus danach zur Menüschaltfläche zurückführen. Textvergrößerung und Reflow nach §12 getrennt prüfen. ARIA-Live-Feedback für relevante Statuswechsel verwenden und fortlaufende Reglerwerte direkt am Steuerelement zugänglich machen.
+
+## 11. Verbindlicher Migrationsablauf
+
+1. **Bestand aufnehmen.** Routen, Layout, Theme, Komponenten, Fachinhalte, Formeln, Applet-IDs, Aufgabenprüfung, Lernstände und Tests der Pilotseite erfassen. Ausgangszustand im Browser dokumentieren, wenn möglich.
+2. **Pilot umsetzen.** Eine repräsentative bestehende Lerneinheit mit Visualisierung oder Applet, Aufgabe und Rückmeldung wählen. Die im Auftrag benannte Seite hat Vorrang. Das vorhandene Theme und gemeinsame Komponenten nur so weit anpassen, wie die Pilotseite es braucht. Auswirkungen gemeinsamer Änderungen auf andere Seiten prüfen. Fachliche Änderungsideen im Bericht festhalten.
+3. **Pilot prüfen.** Die einschlägigen Punkte aus §12 durchgehen. Prüfergebnisse, Vorher-/Nachher-Ansichten, bekannte Probleme und offene Entscheidungen dokumentieren. Im Bericht angeben, welche Browser oder Geräte tatsächlich verwendet wurden.
+4. **Pilot abnehmen.** Die geprüfte Pilotseite zur Abnahme vorlegen. Die Übertragung auf weitere Seiten beginnt nach der Freigabe der Pilotseite und im vereinbarten Umfang.
+5. **Freigegebene Seiten migrieren.** Das abgenommene Muster anwenden und fachliche, visuelle und funktionale Stichproben sowie vorhandene Tests wiederholen. Geänderte Dateien, Komponenten, geprüfte Funktionen und offene Punkte im Änderungsbericht festhalten.
+
+## 12. Abnahmekriterien (Definition of Done)
+
+Die Liste gilt für die Pilotseite und später für die jeweils migrierten Seiten. Ergebnisse als „bestanden“, „offen“ oder „nicht anwendbar“ festhalten. Bei offenen Punkten Grund und bekannte Auswirkung nennen.
+
+- [ ] Einheitliche Tokens, Typografie, Abstände und wiederverwendbare Komponenten. Abweichungen von Startwerten sind begründet.
+- [ ] Aktive Lerneinheit erkennbar. Direktaufrufe und vorhandene Vor-/Zurück-Navigation funktionieren.
+- [ ] Aufgaben, Lösungen, Applet-IDs, fachliche Funktionen und bestehende Lernstände sind erhalten. Aufgabenprüfung und Rückmeldung an repräsentativen richtigen, falschen und leeren Eingaben prüfen, soweit diese Fälle anwendbar sind.
+- [ ] Formeln korrekt gerendert. Achsen, Kurven und Parameterwerte sind nachvollziehbar. Applet, Reset und bedienbare Alternativen geprüft, soweit einschlägig.
+- [ ] Reflow bei **320 CSS-px** ohne Verlust von Inhalt oder Bedienbarkeit. Horizontales Scrollen bleibt auf Elemente beschränkt, deren zweidimensionale Darstellung fachlich notwendig ist. Textvergrößerung bis **200 %** separat prüfen. [WCAG zu Textvergrößerung](https://www.w3.org/TR/WCAG22/#resize-text) · [WCAG zu Reflow](https://www.w3.org/TR/WCAG22/#reflow)
+- [ ] Layout bei 390, 768, 1024, 1180, 1440 CSS-px sowie knapp unter und am tatsächlich verwendeten Sidebar-Breakpoint prüfen (standardmäßig **1199/1200 CSS-px**). iPad-Hoch- und Querformat berücksichtigen. Safari auf einem iPad nach Möglichkeit gesondert testen und im Bericht von simulierten Ansichten unterscheiden.
+- [ ] Tastaturreihenfolge, sichtbarer Fokus, Drawer, Kontraste, Touch-Ziele und reduzierte Bewegung geprüft. Rückmeldung und fachlich notwendige Bedienung sind ohne reine Farbcodierung, Hover oder verpflichtendes Ziehen zugänglich.
+- [ ] Relevante Lade-, Fehler- und Leerzustände sind nachvollziehbar. Externe Dienste und Datenflüsse entsprechen dem vereinbarten Stand.
+- [ ] Verfügbare Builds und Tests ausgeführt. Ergebnisse und bekannte Einschränkungen dokumentiert.
+
+## 13. Nicht-Ziele und Entscheidungsspielraum
+Keine pixelgenaue Nachbildung der Referenzen, keine übernommenen Logos oder Markenidentitäten, kein obligatorischer Dark Mode, keine Pflicht zu Gamification oder Lernkonten. Abweichungen sind möglich, wenn sie fachlich, technisch oder für die Zugänglichkeit begründet sind; dokumentieren. Dieses Dokument ist die verbindliche Designquelle, aber keine Erlaubnis, bestehende Fachinhalte eigenmächtig zu ersetzen.
