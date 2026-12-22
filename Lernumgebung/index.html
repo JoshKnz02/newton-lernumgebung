@@ -531,7 +531,7 @@ const S1=[
  hilfe:['Schau bei jeder Gleichung, wo x vorkommt: nur in Potenzen, nur im Exponenten oder an mehreren Stellen?',
    'Die Mitternachtsformel gilt für quadratische Gleichungen. Steht x nur im Exponenten, hilft der Logarithmus. Enthält jeder Summand ein x, kann man x ausklammern.',
    'a) gehört zur Mitternachtsformel und c) zum Ausklammern. Prüfe bei den übrigen, ob eines der Verfahren wirklich alle x erfasst.',
-   `<div class="neben"><table><thead><tr><th>Gleichung</th><th>Verfahren</th><th>Begründung</th></tr></thead><tbody>${SORT.map(z=>`<tr><td style="white-space:nowrap">${M(z[0])}</td><td>${VERF[z[1]]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div><p>Für Gleichungen dritten Grades gibt es zwar eine Lösungsformel. Sie ist aber so aufwendig, dass man sie in der Schule nicht verwendet. Für Gleichungen wie e) gibt es keine Lösungsformel aus den Funktionen, die du kennst.</p>`],
+   `<div class="neben"><table><thead><tr><th>Gleichung</th><th>Verfahren</th><th>Begründung</th></tr></thead><tbody>${SORT.map(z=>`<tr><td style="white-space:nowrap">${M(z[0])}</td><td>${VERF[z[1]]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div><p>Für Gleichungen dritten Grades gibt es zwar eine Lösungsformel. Sie ist aber so aufwendig, dass man sie in der Schule nicht verwendet. Ab Grad 5 ist sogar bewiesen: Es gibt keine allgemeine Lösungsformel mehr. Nur einzelne Gleichungen wie ${M(sup(X,n(5))+o('=')+n(32))} lassen sich trotzdem leicht lösen. Für Gleichungen wie e) gibt es keine Lösungsformel aus den Funktionen, die du kennst.</p>`],
  mini:[`Löse ${M(sup(i('e'),n(2)+X)+o('=')+n(7))}. Runde auf vier Nachkommastellen.`,Math.log(7)/2,`Logarithmieren ergibt ${M(n(2)+X+o('=')+LN(n(7)))}, also ${M(X+o('=')+fr(LN(n(7)),n(2))+o('≈')+n('0,9730'))}. Das geht, weil x nur im Exponenten steht.`,null,'Wende auf beiden Seiten ln an. Links bleibt dann 2x stehen. Teile anschließend durch 2.'],
  fund:'Manche Gleichungen lassen sich mit bekannten Verfahren exakt lösen, andere nicht. Für diese braucht man ein Näherungsverfahren.',
  next:'Halte fest, was eine exakte Lösung von einer Näherungslösung unterscheidet.',btn:'Weiter: Merken'},
@@ -633,7 +633,7 @@ const S=[
  hilfe:['Lass den Film bis zum vierten Schritt laufen und lies nur die Spalte „Abstand“ von oben nach unten.',
    'Vergleiche zwei benachbarte Abstände: Teile den oberen Wert durch den unteren. Kommt ungefähr 2 heraus oder mehr?',
    'Für den Startwert 2 lauten die ersten Abstände 0,3846 und 0,0941. Der zweite ist etwa ein Viertel des ersten. Vergleiche nun den zweiten mit dem dritten.',
-   `<p>Für ${KUB} und den Startwert 2 erhältst du:</p><ol><li>Abstand 0,3846</li><li>Abstand 0,0941, etwa ein Viertel</li><li>Abstand 0,0053, etwa ein Achtzehntel</li><li>Abstand kleiner als 0,0001</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Nahe der Nullstelle ist der Graph fast gerade. Deshalb ist die Tangente dort ein besonders guter Ersatz. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander.</p>`],
+   `<p>Für ${KUB} und den Startwert 2 erhältst du:</p><ol><li>Abstand 0,3846</li><li>Abstand 0,0941, etwa ein Viertel</li><li>Abstand 0,0053, etwa ein Achtzehntel</li><li>Abstand kleiner als 0,0001</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Je kürzer der Weg vom Berührpunkt bis zur Nullstelle ist, desto weniger entfernt sich der Graph auf diesem Weg von seiner Tangente. Bei halbem Weg ist die Abweichung nur noch etwa ein Viertel so groß. Deshalb wird die Tangente mit jedem Schritt ein besserer Ersatz. Das gilt, wenn der Graph die x-Achse nicht waagerecht trifft. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander.</p>`],
  mini:['Die Abstände in einer anderen Rechnung sind 0,5 und 0,05. Durch welche Zahl wurde der Abstand geteilt?',10,`${M(Q('0,5','0,05')+o('=')+n(10))}. Der Abstand ist auf ein Zehntel geschrumpft. Das ist deutlich mehr als eine Halbierung.`,null,`Teile den größeren Abstand durch den kleineren: ${MQ('0,5','0,05')}. Überlege: Wie oft passt 0,05 in 0,5?`],
  fund:'Wiederholt man den Schritt, rücken die Näherungen hier sehr schnell an die Nullstelle heran.',
  next:'Bisher hast du die neue Stelle abgelesen. Damit man sie genau berechnen kann, brauchst du eine Formel.',btn:'Weiter: Formel herleiten'},
@@ -658,7 +658,7 @@ const S=[
  next:'Dieselbe Rechnung gilt für jeden weiteren Schritt. Das hältst du jetzt allgemein fest.',btn:'Weiter: Regel festhalten'},
 {titel:'Das Newton-Verfahren',
  auftrag:'Lies den Merkkasten und übertrage ihn in dein Regelheft. Spiele danach den Film ab und verfolge, wie Bild, Rechnung und Tabelle zusammengehören.',
- html:`<div class="merke"><h2>Merke</h2><p>Mit dem <strong>Newton-Verfahren</strong> bestimmt man Nullstellen näherungsweise. Man wählt einen Startwert ${M(x0)} und berechnet Schritt für Schritt</p><span class="fblock">${M(NEWTON)}</span><p>Dabei muss in jedem Schritt ${M(fs_(xn)+o('≠')+n(0))} gelten.</p><p>Bei einem passenden Startwert nähern sich die Werte einer Nullstelle an. Garantiert ist das nicht: Es hängt von der Funktion und vom Startwert ab.</p></div><div id="film5"></div>`,
+ html:`<div class="merke"><h2>Merke</h2><p>Mit dem <strong>Newton-Verfahren</strong> bestimmt man Nullstellen näherungsweise. Man wählt einen Startwert ${M(x0)} und berechnet Schritt für Schritt</p><span class="fblock">${M(NEWTON)}</span><p>Dafür muss f ableitbar sein, und in jedem Schritt muss ${M(fs_(xn)+o('≠')+n(0))} gelten.</p><p>Bei einem passenden Startwert nähern sich die Werte einer Nullstelle an. Garantiert ist das nicht: Es hängt von der Funktion und vom Startwert ab.</p></div><div id="film5"></div>`,
  hilfe:null,auto:true,heft:3,
  fund:'Du kennst jetzt die Rechenvorschrift und weißt, woher sie kommt. Der Merkkasten liegt ab sofort in deinem Merkheft.',
  next:'Wende die Vorschrift an drei neuen Funktionen selbst an.',btn:'Weiter: Üben'},
@@ -679,7 +679,7 @@ const HEFT=[
  ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`,'1/4'],
  ['Tangente aufstellen',2,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`,'2/2'],
  ['Idee des Verfahrens',2,`<p>Nahe am Berührpunkt ist die Tangente ein guter Ersatz für den Graphen. Ihre Nullstelle ist leicht zu berechnen und dient als nächste Näherung.</p><div class="plot" id="hp"></div>`,'2/4'],
- ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.</p>`,'3/4'],
+ ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.</p>`,'3/4'],
  ['Abbruch und Probe',4,`<p>Man hört auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Danach prüft man das Ergebnis, zum Beispiel mit einem Vorzeichenwechsel von f links und rechts davon.</p>`,'4'],
  ['Guter Startwert',5,`<p>Skizze anfertigen, Vorzeichenwechsel suchen und Abstand zu Extremstellen halten.</p>`,'5'],
  ['Wenn es scheitert',5,`<p>Waagerechte Tangente, Kreislauf zwischen denselben Werten oder eine andere Nullstelle als gesucht.</p>`,'5']
@@ -790,7 +790,7 @@ const REGEL=[
   <span class="fblock">${M(n(0)+o('=')+fs_(xs(n(0)))+o('·')+kl(xs(n(1))+o('−')+xs(n(0)))+o('+')+f_(xs(n(0))))}</span>
   <p>Man subtrahiert f(x₀), teilt durch f′(x₀) und addiert x₀:</p>
   <span class="fblock">${M(xs(n(1))+o('=')+xs(n(0))+o('−')+fr(f_(xs(n(0))),fs_(xs(n(0)))))}</span>
-  <div class="merke2"><strong>Newton-Verfahren.</strong> Ausgehend von einem Startwert x₀ berechnet man nacheinander<span class="fblock">${M(NEWTON)}</span>für n = 0, 1, 2, … Bedingung: ${M(fs_(xn)+o('≠')+n(0))}.</div>
+  <div class="merke2"><strong>Newton-Verfahren.</strong> Ausgehend von einem Startwert x₀ berechnet man nacheinander<span class="fblock">${M(NEWTON)}</span>für n = 0, 1, 2, … Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}.</div>
   <h3>Beispiel</h3><p>${KUB}, f′(x) = 3x² + 1, Startwert x₀ = 1. Gerundet auf vier Nachkommastellen:</p>
   <div class="neben"><table><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr></thead><tbody>
   <tr><td>0</td><td>1</td><td>−3</td><td>4</td><td>1,75</td></tr><tr><td>1</td><td>1,75</td><td>2,1094</td><td>10,1875</td><td>1,5429</td></tr><tr><td>2</td><td>1,5429</td><td>0,2162</td><td>8,1420</td><td>1,5164</td></tr><tr><td>3</td><td>1,5164</td><td>0,0032</td><td>7,8983</td><td>1,5160</td></tr></tbody></table></div>
@@ -1017,7 +1017,7 @@ Suche($('#su21'),{s:4}).addEventListener('geschafft',()=>fertig(21));
 Film($('#film3'));
 $('#c3').addEventListener('click',()=>{const v=$('input[name=q3]:checked')?.value,fb=$('#fb3');
  if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
- if(v==='c'){FB(fb,'ok','Richtig','Die Abstände schrumpfen immer schneller.'+WARUM(`Beim Startwert 2 sind die Abstände etwa 0,3846, 0,0941 und 0,0053. Es gilt ${M(Q('0,3846','0,0941')+o('≈')+n(4))} und ${M(Q('0,0941','0,0053')+o('≈')+n(18))}: Jeder Schritt verkleinert den Abstand stärker als der vorige. Der Grund: Nahe der Nullstelle ist der Graph fast gerade, deshalb passt die Tangente dort besonders gut.`));fertig(33)}
+ if(v==='c'){FB(fb,'ok','Richtig','Die Abstände schrumpfen immer schneller.'+WARUM(`Beim Startwert 2 sind die Abstände etwa 0,3846, 0,0941 und 0,0053. Es gilt ${M(Q('0,3846','0,0941')+o('≈')+n(4))} und ${M(Q('0,0941','0,0053')+o('≈')+n(18))}: Jeder Schritt verkleinert den Abstand stärker als der vorige. Der Grund: Je näher der Berührpunkt an der Nullstelle liegt, desto weniger weicht der Graph bis dorthin von der Tangente ab. Bei halbem Weg ist es nur noch etwa ein Viertel.`));fertig(33)}
  else falsch(33,fb,'Schau noch einmal in die Tabelle',(v==='a'?'Vergleiche den ersten mit dem dritten Abstand: Sie sind sehr verschieden.':'Bei einer Halbierung wäre jeder Abstand halb so groß wie der vorige.')+TIPP(`Teile zwei benachbarte Abstände durcheinander, zum Beispiel ${MQ('0,3846','0,0941')} und ${MQ('0,0941','0,0053')}. Kommt jedes Mal ungefähr 2 heraus?`))});
 /* Schritt 4 */
 {let ord=[3,0,4,1,2],fertigS=false;const ul=$('#sort');

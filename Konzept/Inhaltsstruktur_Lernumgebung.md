@@ -84,6 +84,9 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Vorzeichenwechsel und Intervallhalbierung:** immer mit Voraussetzung (verschiedene Vorzeichen, kein Sprung).
 - **Startseite:** verrät weder das Ergebnis noch das Scheitern der Umformungen aus Station 1.
 - **Herr C.:** Führt eine Tangente aus dem Zeitraum heraus oder ist sie waagerecht, erklärt die Rückmeldung das (Vorgriff auf Station 5). Vergleich mit gleichem Ziel: Intervallhalbierung acht Proben, Tangente ab 7 Stunden vier.
+- **Voraussetzung:** Merkkasten, Merkheft und Regelaufschrieb nennen, dass f ableitbar sein muss.
+- **Warum die Abstände immer schneller schrumpfen:** nicht „der Graph ist nahe der Nullstelle fast gerade“ (das gilt an jeder Stelle), sondern: Je kürzer der Weg vom Berührpunkt zur Nullstelle, desto kleiner die Abweichung von der Tangente, bei halbem Weg etwa ein Viertel. Gilt nur, wenn die Tangente in der Nullstelle nicht waagerecht ist (Neher, S. 32–33).
+- **Station 1:** Zusatz, dass es ab Grad 5 keine allgemeine Lösungsformel gibt (Walz, S. 25; Neher, S. 4).
 - **Station 3:** begründet den Wechsel zu x³ + x − 5. Die dritte Übung, f(x) = 10 − x³, hat eine negative Steigung.
 
 - **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.
@@ -95,14 +98,18 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - Kontrollwerte: 1 → 1,75 → 1,5429 → 1,5164 → 1,5160 (von Hand gut beginnbar, da f(1) = −3 und f′(1) = 4).
 - **Abbruch:** Wann ist es genau genug? Kleine Änderung und Probe durch Einsetzen oder Vorzeichenwechsel.
 - **Werkzeug:** Vorgehen mit der ANS-Taste des Taschenrechners.
+- **Warum landet man bei einer Nullstelle?** Ändert sich xₙ nicht mehr, ist xₙ₊₁ = xₙ, also f(xₙ)/f′(xₙ) = 0 und damit f(xₙ) = 0 (Walz, S. 35). Als kurze Begründungsaufgabe.
+- **Richtige Stellen zählen:** In der Tabelle die schon richtigen Nachkommastellen markieren. Nahe der Nullstelle verdoppelt sich ihre Zahl ungefähr pro Schritt (Neher, S. 33).
 - **V – Wettrennen:** Newton gegen Intervallhalbierung an derselben Funktion. Newton liegt ab x₀ = 1 nach 4 Schritten weniger als 0,0000001 daneben. Die Halbierung auf [1; 2] kann diese Genauigkeit erst nach 23 Schritten garantieren.
-- **V – Alte Bekannte:** Newton für x² − a ergibt das Heron-Verfahren.
+- **V – Alte Bekannte:** Newton für x² − a ergibt das Heron-Verfahren. Aufhänger: Was macht der Taschenrechner bei √2? Deutung als Mittelwert aus x und a/x (Walz, S. 45–46).
+- **V – Ohne Ableitung (Sekantenverfahren):** Echte Blutproben liefern keine Steigung. Zwei Proben ergeben aber eine Gerade, deren Nullstelle die nächste Probe vorgibt (Walz, S. 38–41; Neher, S. 35–36). Von der Regula falsi unterscheiden, Neher folgen (S. 37).
 
 ### Station 5 – Wenn es schiefgeht (ca. 35 min)
 - **Fehlerfälle untersuchen:** erst vorhersagen, dann ausprobieren, dann erklären.
   - waagerechte Tangente: x³ − 3x + 1 mit x₀ = 1
   - Kreislauf: x³ − 5x mit x₀ = 1, liefert 1, −1, 1, −1, …
   - falsche Nullstelle: siehe Startwert-Landkarte
+  - Bereich verlassen: Tablette mit Wirkschwelle 5 mg/l und Start bei 1 Stunde. Der nächste Wert ist −0,18 Stunden, also vor der Einnahme. Danach landet man bei 0,29 Stunden, dem Beginn der Wirkung, statt beim Ende. Knüpft an Herrn C. in Station 2 an.
 - **Startwert-Landkarte (Kernstück):** Für x³ − 3x + 1 wird jeder Startwert in der Farbe der Nullstelle markiert, bei der er landet. Die Lernenden erzeugen die Karte selbst Stück für Stück.
 
 | Startwert | landet bei |
@@ -113,9 +120,11 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 
 - **Erkenntnis:** Newton findet nicht automatisch die nächstgelegene Nullstelle.
 - **Sicherung:** Checkliste für gute Startwerte (Skizze, Vorzeichenwechsel, Abstand zu Extremstellen, Probe).
+- **V – Immer weiter weg:** Bei f(x) = ∛x gilt xₙ₊₁ = −2 · xₙ. Man entfernt sich von jedem Startwert außer 0 immer weiter (Arbeitsblatt Uni Wien, S. 4).
 - **V – Mehrfache Nullstelle:** x³ − 3x + 2 bei x = 1. Der Fehler halbiert sich je Schritt nur noch ungefähr.
 
 ### Station 6 – Anwenden und prüfen (ca. 35 min)
+- **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
 - **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
 - **Wahl A: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
 - **Wahl B: Extremstellen.** Newton auf f′ anwenden. Das Verfahren unterscheidet nicht zwischen Hoch- und Tiefpunkt.
@@ -124,7 +133,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 ### Station 7 – Blick in die Forschung (V, ca. 15 min)
 - Elektrische Impedanztomographie: außen messen, auf das Innere schließen. Verfahren vom Newton-Typ helfen dabei.
 - Podcast Modellansatz, Folge 084, als Link mit zwei bis drei Hörfragen.
-- Brücke: auch dort wird Kompliziertes lokal durch Lineares ersetzt.
+- Brücke: auch dort wird Kompliziertes lokal durch Lineares ersetzt. Bei mehreren Unbekannten treten Tangentialebenen an die Stelle der Tangenten (Neher, S. 43–45). Nur als Bild, ohne Rechnung.
 
 ### Abschluss
 - Selbsttest mit einer Aufgabe je Lernziel und Verweis auf die passende Station.
@@ -232,6 +241,16 @@ Gleich bleiben zwangsläufig Iterationsvorschrift, Herleitung über die Tangente
 - „Die Zahl richtiger Stellen verdoppelt sich“ gilt ungefähr, nahe der Lösung und bei einfachen Nullstellen.
 - Laut Podcast-Zusammenfassung findet Newton das Extremum, das dem Startwert am nächsten liegt. Allgemein stimmt das nicht, wie die Startwert-Landkarte zeigt.
 - Die Podcast-Zusammenfassung beruht auf der Episodenbeschreibung, nicht auf dem Ton. Für Zitate und Zeitmarken die Folge selbst anhören.
+- **Noch zu belegen:** „Für Gleichungen wie 20t · e^(−0,5t) = 5 gibt es bewiesenermaßen keine allgemeine Lösungsformel aus den Schulfunktionen“ (Station 1). Die Aussage stimmt, steht aber in keiner unserer Quellen. Für die Handreichung eine Quelle suchen, etwa zur Lambert-W-Funktion.
+
+### Verwendete Fachliteratur
+
+- Walz, G. (2021): Fixpunkte und Nullstellen. Klartext für Nichtmathematiker. Springer.
+- Neher, M. (2024): Numerische Mathematik. Eine anschauliche modulare Einführung. Springer.
+- Projekt MmF, Universität Wien (2025): Arbeitsblatt Newtonsches Näherungsverfahren. Lizenz CC BY-NC-ND 4.0, darf nicht verändert weitergegeben werden.
+- Thüringer Institut für Lehrerfortbildung (2011): Lehrerinformation 2, Newtonverfahren (CASIO). Auf CAS-Rechner zugeschnitten.
+
+Wir nutzen daraus nur Ideen und Belege, keine Aufgaben, Texte oder Abbildungen. Banachscher Fixpunktsatz, Fehlerabschätzungen und Konvergenzbeweis gehören in die Sachanalyse der Handreichung, nicht in die Lernumgebung.
 
 ## 8. Design
 
