@@ -113,7 +113,8 @@ select{min-height:44px;border:1px solid var(--control);border-radius:10px;backgr
 .fb{border-radius:10px;padding:12px 16px;border:1px solid;background:#fff;margin-top:16px;font-size:16px;line-height:25px}
 .fb b{display:block}
 .fb .fbx{margin-top:6px}
-.fb math{max-width:100%;overflow-x:auto;vertical-align:middle}
+.fb math,.hl p math,.hl li math{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.fb math:has(mfrac),.hl li math:has(mfrac){margin-block:4px;padding-block:2px}
 .fb.ok{border-color:var(--ok);background:var(--ok-soft)} .fb.ok b{color:var(--ok)}
 .fb.no{border-color:var(--err);background:var(--err-soft)} .fb.no b{color:var(--err)}
 .fb.hm{border-color:var(--warn);background:var(--warn-soft)} .fb.hm b{color:var(--warn)}
@@ -464,7 +465,7 @@ const STATIONEN=[
  ['Das Problem','Wann genau endet die Wirkung?','ca. 15 min','Eine Konzentrationskurve zeigt, wie lange ein Medikament wirkt. Du versuchst, das Ende der Wirkung zu berechnen, und merkst, warum bekannte Verfahren hier nicht reichen.'],
  ['Suchen','Eine Nullstelle finden, ohne den Graphen zu sehen','ca. 20 min','Wie beim Topfschlagen tippst du Stellen an und bekommst nur wenig Information zurück. Du findest heraus, wie ein Tangentenstück die Suche verbessert.'],
  ['Tangente','Der Tangente folgen und die Formel herleiten','ca. 30 min',''],
- ['Rechnen','Schritt für Schritt wie ein Algorithmus','ca. 30 min','Du führst das Verfahren rechnerisch durch, zuerst mit Hilfe, dann allein, und entscheidest, wann ein Ergebnis genau genug ist.','Vertiefung: Wettrennen'],
+ ['Rechnen','Schritt für Schritt wie ein Algorithmus','ca. 30 min','Du führst das Verfahren rechnerisch durch, zuerst mit Hilfe, dann allein, und entscheidest, wann ein Ergebnis genau genug ist.','mit drei Vertiefungen'],
  ['Scheitern','Wann das Verfahren in die Irre führt','ca. 35 min','Du untersuchst Startwerte, bei denen das Verfahren stehen bleibt, im Kreis läuft oder eine unerwartete Nullstelle findet.'],
  ['Anwenden','Die Anfangsfrage beantworten','ca. 35 min','Du berechnest, wann das Medikament nicht mehr wirkt, und wendest das Verfahren auf eine zweite Situation an.'],
  ['Forschung','Außen messen, auf das Innere schließen','ca. 15 min','Du erfährst, wie Verfahren vom Newton-Typ in der medizinischen Bildgebung helfen.','Vertiefung']
@@ -675,12 +676,130 @@ const S=[
  next:'In Station 4 führst du das Verfahren mehrfach aus und entscheidest, wann du aufhören darfst.',btn:'Weiter: Station 4, Rechnen'}
 ];
 
+/* ---------- Station 4: Rechnen ---------- */
+const SCHRITTE4=['Zweiter Schritt','Weiterrechnen','Genau genug?','Stellen zählen','Merken','Üben','Wettrennen','Wurzeln','Ohne Ableitung'];
+const NN=(neu,alt)=>xs(n(neu))+o('=')+xs(n(alt))+o('−')+fr(f_(xs(n(alt))),fs_(xs(n(alt))));
+const ANS=i('ANS'), ANSF=ANS+o('−')+fr(sup(ANS,n(3))+o('+')+ANS+o('−')+n(5),n(3)+o('·')+sup(ANS,n(2))+o('+')+n(1));
+const HER=o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('+')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`;
+const fh=(id,label,vor='')=>`<div class="feld"><label for="f${id}">${label}</label><div class="zeile">${vor?`<span>${vor}</span>`:''}<input type="text" id="f${id}" inputmode="decimal"><button class="btn" data-f="${id}">Prüfen</button></div><div class="fb" id="fb${id}" role="status" hidden></div></div>`;
+const wh=(id,frage,opts,btn='Antwort prüfen')=>`<fieldset id="w${id}"><legend>${frage}</legend>${opts.map((t,q)=>`<label class="opt"><input type="radio" name="w${id}" value="${'abc'[q]}"><span>${t}</span></label>`).join('')}<button class="btn pri" data-w="${id}" style="margin-top:6px">${btn}</button><div class="fb" id="fb${id}" role="status" hidden></div></fieldset>`;
+const F46a=row(p3,o('+'),n(4),X,o('−'),n(8)), F46b=row(p3,o('+'),X,o('−'),n(7));
+const S4=[
+{titel:'Rechne den zweiten Schritt',
+ auftrag:`Den ersten Schritt für ${KUB} kennst du schon: Aus ${M(x0+o('=')+n(1))} wurde ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}. Berechne jetzt ${M(x2)}. Die drei Werte darunter führen dich dorthin. Runde auf vier Nachkommastellen, wenn nötig.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p41"></div><div class="steuer">
+   ${fh('41a',`Funktionswert ${M(f_(n('1,75')))}`)}${fh('41b',`Ableitung ${M(fs_(n('1,75')))}`)}${fh('41c',`Neue Näherung ${M(NN(2,1))}`)}</div></div></div>`,
+ hilfe:['Welcher Wert übernimmt jetzt die Rolle, die im ersten Schritt der Startwert hatte?',
+  `Überall, wo vorher ${M(x0+o('=')+n(1))} stand, steht jetzt ${M(x1+o('=')+n('1,75'))}. Berechne zuerst Funktionswert und Ableitung einzeln und setze sie dann ein.`,
+  `${M(f_(n('1,75'))+o('=')+sup(n('1,75'),n(3))+o('+')+n('1,75')+o('−')+n(5))} und ${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+sup(n('1,75'),n(2))+o('+')+n(1))}. Tippe beides in den Taschenrechner.`,
+  `<ol><li>Funktionswert: ${M(f_(n('1,75'))+o('=')+sup(n('1,75'),n(3))+o('+')+n('1,75')+o('−')+n(5))} ${M(o('≈')+n('2,1094'))}</li><li>Ableitung: ${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+sup(n('1,75'),n(2))+o('+')+n(1))} ${M(o('=')+n('10,1875'))}</li><li>Einsetzen: ${M(x2+o('=')+n('1,75')+o('−')+Q('2,1094','10,1875'))} ${M(o('≈')+n('1,75')+o('−')+n('0,2071')+o('=')+n('1,5429'))}</li></ol><p>Der Funktionswert ist positiv, der Graph liegt bei 1,75 also über der x-Achse. Weil er steigt, liegt die Nullstelle links davon. Deshalb ist ${M(x2)} kleiner als ${M(x1)}.</p>`],
+ mini:[`Bei ${M(f_(X)+o('=')+F.qua.ml)} war ${M(x1+o('=')+n('1,75'))}. Berechne ${M(x2)} auf vier Nachkommastellen.`,1.7321428571,`f(1,75) = 0,0625 und f′(1,75) = 3,5. Also ${M(x2+o('=')+n('1,75')+o('−')+Q('0,0625','3,5')+o('≈')+n('1,7321'))}.`,null,'Berechne f(1,75) = 1,75² − 3 und f′(1,75) = 2 · 1,75. Setze beides in die Vorschrift ein.'],
+ fund:`Jeder Schritt läuft gleich ab: Funktionswert, Ableitung, einsetzen. Aus 1,75 wird ${M(x2+o('≈')+n('1,5429'))}.`,
+ next:'Rechne nun ohne vorgegebene Zwischenschritte weiter.',btn:'Weiter: Weiterrechnen'},
+{titel:'Rechne selbst weiter',
+ auftrag:`Mit ${M(x2+o('≈')+n('1,5429'))} geht es weiter. Berechne ${M(xs(n(3)))} und ${M(xs(n(4)))} auf vier Nachkommastellen.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>${M(f_(xn))}</th><th>${M(fs_(xn))}</th><th>${M(xn1)}</th></tr></thead><tbody id="t42"></tbody></table></div><div class="steuer">
+   ${fh('42a',`a) Dritter Schritt: ${M(xs(n(3)))}`)}
+   <div class="feld"><h3>Schneller mit der ANS-Taste</h3><p>ANS steht für das letzte Ergebnis. Gib den Startwert 1 ein und drücke „=“. Tippe dann einmal</p><span class="fblock">${M(ANSF)}</span><p>Jedes weitere „=“ liefert die nächste Näherung.</p></div>
+   ${fh('42b',`b) Vierter Schritt: ${M(xs(n(4)))}`)}</div></div></div>`,
+ hilfe:['Was hat sich vom ersten zum zweiten Schritt geändert, und was ist gleich geblieben?',
+  `Setze ${M(x2)} überall dort ein, wo vorher ${M(x1)} stand: ${M(NN(3,2))}.`,
+  `f(1,5429) ≈ 0,2158 und f′(1,5429) ≈ 8,1416. Damit bekommst du ${M(xs(n(3)))}. Mit diesem Wert machst du für ${M(xs(n(4)))} dasselbe.`,
+  `<p>Dritter Schritt:</p><span class="fblock">${M(xs(n(3))+o('≈')+n('1,5429')+o('−')+Q('0,2158','8,1416')+o('≈')+n('1,5164'))}</span><p>Vierter Schritt:</p><span class="fblock">${M(xs(n(4))+o('≈')+n('1,5164')+o('−')+Q('0,0033','7,8984')+o('≈')+n('1,5160'))}</span><p>Runde nur das, was du aufschreibst. Im Taschenrechner rechnest du am besten mit allen Stellen weiter, zum Beispiel mit der ANS-Taste. Dort steht für f(x₂) dann 0,2162 statt 0,2158. Auf das Ergebnis wirkt sich das hier nicht aus.</p>`],
+ mini:[`Für denselben Graphen und den Startwert 2 ist ${M(x1+o('≈')+n('1,6154'))}. Berechne ${M(x2)} auf vier Nachkommastellen.`,1.5212930501,`f(1,6154) ≈ 0,8308 und f′(1,6154) ≈ 8,8286. Also ${M(x2+o('≈')+n('1,6154')+o('−')+Q('0,8308','8,8286')+o('≈')+n('1,5213'))}.`,null,'Setze 1,6154 in f(x) = x³ + x − 5 und in f′(x) = 3x² + 1 ein. Dividiere und ziehe das Ergebnis von 1,6154 ab.'],
+ fund:`Die Näherungen lauten 1; 1,75; 1,5429; 1,5164; 1,5160. Die Vorschrift bleibt in jedem Schritt gleich.`,
+ next:'Du könntest immer weiterrechnen. Überlege, wann du aufhören darfst.',btn:'Weiter: Genau genug?'},
+{titel:'Wann ist es genau genug?',
+ auftrag:'Die Nullstelle soll auf drei Nachkommastellen genau angegeben werden. Entscheide, wann du aufhörst, und sichere dein Ergebnis mit einer Probe ab.',
+ html:`<div class="karte erk ws"><div class="ws2"><div><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)} auf sechs Stellen</th></tr></thead><tbody>${['1','1,75','1,542945','1,516391','1,515980','1,515980'].map((v,q)=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')}</tbody></table></div></div>
+   <div>${wh('43a','a) Du rechnest Schritt für Schritt und kennst immer nur die bisherigen Werte. Bei welcher Näherung kannst du zum ersten Mal aufhören?',[`bei ${M(x2)}`,`bei ${M(xs(n(3)))}`,`bei ${M(xs(n(4)))}`]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
+   <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Probe mit dem Vorzeichen</h3><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Berechne f an diesen beiden Grenzen auf vier Nachkommastellen.</p>
+   <div class="ws2"><div class="plot" id="p43"></div><div class="steuer">${fh('43b',`b) ${M(f_(n('1,5155')))}`)}${fh('43c',`c) ${M(f_(n('1,5165')))}`)}</div></div>
+   <div id="w43d" hidden>${wh('43d','d) Was folgt aus den beiden Ergebnissen?',['Die Nullstelle ist genau 1,516.','Die Nullstelle liegt zwischen 1,5155 und 1,5165.','Es lässt sich nichts sagen, man muss weiterrechnen.'])}</div></div></div>`,
+ hilfe:['Runde die Näherungen der Reihe nach auf drei Nachkommastellen. Was fällt dir auf?',
+  'Aufhören darfst du, wenn sich der gerundete Wert nicht mehr ändert. Dafür brauchst du zwei aufeinanderfolgende Näherungen, die gerundet gleich sind.',
+  'Gerundet lauten die Werte 1; 1,750; 1,543; 1,516; 1,516. Bei welcher Näherung siehst du die Wiederholung zum ersten Mal? Für die Probe setzt du 1,5155 und 1,5165 in f(x) = x³ + x − 5 ein.',
+  `<p><strong>Abbruch:</strong> Gerundet sind ${M(xs(n(3)))} und ${M(xs(n(4)))} beide 1,516. Erst bei ${M(xs(n(4)))} siehst du, dass sich nichts mehr ändert.</p><p><strong>Probe:</strong> Dass sich die Werte kaum noch ändern, ist ein gutes Zeichen, aber noch kein Beweis. Sicher bist du mit dem Vorzeichen:</p><ol><li>${M(f_(n('1,5155'))+o('≈')+n('−0,0038'))}: Der Graph liegt unter der x-Achse.</li><li>${M(f_(n('1,5165'))+o('≈')+n('0,0041'))}: Der Graph liegt über der x-Achse.</li></ol><p>Der Graph hat keinen Sprung. Also muss er die x-Achse dazwischen schneiden. Jede Zahl zwischen 1,5155 und 1,5165 ergibt gerundet 1,516. Damit ist das Ergebnis x ≈ 1,516 auf drei Nachkommastellen gesichert.</p>`],
+ mini:['Eine Nullstelle ist gerundet 1,52, also auf zwei Nachkommastellen. Für die Probe nimmst du als obere Grenze 1,525. Wie lautet die untere Grenze?',1.515,'Alle Zahlen von 1,515 bis knapp unter 1,525 ergeben gerundet 1,52. Die Grenzen liegen eine halbe Einheit der letzten Stelle darunter und darüber.',null,'Die obere Grenze liegt 0,005 über 1,52. Die untere liegt genauso weit darunter.'],
+ fund:'Du hörst auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Ein Vorzeichenwechsel an den Rundungsgrenzen sichert das Ergebnis.',
+ next:'Vier Schritte haben gereicht. Schau dir an, wie schnell die Näherungen genauer werden.',btn:'Weiter: Stellen zählen'},
+{titel:'Wie schnell wird es genauer?',
+ auftrag:'Hier stehen die Näherungen mit vielen Nachkommastellen. Vergleiche sie Ziffer für Ziffer mit der Nullstelle: Wie viele Nachkommastellen stimmen von links an überein?',
+ html:`<div class="karte erk ws"><div class="ws2"><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>richtige Stellen</th></tr></thead><tbody id="t44"></tbody></table></div><div class="steuer">
+   ${fh('44a',`a) Richtige Nachkommastellen bei ${M(xs(n(3)))}`)}${fh('44b',`b) Richtige Nachkommastellen bei ${M(xs(n(4)))}`)}</div></div>
+   ${wh('44c',`c) Wie viele richtige Stellen erwartest du ungefähr bei ${M(xs(n(5)))}?`,['etwa 7','etwa 9','12 oder mehr'])}</div>`,
+ hilfe:['Lege in Gedanken die Zeile der Nullstelle direkt unter die Näherung. An welcher Stelle steht zum ersten Mal eine andere Ziffer?',
+  'Zähle nur die Stellen nach dem Komma und nur bis zur ersten Abweichung. Hier wird nicht gerundet.',
+  `Bei ${M(x2)} stimmt nur die 5 nach dem Komma, also eine Stelle. Bei ${M(xs(n(3)))} stimmen die 5 und die 1. Danach steht 6 statt 5.`,
+  `<table><thead><tr><th>Näherung</th><th>richtige Stellen</th></tr></thead><tbody>${[[1,0],[2,1],[3,2],[4,6],[5,14]].map(z=>`<tr><td>${M(xs(n(z[0])))}</td><td>${z[1]}</td></tr>`).join('')}</tbody></table><p>In der Nähe der Nullstelle <strong>verdoppelt sich die Zahl der richtigen Stellen ungefähr</strong> mit jedem Schritt. Manchmal sind es wie hier noch mehr.</p><p>Der Grund: Der Fehler wird in jedem Schritt etwa quadriert. Bei ${M(xs(n(3)))} beträgt er noch 0,0004, bei ${M(xs(n(4)))} nur noch 0,0000001. Das passt zu Station 3: Bei halbem Weg weicht der Graph nur ein Viertel so weit von der Tangente ab.</p><p>Das gilt nur nahe der Nullstelle, und nur, wenn der Graph die x-Achse dort nicht waagerecht trifft.</p>`],
+ mini:['Eine Näherung hat drei richtige Nachkommastellen und liegt schon nahe an der Nullstelle. Wie viele erwartest du ungefähr nach dem nächsten Schritt?',6,'Die Zahl der richtigen Stellen verdoppelt sich ungefähr: 2 · 3 = 6.',null,'Die Zahl der richtigen Stellen verdoppelt sich ungefähr mit jedem Schritt.'],
+ fund:'Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt.',
+ next:'Halte fest, wann man aufhört und wie man das Ergebnis absichert.',btn:'Weiter: Merken'},
+{titel:'Abbruch und Probe',heft:4,
+ auftrag:'Lies den Merkkasten und übertrage ihn in dein Regelheft. Beantworte danach die Frage darunter.',
+ html:`<div class="merke"><h2>Merke</h2><p><strong>Abbruch:</strong> Man rechnet so lange, bis sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern.</p><p><strong>Probe:</strong> Man setzt die beiden Rundungsgrenzen in f ein. Hat f dort verschiedene Vorzeichen und dazwischen keinen Sprung, liegt die Nullstelle dazwischen. Das Ergebnis ist gesichert.</p><p>Beispiel: Für x ≈ 1,516 prüft man f(1,5155) &lt; 0 und f(1,5165) &gt; 0.</p></div>
+  <div class="karte erk ws">${wh('45a',`Warum landet man gerade bei einer Nullstelle? Stell dir vor, die Werte ändern sich überhaupt nicht mehr, also ${M(xn1+o('=')+xn)}. Was folgt daraus für ${M(xn)}?`,[M(fs_(xn)+o('=')+n(0)),M(f_(xn)+o('=')+n(0)),'Nichts. Das Verfahren ist stecken geblieben.'])}</div>`,
+ hilfe:[`Schau dir die Vorschrift ${M(NEWTON)} an. Welcher Teil muss null sein, damit links und rechts dasselbe steht?`,
+  `Setze ${M(xn1+o('=')+xn)} in die Vorschrift ein und ziehe auf beiden Seiten ${M(xn)} ab.`,
+  `Es bleibt ${M(n(0)+o('=')+fr(f_(xn),fs_(xn)))}. Wann ist ein Bruch null?`,
+  `<span class="fblock">${M(xn+o('=')+xn+o('−')+fr(f_(xn),fs_(xn)))}</span><p>Zieht man auf beiden Seiten ${M(xn)} ab, bleibt</p><span class="fblock">${M(fr(f_(xn),fs_(xn))+o('=')+n(0))}</span><p>Ein Bruch ist genau dann null, wenn sein Zähler null ist. Der Nenner darf nicht null sein. Also ist ${M(f_(xn)+o('=')+n(0))}: ${M(xn)} ist eine Nullstelle.</p><p>Im Bild: Liegt der Punkt schon auf der x-Achse, trifft auch die Tangente die x-Achse genau dort.</p>`],
+ mini:[`Bei welcher positiven Zahl bleibt das Verfahren für ${M(f_(X)+o('=')+p2+o('−')+n(9))} stehen?`,3,'3² − 9 = 0. Die 3 ist eine Nullstelle, deshalb ändert sich der Wert nicht mehr.',null,'Gesucht ist eine positive Zahl mit f(x) = 0, also x² = 9.'],
+ fund:'Du weißt, wann man aufhört, wie man das Ergebnis absichert und warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt.',
+ next:'Führe das ganze Verfahren an zwei neuen Gleichungen selbst durch.',btn:'Weiter: Üben'},
+{titel:'Jetzt das ganze Verfahren',
+ auftrag:'Bestimme die Lösungen mit dem Newton-Verfahren auf drei Nachkommastellen genau. Rechne so viele Schritte, wie du brauchst. Die ANS-Taste spart Arbeit.',
+ html:`<div class="karte erk ws"><div class="aufg"><h2 class="ah">Aufgabe a</h2><p style="margin-bottom:12px">${M(F46a+o('=')+n(0))} mit dem Startwert ${M(x0+o('=')+n(1))}</p>${fh('46a','Lösung, auf drei Nachkommastellen','x ≈')}</div>
+  <div class="aufg"><h2 class="ah">Aufgabe b</h2><p style="margin-bottom:12px">${M(p3+o('=')+n(7)+o('−')+X)} mit dem Startwert ${M(x0+o('=')+n(2))}</p>${fh('46b','Lösung, auf drei Nachkommastellen','x ≈')}</div>
+  <div class="aufg"><h2 class="ah">Aufgabe c</h2>${wh('46c','Du willst das Ergebnis x ≈ 1,365 aus Aufgabe a mit einer Probe sichern. An welchen beiden Stellen prüfst du das Vorzeichen?',['bei 1,364 und 1,366','bei 1,3645 und 1,3655','bei 1,365 und 1,366'])}</div></div>`,
+ hilfe:['Welche Funktion gehört zur Gleichung? Beim Newton-Verfahren sucht man immer die Stelle, an der sie null wird.',
+  'Bei a steht rechts schon 0. Bei b bringst du zuerst alles auf eine Seite. Bilde dann die Ableitung und rechne Schritt für Schritt.',
+  `Aufgabe a: ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(4))}, der erste Schritt ergibt 1,4286. Aufgabe b: ${M(f_(X)+o('=')+F46b)} und ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(1))}, der erste Schritt ergibt 1,7692. Rechne weiter, bis sich drei Nachkommastellen nicht mehr ändern.`,
+  `<p><strong>Aufgabe a:</strong> ${M(xn1+o('=')+xn+o('−')+fr(sup(xn,n(3))+o('+')+n(4)+xn+o('−')+n(8),n(3)+sup(xn,n(2))+o('+')+n(4)))}</p><p>1 → 1,4286 → 1,3664 → 1,3647 → 1,3647. Gerundet stehen zweimal 1,365 da, also x ≈ 1,365.</p><p><strong>Aufgabe b:</strong> Umgestellt ist ${M(F46b+o('=')+n(0))}.</p><p>2 → 1,7692 → 1,7397 → 1,7392 → 1,7392. Gerundet stehen zweimal 1,739 da, also x ≈ 1,739.</p><p><strong>Aufgabe c:</strong> Zu 1,365 gehören die Rundungsgrenzen 1,3645 und 1,3655. Dort ist f(1,3645) ≈ −0,0015 und f(1,3655) ≈ 0,0081.</p>`],
+ mini:[`Löse ${M(p3+o('+')+n(2)+X+o('−')+n(7)+o('=')+n(0))} mit dem Startwert 2 auf drei Nachkommastellen.`,1.569,'2 → 1,6429 → 1,5716 → 1,5689 → 1,5689. Gerundet ergibt das 1,569.',null,'Die Ableitung ist 3x² + 2. Der erste Schritt führt zu 1,6429. Rechne weiter, bis sich drei Nachkommastellen nicht mehr ändern.'],
+ fund:'Du kannst eine Gleichung mit dem Newton-Verfahren auf eine verlangte Genauigkeit lösen und das Ergebnis absichern.',
+ next:'Bisher hat das Verfahren immer funktioniert. In Station 5 untersuchst du, wann es scheitert. Wenn du magst, gibt es vorher drei Vertiefungen: ein Wettrennen, das Berechnen von Wurzeln und ein Verfahren ohne Ableitung.',btn:'Weiter: Station 5, Scheitern',btn2:['Vertiefung: Wettrennen','4/7']},
+{v:true,titel:'Wettrennen gegen die Intervallhalbierung',
+ auftrag:`Beide Verfahren suchen die Nullstelle von ${KUB}. Newton startet bei 1, die Intervallhalbierung zwischen 1 und 2. Im Ziel ist, wer sicher weniger als 0,0000001 daneben liegt. Schätze zuerst, dann lass sie antreten.`,
+ html:`<div class="karte erk ws">${wh('47a','Newton braucht vier Schritte. Wie oft muss man das Intervall halbieren?',['etwa 5-mal','etwa 10-mal','mehr als 20-mal'],'Schätzung prüfen').replace('<fieldset','<fieldset style="margin:0"')}
+  <div class="ws2" style="margin-top:24px"><div><div class="plot" id="p47"></div><p class="zinfo" style="font-size:14px;line-height:20px;color:var(--text2);margin-top:6px">Waagerecht: Schritte. Senkrecht: ungefähre Zahl der richtigen Nachkommastellen.</p></div><div class="steuer"><div class="zeile"><button class="btn" id="r47v">Eine Runde weiter</button><button class="btn" id="r47e">Bis ins Ziel</button><button class="btn" id="r47n">Neu starten</button></div><div class="neben"><table><tbody id="t47"></tbody></table></div></div></div></div>`,
+ hilfe:['Wie ändert sich die Genauigkeit bei einer Halbierung? Wie war es bei Newton?',
+  'Bei jeder Halbierung wird das Intervall halb so breit. Für eine weitere richtige Nachkommastelle muss es zehnmal so schmal werden.',
+  'Dreimal halbieren macht das Intervall achtmal so schmal, viermal halbieren 16-mal. Für jede weitere Nachkommastelle braucht man also drei bis vier Halbierungen. Im Ziel sind sieben Stellen verlangt.',
+  `<p>Das Intervall von 1 bis 2 ist 1 breit. Nach n Halbierungen ist es noch ${M(fr(n(1),sup(n(2),i('n'))))} breit. Nimmt man dann die Mitte, liegt sie höchstens halb so weit daneben.</p><p>Nach 22 Halbierungen sind das höchstens 0,00000012, nach 23 höchstens 0,00000006. Erst dann ist das Ziel sicher erreicht.</p><p>Newton liegt nach vier Schritten nur noch etwa 0,0000001 daneben, genau 0,000000097.</p><p>Ganz gerecht ist das Rennen nicht: Newton braucht in jedem Schritt zusätzlich die Ableitung. Dafür liefert die Intervallhalbierung immer ein Intervall, in dem die Nullstelle sicher liegt.</p>`],
+ mini:['Ein Intervall ist 1 breit. Wie oft musst du es halbieren, bis es zum ersten Mal schmaler als 0,001 ist?',10,`Nach zehn Halbierungen ist es ${M(fr(n(1),sup(n(2),n(10)))+o('=')+fr(n(1),n(1024)))} breit, also knapp unter 0,001. Nach neun ist es noch ${M(Q(1,512))} breit.`,null,'Gesucht ist die kleinste Zahl n, für die 2ⁿ größer als 1000 ist.'],
+ fund:'Newton braucht 4 Schritte, die Intervallhalbierung 23. Der Vorsprung wächst, je genauer man es haben will.',
+ next:'Mit dem Newton-Verfahren kann man auch Wurzeln berechnen, nur mit Grundrechenarten.',btn:'Weiter: Wurzeln',btn2:['Zurück auf den Hauptweg: Station 5','5']},
+{v:true,titel:'Wurzeln nur mit Grundrechenarten',
+ auftrag:`Wie kann ein Rechner ${M('<msqrt><mn>10</mn></msqrt>')} bestimmen, wenn er nur addieren, multiplizieren und dividieren kann? ${M('<msqrt><mi>a</mi></msqrt>')} ist die positive Nullstelle von ${M(f_(X)+o('=')+p2+o('−')+i('a'))}. Wende das Newton-Verfahren darauf an.`,
+ html:`<div class="karte erk ws">${wh('48a',`a) Ein Schritt lautet ${M(X+o('−')+fr(p2+o('−')+i('a'),n(2)+X))}. Zu welchem Term lässt er sich vereinfachen?`,[M(X+o('+')+fr(i('a'),X)),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('+')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('−')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`)]).replace('<fieldset','<fieldset style="margin:0"')}
+  <div id="d48" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>${M('<msqrt><mn>10</mn></msqrt>')} mit dem Startwert 2</h3><p style="margin:6px 0 16px">Jedes Rechteck hat den Flächeninhalt 10. Eine Seite ist die Näherung x, die andere ${M(fr(n(10),X))}. Wäre es ein Quadrat, hättest du die Wurzel gefunden. Die nächste Näherung ist der Mittelwert der beiden Seiten.</p><div id="b48" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-bottom:20px"></div>
+  <div class="steuer">${fh('48b',`b) Erste Näherung ${M(x1)}`)}${fh('48c',`c) Zweite Näherung ${M(x2)}, auf vier Nachkommastellen`)}</div></div></div>`,
+ hilfe:['Der Bruch hat zwei Summanden im Zähler. Wie kannst du ihn zerlegen?',
+  `${M(fr(p2+o('−')+i('a'),n(2)+X)+o('=')+fr(p2,n(2)+X)+o('−')+fr(i('a'),n(2)+X))}. Kürze den ersten Bruch.`,
+  `Es bleibt ${M(X+o('−')+fr(X,n(2))+o('+')+fr(i('a'),n(2)+X))}. Fasse die ersten beiden Summanden zusammen und klammere ${M(fr(n(1),n(2)))} aus.`,
+  `<span class="fblock">${M(X+o('−')+fr(p2+o('−')+i('a'),n(2)+X)+o('=')+X+o('−')+fr(X,n(2))+o('+')+fr(i('a'),n(2)+X))}</span><span class="fblock">${M(HER)}</span><p>Das ist der Mittelwert von x und ${M(fr(i('a'),X))}. Ist x zu klein, ist ${M(fr(i('a'),X))} zu groß und umgekehrt. Die Wurzel liegt immer dazwischen.</p><p>Für ${M('<msqrt><mn>10</mn></msqrt>')} mit dem Startwert 2:</p><ol><li>${M(x1+o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${n(2)+o('+')+Q(10,2)}<mo stretchy="true" form="postfix">)</mo></mrow>`+o('=')+n('3,5'))}</li><li>${M(x2+o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${n('3,5')+o('+')+Q(10,'3,5')}<mo stretchy="true" form="postfix">)</mo></mrow>`+o('≈')+n('3,1786'))}</li></ol><p>Der nächste Wert ist 3,1623. Alle vier Nachkommastellen stimmen dann schon. Diese Rechenregel war bereits in der Antike bekannt, lange vor Newton. Sie heißt <strong>Heron-Verfahren</strong>.</p>`],
+ mini:[`Berechne für ${M('<msqrt><mn>7</mn></msqrt>')} mit dem Startwert 3 die erste Näherung auf vier Nachkommastellen.`,8/3,`${M(x1+o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${n(3)+o('+')+Q(7,3)}<mo stretchy="true" form="postfix">)</mo></mrow>`+o('≈')+n('2,6667'))}`,null,'Bilde den Mittelwert von 3 und 7 geteilt durch 3.'],
+ fund:'Für x² − a wird aus dem Newton-Verfahren das Heron-Verfahren: Man bildet immer wieder den Mittelwert zweier Rechteckseiten.',
+ next:'Für jeden Newton-Schritt brauchst du die Ableitung. Was, wenn du sie nicht kennst?',btn:'Weiter: Ohne Ableitung',btn2:['Zurück auf den Hauptweg: Station 5','5']},
+{v:true,titel:'Wenn man die Ableitung nicht kennt',
+ auftrag:`Echte Blutproben liefern nur Messwerte, keine Steigung. Bei Frau D. wirkt das Schmerzmittel ab 6 mg pro Liter. Zwei Proben liegen vor, dabei ist ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(6))}. Ersetze die Tangente durch die Gerade durch die letzten beiden Punkte.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p49"></div><div class="steuer"><div class="neben"><table><thead><tr><th>Probe</th><th>t in h</th><th>${M(i('f')+kl(T))}</th></tr></thead><tbody id="t49"></tbody></table></div>
+  ${fh('49a','a) Wo trifft die Gerade durch Probe 1 und 2 die t-Achse? Runde auf zwei Nachkommastellen.','t ≈')}<div id="d49" hidden>${fh('49b','b) Dort wurde Probe 3 genommen. Nimm jetzt die Gerade durch Probe 2 und 3. Wo trifft sie die t-Achse?','t ≈')}</div></div></div></div>`,
+ hilfe:['Du kennst zwei Punkte einer Geraden. Wie bekommst du daraus ihre Steigung?',
+  'Teile den Unterschied der Messwerte durch den Unterschied der Zeiten. Danach gehst du vor wie bei einer Tangente.',
+  `Die Steigung bei a ist ${M(Q('−1,77 − 2,21','7 − 5')+o('=')+n('−1,99'))}. Von Probe 1 aus fehlen 2,21 Einheiten nach unten bis zur t-Achse. Wie weit musst du nach rechts?`,
+  `<p><strong>a)</strong> Steigung: ${M(Q('−1,77 − 2,21','7 − 5')+o('=')+n('−1,99'))}. Nullstelle der Geraden: ${M(n(5)+o('−')+Q('2,21','−1,99')+o('≈')+n('6,11'))}</p><p><strong>b)</strong> Steigung: ${M(Q('−0,24 − (−1,77)','6,11 − 7')+o('≈')+n('−1,72'))}. Nullstelle der Geraden: ${M(n('6,11')+o('−')+Q('−0,24','−1,72')+o('≈')+n('5,97'))}</p><p>Genau endet die Wirkung bei Frau D. nach etwa 5,99 Stunden.</p><p>Eine Gerade durch zwei Punkte des Graphen heißt <strong>Sekante</strong>, das Verfahren <strong>Sekantenverfahren</strong>. Es ist die Newton-Vorschrift, nur steht statt der Ableitung die Steigung der Sekante im Nenner. Es braucht meist etwas mehr Schritte als Newton. Auch hier muss man aufpassen: Sind die beiden Messwerte gleich, ist die Sekante waagerecht und trifft die t-Achse nicht.</p>`],
+ mini:['Eine Gerade geht durch (2 | 3) und (4 | −1). Wo schneidet sie die x-Achse?',3.5,`Steigung: ${M(Q('−1 − 3','4 − 2')+o('=')+n('−2'))}. Nullstelle: ${M(n(2)+o('−')+Q(3,'−2')+o('=')+n('3,5'))}.`,null,'Berechne zuerst die Steigung: Von 2 nach 4 fällt die Gerade um 4 Einheiten.'],
+ fund:'Zwei Proben ersetzen die Ableitung: Die Sekante übernimmt die Rolle der Tangente. Das heißt Sekantenverfahren.',
+ next:'Bisher hat es immer geklappt. In Station 5 untersuchst du, wann das Newton-Verfahren scheitert.',btn:'Weiter: Station 5, Scheitern'}
+];
+
 const HEFT=[
  ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`,'1/4'],
  ['Tangente aufstellen',2,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`,'2/2'],
  ['Idee des Verfahrens',2,`<p>Nahe am Berührpunkt ist die Tangente ein guter Ersatz für den Graphen. Ihre Nullstelle ist leicht zu berechnen und dient als nächste Näherung.</p><div class="plot" id="hp"></div>`,'2/4'],
  ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.</p>`,'3/4'],
- ['Abbruch und Probe',4,`<p>Man hört auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Danach prüft man das Ergebnis, zum Beispiel mit einem Vorzeichenwechsel von f links und rechts davon.</p>`,'4'],
+ ['Abbruch und Probe',4,`<p>Man hört auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Danach sichert man das Ergebnis mit den beiden Rundungsgrenzen: Hat f dort verschiedene Vorzeichen und dazwischen keinen Sprung, liegt die Nullstelle dazwischen.</p><p>Beispiel: x ≈ 1,516, denn f(1,5155) &lt; 0 und f(1,5165) &gt; 0.</p>`,'4/5'],
  ['Guter Startwert',5,`<p>Skizze anfertigen, Vorzeichenwechsel suchen und Abstand zu Extremstellen halten.</p>`,'5'],
  ['Wenn es scheitert',5,`<p>Waagerechte Tangente, Kreislauf zwischen denselben Werten oder eine andere Nullstelle als gesucht.</p>`,'5']
 ];
@@ -694,23 +813,26 @@ let ort={s:0,k:0},zurueck=null,offenHeft=new Set(),neuFertig=-1;
 
 /* ---------- Seiten aufbauen (bleiben erhalten, damit Eingaben bleiben) ---------- */
 const main=$('#inhalt');
-const STEPS={1:S1,2:S2,3:S}, NAMEN={1:SCHRITTE1,2:SCHRITTE2,3:SCHRITTE};
+const STEPS={1:S1,2:S2,3:S,4:S4}, NAMEN={1:SCHRITTE1,2:SCHRITTE2,3:SCHRITTE,4:SCHRITTE4};
+/* Kernschritte stehen vorn, Vertiefungen (v:true) dahinter. „Weiter“ führt vom letzten Kernschritt direkt zur nächsten Station. */
+const KERN=t=>STEPS[t].filter(z=>!z.v).length;
+const posName=(t,k)=>k>KERN(t)?`Vertiefung ${k-KERN(t)} von ${STEPS[t].length-KERN(t)}`:`Schritt ${k} von ${KERN(t)}`;
 const KEYS=Object.keys(STEPS).flatMap(t=>STEPS[t].map((_,q)=>t*10+q+1));
 const stp=key=>STEPS[Math.floor(key/10)][key%10-1];
-const nachK=key=>{const t=Math.floor(key/10),k=key%10;return k<STEPS[t].length?[t,k+1]:STEPS[t+1]?[t+1,1]:[t+1,0]};
-const vorK=key=>{const t=Math.floor(key/10),k=key%10;return k>1?[t,k-1]:STEPS[t-1]?[t-1,STEPS[t-1].length]:[0,0]};
+const nachK=key=>{const t=Math.floor(key/10),k=key%10;return k!==KERN(t)&&k<STEPS[t].length?[t,k+1]:STEPS[t+1]?[t+1,1]:[t+1,0]};
+const vorK=key=>{const t=Math.floor(key/10),k=key%10;return k>1?[t,k-1]:STEPS[t-1]?[t-1,KERN(t-1)]:[0,0]};
 const HSTUFE=['Denkanstoß','Ansatz','Teilschritt','Erklärung'];
 main.innerHTML=`<div class="page" id="start"></div>`+
- KEYS.map(key=>{const st=stp(key),t=Math.floor(key/10),k=key%10,L=STEPS[t].length;
-  return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · Schritt ${k} von ${L}</p><h1 tabindex="-1">${st.titel}</h1><p class="auftrag">${st.auftrag}</p>${st.html}
+ KEYS.map(key=>{const st=stp(key),t=Math.floor(key/10),k=key%10;
+  return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · ${posName(t,k)}</p><h1 tabindex="-1">${st.titel}</h1><p class="auftrag">${st.auftrag}</p>${st.html}
   ${st.hilfe?`<div class="hilfe" id="h${key}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
    ${st.hilfe.map((h,z)=>`<div class="hl lese" id="h${key}-${z}" hidden><h3>${HSTUFE[z]}</h3>${z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`}</div>`).join('')}</div>`:''}
-  <div class="fertigk" id="k${key}" hidden><div><h2>Das hast du herausgefunden</h2><p>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div><button class="btn pri" data-weiter="${key}">${st.btn}</button></div></div>
+  <div class="fertigk" id="k${key}" hidden><div><h2>Das hast du herausgefunden</h2><p>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}</div></div>
   <div class="nav"><button class="btn" data-zur="${key}">Zurück</button>${st.auto?'':`<button class="btn text" data-skip="${key}">Schritt überspringen</button>`}</div></section>`}).join('')+
  `<div class="page lese" id="leer" hidden></div><div class="page lese" id="regeln" hidden></div>`;
 
 /* ---------- Navigation ---------- */
-const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':STEPS[o.s]?`Station ${o.s}, Schritt ${o.k}`:`Station ${o.s}`;
+const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
 const hash=o=>o.s===8?'#/regeln':o.s?`#/${o.s}${STEPS[o.s]?'/'+o.k:''}`:'#/start';
 const geh=(s,k=0)=>{const z=hash({s,k});if(location.hash===z)zeige();else location.hash=z};
 function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:STEPS[s]?Math.min(STEPS[s].length,Math.max(1,+(m[2]||1))):0}}
@@ -726,7 +848,7 @@ function zeige(erst){
   if(ort.s===8)regelnBauen();
   if(ort.s&&!STEPS[ort.s]&&ort.s!==8)leerBauen();
   wegBauen();retBauen();wegZu(false);
-  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · Schritt ${ort.k} von ${STEPS[ort.s].length}</span><span class="kurz"> · Schritt ${ort.k}/${STEPS[ort.s].length}</span>`:ort.s===8?'Regelaufschrieb':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
+  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · ${posName(ort.s,ort.k)}</span><span class="kurz"> · ${posName(ort.s,ort.k).replace(' von ','/')}</span>`:ort.s===8?'Regelaufschrieb':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
   document.title=(ort.s?ortName(ort)+' – ':'')+'Newton-Verfahren (Prototyp)';
   if(!erst){const h=$('h1',ort.s===0?$('#start'):akey?$('#s'+akey):ort.s===8?$('#regeln'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
 }
@@ -739,9 +861,9 @@ const IC={heft:'<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stro
 function wegBauen(){
   $('#weg').innerHTML=`<div class="zeile" style="justify-content:space-between;margin-bottom:4px"><h2 style="margin:0">Dein Weg</h2><button class="btn text wegzu" data-wegzu>Schließen</button></div>
   <ol><li class="st ${ort.s===0?'akt':''}"><button class="s" data-go="start" ${ort.s===0?'aria-current="page"':''}><span class="dot" aria-hidden="true"></span><span class="tx">Start</span></button></li>`+
-  STATIONEN.map((t,q)=>{const s=q+1,a=ort.s===s,f=!!STEPS[s]&&STEPS[s].every((_,z)=>Z.fertig.includes(s*10+z+1));
+  STATIONEN.map((t,q)=>{const s=q+1,a=ort.s===s,f=!!STEPS[s]&&STEPS[s].every((st,z)=>st.v||Z.fertig.includes(s*10+z+1));
    return `<li class="st ${a?'akt':f?'fertig':''}"><button class="s" data-go="${s}" ${a&&s!==3?'aria-current="page"':''}><span class="dot" aria-hidden="true">${f&&!a?'✓':s}</span><span class="tx">${t[0]}${t[4]?`<span class="vt">${t[4]}</span>`:''}</span></button>`+
-   (a&&STEPS[s]?`<ol class="sub">${NAMEN[s].map((n,z)=>{const d=Z.fertig.includes(s*10+z+1),c=ort.k===z+1;return `<li class="${c?'akt ':''}${d?'fertig ':''}${neuFertig===s*10+z+1?'neu':''}"><button class="s" data-go="${s}/${z+1}" ${c?'aria-current="step"':''}><span class="dot" aria-hidden="true">${d?'✓':''}</span><span class="tx">${n}<span style="position:absolute;clip-path:inset(50%)">${d?' (bearbeitet)':' (offen)'}</span></span></button></li>`}).join('')}</ol>`:'')+`</li>`}).join('')+
+   (a&&STEPS[s]?`<ol class="sub">${NAMEN[s].map((n,z)=>{const d=Z.fertig.includes(s*10+z+1),c=ort.k===z+1;return `<li class="${c?'akt ':''}${d?'fertig ':''}${neuFertig===s*10+z+1?'neu':''}"><button class="s" data-go="${s}/${z+1}" ${c?'aria-current="step"':''}><span class="dot" aria-hidden="true">${d?'✓':''}</span><span class="tx">${n}${STEPS[s][z].v?'<span class="vt">Vertiefung</span>':''}<span style="position:absolute;clip-path:inset(50%)">${d?' (bearbeitet)':' (offen)'}</span></span></button></li>`}).join('')}</ol>`:'')+`</li>`}).join('')+
   `</ol><div class="nach"><h2>Nachschlagen</h2><ul>
    <li class="st"><button class="s" data-heftauf><span class="dot" aria-hidden="true">${IC.heft}</span><span class="tx">Merkheft<span class="vt">Kurz, neben der Aufgabe</span></span></button></li>
    <li class="st ${ort.s===8?'akt':''}"><button class="s" data-go="regeln" ${ort.s===8?'aria-current="page"':''}><span class="dot" aria-hidden="true">${IC.regel}</span><span class="tx">Regelaufschrieb<span class="vt">Ausführlich, zum Übernehmen</span></span></button></li></ul></div>
@@ -760,8 +882,8 @@ function startBauen(){
   <p style="margin-top:12px">In sieben Stationen entdeckst du selbst ein solches Verfahren: das <strong>Newton-Verfahren</strong>. Am Ende beantwortest du die Frage nach der Tablette.</p></section>
   <div class="zwei"><div class="karte"><h3>Am Ende kannst du</h3><ul class="liste"><li>Nullstellen so genau berechnen, wie du willst</li><li>erklären, warum das Verfahren funktioniert</li><li>erkennen, wann es scheitert</li></ul></div>
   <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
-  <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei Station ${ls}, Schritt ${lk}`:'Beginnen'}</button></div>
-  <p class="hinweis"><strong>In Arbeit:</strong> Die Stationen 1 bis 3 sind ausgearbeitet. Die übrigen zeigen, was dort geplant ist.</p>
+  <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
+  <p class="hinweis"><strong>In Arbeit:</strong> Die Stationen 1 bis 4 sind ausgearbeitet. Die übrigen zeigen, was dort geplant ist.</p>
   <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}</ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich, mit Beispielen, zum Übernehmen ins Heft.</p></div>`;
   const c=t=>20*t*Math.exp(-.5*t);
@@ -795,7 +917,12 @@ const REGEL=[
   <div class="neben"><table><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr></thead><tbody>
   <tr><td>0</td><td>1</td><td>−3</td><td>4</td><td>1,75</td></tr><tr><td>1</td><td>1,75</td><td>2,1094</td><td>10,1875</td><td>1,5429</td></tr><tr><td>2</td><td>1,5429</td><td>0,2162</td><td>8,1420</td><td>1,5164</td></tr><tr><td>3</td><td>1,5164</td><td>0,0032</td><td>7,8983</td><td>1,5160</td></tr></tbody></table></div>
   <p>Die Nullstelle liegt bei x ≈ 1,516.</p>`,
- ()=>`<p>Man hört auf, wenn sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern. Danach prüft man mit einem Vorzeichenwechsel: Hat f links und rechts der Näherung verschiedene Vorzeichen und ist f dazwischen stetig (der Graph hat keine Lücke und keinen Sprung), liegt dazwischen eine Nullstelle.</p>`,
+ ()=>`<div class="merke2"><strong>Abbruch.</strong> Man rechnet, bis sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern.</div>
+  <div class="merke2"><strong>Probe.</strong> Man setzt die beiden Rundungsgrenzen in f ein. Hat f dort verschiedene Vorzeichen und ist f dazwischen stetig (der Graph hat keine Lücke und keinen Sprung), liegt die Nullstelle dazwischen. Das Ergebnis ist gesichert.</div>
+  <h3>Beispiel</h3><p>${KUB}, Startwert 1, gesucht sind drei Nachkommastellen.</p>
+  <ol class="liste"><li>Näherungen: 1; 1,75; 1,5429; 1,5164; 1,5160. Die letzten beiden ergeben gerundet 1,516. Man hört auf.</li><li>Rundungsgrenzen zu 1,516: 1,5155 und 1,5165</li><li>Probe: f(1,5155) ≈ −0,0038 und f(1,5165) ≈ 0,0041. Die Vorzeichen sind verschieden, also x ≈ 1,516.</li></ol>
+  <h3>Warum eine Nullstelle?</h3><p>Ändern sich die Werte nicht mehr, ist ${M(xn1+o('=')+xn)}. Dann muss der Bruch ${M(fr(f_(xn),fs_(xn)))} null sein, also ${M(f_(xn)+o('=')+n(0))}.</p>
+  <h3>Wie schnell?</h3><p>Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt, sofern ${M(fs_(X)+o('≠')+n(0))} an der Nullstelle gilt.</p>`,
  ()=>`<ol class="liste"><li>Skizze anfertigen oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li></ol>`,
  ()=>`<p>Das Verfahren kann scheitern: bei einer waagerechten Tangente (f′(xₙ) = 0), wenn es zwischen denselben Werten hin und her springt oder wenn es eine andere Nullstelle findet als gesucht.</p>`
 ];
@@ -847,9 +974,11 @@ document.addEventListener('click',e=>{
     if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3)fertig(q)}return}
   if('m' in d){const key=+d.m,v=zahl($('#m'+key).value),fb=$('#fm'+key),[,w,l,tol,tp]=stp(key).mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return (tol?Math.abs(v-w)<=tol+1e-9:pruefZahl(v,w)==='ok')?FB(fb,'ok','Richtig',l):pruefZahl(v,w)==='fast'?FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich, aber der Wert ist zu grob gerundet.'+TIPP('Rechne mit mehr Nachkommastellen und runde erst am Schluss so, wie es in der Aufgabe steht.')):FB(fb,'no','Noch nicht',TIPP(tp||'Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.'))}
   if('u' in d)return ueben(d.u);
+  if('f' in d)return pruefFeld(d.f);
+  if('w' in d)return pruefWahl(d.w);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!heft.classList.contains('zu'))heftZu();else wegZu()}
-  if(e.key==='Enter'&&e.target.matches('input[type=text]')){const x={v1:'#c1',v2:'#c2',ua:'[data-u=a]',ub:'[data-u=b]',uc:'[data-u=c]'}[e.target.id]||(EINGABE[e.target.id]||(/^m\d+$/.test(e.target.id)?`[data-m="${e.target.id.slice(1)}"]`:null));if(x)$(x).click()}});
+  if(e.key==='Enter'&&e.target.matches('input[type=text]')){const x={v1:'#c1',v2:'#c2',ua:'[data-u=a]',ub:'[data-u=b]',uc:'[data-u=c]'}[e.target.id]||(EINGABE[e.target.id]||(/^f4\d[a-c]$/.test(e.target.id)?`[data-f="${e.target.id.slice(1)}"]`:/^m\d+$/.test(e.target.id)?`[data-m="${e.target.id.slice(1)}"]`:null));if(x)$(x).click()}});
 
 /* ---------- Fehlversuche ---------- */
 const vers={};
@@ -1046,6 +1175,123 @@ function ueben(q){const[y,m,abl]={a:[1,4,'2x'],b:[2,11,'3x² − 1'],c:[2,-12,'�
  if(Math.abs(v-tausch)<.006)return falsch(36,fb,'Zähler und Nenner vertauscht','Oben im Bruch steht der Funktionswert, unten die Ableitung.'+TIPP(`Der Bruch ist ${M(FX0)}.`));
  if(Math.abs(v-nurB)<.006)return falsch(36,fb,'Fast fertig','Du hast den Bruch richtig berechnet.'+TIPP('Er wird noch vom Startwert 2 abgezogen.'));
  falsch(36,fb,'Noch nicht',TIPP(`Berechne zuerst f(2) und f′(2) einzeln. Die Ableitung ist f′(x) = ${abl}. Setze dann in ${VS} ein.`))}
+
+/* ---------- Station 4 ---------- */
+const erl=new Set();
+const TEILE={41:['41a','41b','41c'],42:['42a','42b'],43:['43a','43b','43c','43d'],44:['44a','44b','44c'],45:['45a'],46:['46a','46b','46c'],47:['47a'],48:['48a','48b','48c'],49:['49a','49b']};
+const NACH={}; // Zeichnungen und Tabellen nach einer gelösten Teilaufgabe aktualisieren
+function teilOk(id,titel,text){const key=+id.slice(0,2);erl.add(id);FB($('#fb'+id),'ok',titel,text);NACH[key]?.();
+  const off=TEILE[key].filter(t=>!erl.has(t)).length;if(!off)fertig(key);else $('#live').textContent=off===1?'Es fehlt noch eine Teilaufgabe.':`Es fehlen noch ${off} Teilaufgaben.`}
+const PLUS='In der Vorschrift wird der Bruch abgezogen, nicht addiert.',DREH='Oben im Bruch steht der Funktionswert, unten die Ableitung.';
+/* w: Lösung, tol: feste Toleranz statt Rundungsprüfung, fehler: [Wert, Titel, Text, Tipp], tipp, t2, ok: [Titel, Text] */
+const FELD={
+ '41a':{w:2.109375,ok:['Richtig',M(f_(n('1,75'))+o('≈')+n('2,1094'))+WARUM(`${M(sup(n('1,75'),n(3))+o('+')+n('1,75')+o('−')+n(5)+o('≈')+n('5,3594')+o('+')+n('1,75')+o('−')+n(5)+o('=')+n('2,1094'))}. Der Wert ist positiv, der Graph liegt hier also über der x-Achse.`)],
+  fehler:[[12.109375,'Achte auf das Vorzeichen','Am Ende wird 5 abgezogen, nicht addiert.','Rechne 1,75³ + 1,75 − 5.'],[2,'Potenz und Produkt verwechselt','1,75³ ist nicht 3 · 1,75.','1,75³ = 1,75 · 1,75 · 1,75.'],[.359375,'Ein Summand fehlt','Du hast nur 1,75³ − 5 gerechnet.','Addiere noch den Summanden x, also 1,75.'],[10.1875,'Das ist schon die Ableitung','Gefragt ist zuerst der Funktionswert.','Setze 1,75 in f(x) = x³ + x − 5 ein.']],
+  tipp:'Setze 1,75 in f(x) = x³ + x − 5 ein.',t2:'Berechne zuerst 1,75³ ≈ 5,3594. Addiere 1,75 und ziehe 5 ab.'},
+ '41b':{w:10.1875,ok:['Richtig',M(fs_(n('1,75'))+o('=')+n('10,1875'))+WARUM(`Die Ableitung ist f′(x) = 3x² + 1. Eingesetzt: ${M(n(3)+o('·')+n('3,0625')+o('+')+n(1)+o('=')+n('10,1875'))}. So steil ist der Graph bei 1,75.`)],
+  fehler:[[6.25,'Das Quadrat fehlt','Du hast 3 · 1,75 + 1 gerechnet.','In der Ableitung steht x². Quadriere 1,75 zuerst.'],[9.1875,'Ein Summand fehlt','Du hast nur 3 · 1,75² gerechnet.','Auch der Summand x hat eine Ableitung. Welche?'],[28.5625,'Reihenfolge beachten','Du hast 3 · 1,75 als Ganzes quadriert.','Quadriere nur 1,75 und multipliziere danach mit 3.'],[5.1875,'Die −5 fällt weg','Eine Konstante hat die Ableitung 0.','Die Ableitung ist f′(x) = 3x² + 1.']],
+  tipp:'Bilde zuerst f′(x) zu f(x) = x³ + x − 5 und setze dann 1,75 ein.',t2:'Die Ableitung ist f′(x) = 3x² + 1. Berechne 1,75² = 3,0625, dann mal 3, dann plus 1.'},
+ '41c':{w:1.5429447853,ok:['Richtig',M(x2+o('≈')+n('1,5429'))+WARUM(`${M(n('1,75')+o('−')+Q('2,1094','10,1875')+o('≈')+n('1,75')+o('−')+n('0,2071')+o('=')+n('1,5429'))}. Bei 1,75 liegt der Graph über der x-Achse und steigt. Deshalb liegt die neue Näherung links davon.`)],
+  fehler:[[1.95705521,'Achte auf das Vorzeichen',PLUS,'Ziehe den Bruch von 1,75 ab.'],[-3.0796,'Zähler und Nenner vertauscht',DREH,'Teile 2,1094 durch 10,1875, nicht umgekehrt.'],[.2070552,'Fast fertig','Du hast den Bruch richtig berechnet.','Er wird noch von 1,75 abgezogen.'],[.79294479,'Falscher Ausgangswert','Du hast den Bruch von 1 abgezogen.','Ausgangspunkt ist jetzt die letzte Näherung 1,75.']],
+  tipp:'Setze die Werte aus den ersten beiden Feldern in den Bruch ein und ziehe ihn von 1,75 ab.',t2:`Rechne ${M(n('1,75')+o('−')+Q('2,1094','10,1875'))}. Zuerst dividieren, dann abziehen.`},
+ '42a':{w:1.5163911767,ok:['Richtig',M(xs(n(3))+o('≈')+n('1,5164'))+WARUM(`f(1,5429) ≈ 0,2158 und f′(1,5429) ≈ 8,1416. Eingesetzt: ${M(n('1,5429')+o('−')+Q('0,2158','8,1416')+o('≈')+n('1,5164'))}. Der Bruch ist viel kleiner als im Schritt davor, die Näherung ändert sich also weniger.`)],
+  fehler:[[1.5694,'Achte auf das Vorzeichen',PLUS,'Ziehe den Bruch von 1,5429 ab.'],[.0265,'Fast fertig','Du hast den Bruch richtig berechnet.','Er wird noch von 1,5429 abgezogen.'],[1.51598,'Fast richtig',`1,516 ist entweder ${M(xs(n(3)))}, auf drei Stellen gerundet, oder schon ${M(xs(n(4)))}.`,`Gib ${M(xs(n(3)))} auf vier Nachkommastellen an.`,'hm']],
+  tipp:`Berechne zuerst f(1,5429) und f′(1,5429) einzeln. Setze sie in ${M(NN(3,2))} ein.`,t2:'f(1,5429) ≈ 0,2158 und f′(1,5429) ≈ 8,1416.'},
+ '42b':{w:1.515980325,ok:['Richtig',M(xs(n(4))+o('≈')+n('1,5160'))+WARUM(`f(1,5164) ≈ 0,0033 und f′(1,5164) ≈ 7,8984. Eingesetzt: ${M(n('1,5164')+o('−')+Q('0,0033','7,8984')+o('≈')+n('1,5160'))}. Der Funktionswert ist fast 0, deshalb ändert sich die Näherung kaum noch.`)],
+  fehler:[[1.5164,'Das ist noch der dritte Schritt',`Der Wert gehört zu ${M(xs(n(3)))}.`,'Rechne von 1,5164 aus noch einen Schritt weiter.'],[1.5168,'Achte auf das Vorzeichen',PLUS,'Ziehe den Bruch von 1,5164 ab.']],
+  tipp:`Setze dein Ergebnis ${M(xs(n(3)))} wieder in die Vorschrift ein, oder drücke mit der ANS-Taste noch einmal „=“.`,t2:'Mit ANS: Startwert 1 eingeben und „=“, dann die Formel eintippen und viermal „=“ drücken. Prüfe die Klammern um Zähler und Nenner.'},
+ '43b':{w:-.003790151,ok:['Richtig',M(f_(n('1,5155'))+o('≈')+n('−0,0038'))+WARUM('Der Wert ist negativ. An der unteren Grenze liegt der Graph also noch unter der x-Achse.')],fehler:[[.0038,'Achte auf das Vorzeichen','Der Betrag stimmt.','Ist 1,5155³ + 1,5155 größer oder kleiner als 5?']],
+  tipp:'Setze 1,5155 in f(x) = x³ + x − 5 ein. Runde erst am Schluss, denn das Ergebnis liegt sehr nahe bei 0.',t2:'1,5155³ ≈ 3,48071. Addiere 1,5155 und ziehe 5 ab.'},
+ '43c':{w:.004104617,ok:['Richtig',M(f_(n('1,5165'))+o('≈')+n('0,0041'))+WARUM('Der Wert ist positiv. An der oberen Grenze liegt der Graph schon über der x-Achse.')],fehler:[[-.0041,'Achte auf das Vorzeichen','Der Betrag stimmt.','Ist 1,5165³ + 1,5165 größer oder kleiner als 5?']],
+  tipp:'Setze 1,5165 in f(x) = x³ + x − 5 ein. Runde erst am Schluss, denn das Ergebnis liegt sehr nahe bei 0.',t2:'1,5165³ ≈ 3,48760. Addiere 1,5165 und ziehe 5 ab.'},
+ '44a':{w:2,tol:0,ok:['Richtig','Zwei Nachkommastellen stimmen.'+WARUM('1,51 steht in beiden Zahlen. Danach folgt 6 statt 5.')],fehler:[[3,'Nicht runden','Gerundet wären drei Stellen gleich. Hier vergleichst du aber Ziffer für Ziffer.','Die dritte Nachkommastelle ist einmal eine 6 und einmal eine 5.'],[1,'Noch eine mehr','Die erste Nachkommastelle stimmt.','Vergleiche auch die zweite.']],
+  tipp:'Schreibe 1,516… und 1,515… untereinander. Zähle die gleichen Ziffern nach dem Komma bis zur ersten Abweichung.'},
+ '44b':{w:6,tol:0,ok:['Richtig','Sechs Nachkommastellen stimmen.'+WARUM('1,515980 steht in beiden Zahlen. Danach folgt 3 statt 2.')],fehler:[[7,'Eine zu viel','Entweder hast du die 1 vor dem Komma mitgezählt oder die siebte Stelle.','Zähle nur nach dem Komma. An der siebten Stelle steht 3 statt 2.'],[5,'Eine zu wenig','Auch die 0 zählt mit.','Nach 1,51598 folgt in beiden Zahlen eine 0.']],
+  tipp:'Vergleiche 1,515980324… mit 1,515980227…. Zähle die gleichen Ziffern nach dem Komma.'},
+ '46a':{w:1.365,ok:['Richtig','x ≈ 1,365'+WARUM('Die Ableitung ist f′(x) = 3x² + 4. Die Näherungen lauten 1; 1,4286; 1,3664; 1,3647; 1,3647. Gerundet stehen zweimal nacheinander 1,365 da, deshalb darfst du aufhören.')],
+  fehler:[[1.37,'Noch nicht genau genug','Auf zwei Nachkommastellen passt das.','Gefragt sind drei. Rechne weiter, bis sich auch die dritte Stelle nicht mehr ändert.','hm'],[1.366,'Einen Schritt zu früh aufgehört','1,366 ist gerundet die zweite Näherung. Der gerundete Wert ändert sich danach noch.','Rechne weiter, bis zweimal nacheinander derselbe gerundete Wert dasteht.'],[1.364,'Achte auf das Runden','Dein Rechenweg stimmt vermutlich.','Die Nullstelle ist 1,3646… Die vierte Nachkommastelle entscheidet, ob du aufrundest.'],[1.3647,'Fast richtig','So genau stimmt der Wert.','Gefragt sind drei Nachkommastellen. Runde noch.','hm'],[1.4286,'Das ist erst der erste Schritt','Der Wert ist richtig, aber noch nicht genau genug.','Setze 1,4286 wieder in die Vorschrift ein.'],[.5714,'Achte auf das Vorzeichen',PLUS,'f(1) = −3 ist negativ. Minus vor einem negativen Bruch ergibt Plus.']],
+  tipp:`Die Funktion ist ${M(f_(X)+o('=')+F46a)}. Bilde die Ableitung und berechne zuerst den ersten Schritt von 1 aus.`,t2:'f(1) = −3 und f′(1) = 7. Der erste Schritt ergibt 1,4286.'},
+ '46b':{w:1.739,ok:['Richtig','x ≈ 1,739'+WARUM(`Umgestellt lautet die Gleichung ${M(F46b+o('=')+n(0))}, also ist f′(x) = 3x² + 1. Die Näherungen lauten 2; 1,7692; 1,7397; 1,7392; 1,7392. Gerundet stehen zweimal nacheinander 1,739 da.`)],
+  fehler:[[1.74,'Einen Schritt zu früh aufgehört','1,740 ist gerundet die zweite Näherung. Der gerundete Wert ändert sich danach noch.','Rechne weiter, bis zweimal nacheinander derselbe gerundete Wert dasteht.'],[1.7392,'Fast richtig','So genau stimmt der Wert.','Gefragt sind drei Nachkommastellen. Runde noch.','hm'],[1.7692,'Das ist erst der erste Schritt','Der Wert ist richtig, aber noch nicht genau genug.','Setze 1,7692 wieder in die Vorschrift ein.'],[2.087,'Achte auf das Umstellen','Das passt zu x³ − x = 7. In der Aufgabe steht aber 7 − x.','Addiere auf beiden Seiten x und ziehe 7 ab.']],
+  tipp:'Bring zuerst alles auf eine Seite, sodass rechts 0 steht. Der Term auf der linken Seite ist deine Funktion f.',t2:`${M(f_(X)+o('=')+F46b)}. Mit f(2) = 3 und f′(2) = 13 ergibt der erste Schritt 1,7692.`},
+ '48b':{w:3.5,ok:['Richtig',M(x1+o('=')+n('3,5'))+WARUM(`Die Seiten sind 2 und ${M(Q(10,2)+o('=')+n(5))}. Ihr Mittelwert ist ${M(Q('2 + 5',2)+o('=')+n('3,5'))}. Das neue Rechteck ist dem Quadrat schon viel ähnlicher.`)],
+  fehler:[[7,'Fast fertig','Du hast die beiden Seiten addiert.','Für den Mittelwert teilst du die Summe noch durch 2.'],[5,'Das ist die andere Seite','10 geteilt durch 2 ist 5.','Bilde jetzt den Mittelwert von 2 und 5.']],tipp:'Die Seiten des ersten Rechtecks sind 2 und 5. Bilde ihren Mittelwert.'},
+ '48c':{w:3.1785714286,ok:['Richtig',M(x2+o('≈')+n('3,1786'))+WARUM(`Die Seiten sind 3,5 und ${M(Q(10,'3,5')+o('≈')+n('2,8571'))}, der Mittelwert ist 3,1786. Zum Vergleich: ${M('<msqrt><mn>10</mn></msqrt>'+o('≈')+n('3,1623'))}. Der nächste Schritt trifft das schon auf vier Nachkommastellen.`)],
+  fehler:[[2.8571,'Das ist die andere Seite','10 geteilt durch 3,5 ist richtig.','Bilde jetzt den Mittelwert von 3,5 und 2,8571.'],[3.1623,'Einen Schritt zu weit','Das ist schon die nächste Näherung oder die Wurzel selbst.','Gefragt ist der Mittelwert von 3,5 und 10 geteilt durch 3,5.']],tipp:'Teile 10 durch 3,5. Bilde dann den Mittelwert aus diesem Wert und 3,5.'},
+ '49a':{w:6.11,tol:.012,ok:['Richtig','t ≈ 6,11'+WARUM(`Steigung der Geraden: ${M(Q('−1,77 − 2,21','7 − 5')+o('=')+n('−1,99'))}. Nullstelle: ${M(n(5)+o('−')+Q('2,21','−1,99')+o('≈')+n('6,11'))}. Die Gerade durch zwei Punkte des Graphen heißt Sekante. Sie ersetzt hier die Tangente.`)],
+  fehler:[[3.89,'Achte auf das Vorzeichen','Die Gerade fällt, ihre Steigung ist negativ.','Von Probe 1 aus musst du nach rechts gehen, um die t-Achse zu erreichen.'],[1.11,'Fast fertig','So weit musst du von Probe 1 aus nach rechts.','Probe 1 liegt bei 5 Stunden. Addiere.'],[6,'Nicht die Mitte','6 liegt in der Mitte zwischen den Proben. Das wäre die Intervallhalbierung.','Probe 2 liegt näher an der t-Achse als Probe 1. Berechne die Steigung der Geraden.']],
+  tipp:'Berechne zuerst die Steigung der Geraden durch (5 | 2,21) und (7 | −1,77).',t2:'Die Steigung ist −1,99. Von 2,21 bis 0 geht es 2,21 nach unten. Teile das durch 1,99 und geh so weit nach rechts.'},
+ '49b':{w:5.97,tol:.012,ok:['Richtig','t ≈ 5,97'+WARUM(`Steigung: ${M(Q('−0,24 − (−1,77)','6,11 − 7')+o('≈')+n('−1,72'))}. Nullstelle: ${M(n('6,11')+o('−')+Q('−0,24','−1,72')+o('≈')+n('5,97'))}. Genau endet die Wirkung nach etwa 5,99 Stunden. Du bist ohne Ableitung bis auf etwa eine Minute herangekommen.`)],
+  fehler:[[6,'Andere Proben genommen','6,00 passt zur Geraden durch Probe 1 und 3. Das ist auch ein sinnvolles Verfahren.','Hier sind die letzten beiden Proben gefragt, also Probe 2 und 3.'],[6.25,'Achte auf das Vorzeichen','Bei Probe 3 ist der Messwert schon negativ.','Die Gerade fällt. Die t-Achse liegt deshalb links von Probe 3.']],
+  tipp:'Berechne die Steigung der Geraden durch (7 | −1,77) und (6,11 | −0,24).',t2:'Die Steigung ist etwa −1,72. Von −0,24 bis 0 geht es 0,24 nach oben. Teile das durch 1,72 und geh so weit nach links.'}
+};
+function pruefFeld(id){const c=FELD[id],key=+id.slice(0,2),fb=$('#fb'+id),v=zahl($('#f'+id).value);
+  if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib dein Ergebnis als Zahl ein.');
+  if(c.tol!==undefined?Math.abs(v-c.w)<=c.tol+1e-9:pruefZahl(v,c.w)==='ok')return teilOk(id,...c.ok);
+  /* der Fehlerwert darf auf so viele Stellen gerundet sein, wie eingegeben wurden, mindestens auf zwei */
+  const st=(String($('#f'+id).value).split(/[.,]/)[1]||'').length,tr=(c.fehler||[]).find(z=>Math.abs(v-z[0])<Math.max(1e-9,Number.isInteger(z[0])?1e-9:Math.min(c.tol!==undefined?.013:.006,.6*10**-Math.max(st,2))));
+  if(tr)return tr[4]==='hm'?FB(fb,'hm',tr[1],tr[2]+TIPP(tr[3])):falsch(key,fb,tr[1],tr[2]+TIPP(tr[3]),c.t2);
+  if(c.tol===undefined&&pruefZahl(v,c.w)==='fast')return FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich.'+TIPP('Rechne mit mehr Nachkommastellen, runde erst am Schluss und prüfe die letzte Ziffer.'));
+  falsch(key,fb,'Noch nicht',TIPP(c.tipp),c.t2)}
+/* r: richtige Antwort, ok: [Titel, Text], a/b/c: [Titel, Text, Tipp] zu falschen Antworten */
+const WAHL={
+ '43a':{r:'c',ok:['Richtig',`Bei ${M(xs(n(4)))} kannst du aufhören.`+WARUM(`Gerundet auf drei Nachkommastellen sind ${M(xs(n(3)))} und ${M(xs(n(4)))} beide 1,516. Erst bei ${M(xs(n(4)))} siehst du, dass sich der gerundete Wert nicht mehr ändert. Ob 1,516 wirklich stimmt, prüfst du jetzt.`)],
+  a:['Zu früh','Gerundet springt der Wert hier von 1,750 auf 1,543.','Suche zwei aufeinanderfolgende Näherungen, die gerundet gleich sind.'],b:['Knapp zu früh',`${M(xs(n(3)))} ist gerundet zwar schon 1,516. In diesem Moment weißt du das aber noch nicht, denn davor stand 1,543.`,'Was zeigt dir, dass sich der gerundete Wert nicht mehr ändert?']},
+ '43d':{r:'b',ok:['Richtig','Die Nullstelle liegt zwischen 1,5155 und 1,5165.'+WARUM('An der unteren Grenze liegt der Graph unter der x-Achse, an der oberen darüber. Weil er keinen Sprung hat, schneidet er sie dazwischen. Jede Zahl dazwischen ergibt gerundet 1,516. Damit ist das Ergebnis gesichert, und nicht nur vermutet.')],
+  a:['Nicht ganz','f(1,516) ist etwa 0,0002 und nicht genau 0.','Du kennst nur die Vorzeichen an zwei Stellen. Was muss der Graph dazwischen tun?'],c:['Doch, etwas schon','Die beiden Werte haben verschiedene Vorzeichen.','Erinnere dich an Station 2: Was wusstest du, wenn eine Probe positiv und eine negativ war?']},
+ '44c':{r:'c',ok:['Richtig',`Bei ${M(xs(n(5)))} stimmen sogar 14 Nachkommastellen. Der Wert steht jetzt in der Tabelle.`+WARUM('Die Zahl der richtigen Stellen verdoppelt sich nahe der Nullstelle ungefähr mit jedem Schritt: 1, 2, 6, 14. Der Grund: Der Fehler wird in jedem Schritt etwa quadriert. Aus 0,0004 wird rund 0,0000001.')],
+  a:['Es geht viel schneller','Dann käme pro Schritt nur eine Stelle dazu.','Vergleiche 1, 2 und 6 richtige Stellen. Der Zuwachs wird selbst immer größer.'],b:['Es geht noch schneller','Du hast erkannt, dass mehrere Stellen dazukommen.','Von 2 auf 6 hat sich die Zahl mehr als verdoppelt. Was wäre bei 6 mindestens das Doppelte?']},
+ '45a':{r:'b',ok:['Richtig',M(f_(xn)+o('=')+n(0))+WARUM(`Aus ${M(xn+o('=')+xn+o('−')+fr(f_(xn),fs_(xn)))} folgt, dass der Bruch null ist. Ein Bruch ist nur dann null, wenn sein Zähler null ist. Also ist ${M(xn)} eine Nullstelle. Im Bild: Der Punkt liegt schon auf der x-Achse, und die Tangente trifft sie genau dort.`)],
+  a:['Das kann nicht sein',`Dann würdest du durch null teilen, und es gäbe gar kein ${M(xn1)}.`,'Der Bruch muss null sein. Kommt es dafür auf den Zähler oder den Nenner an?'],c:['Doch, es folgt etwas','Dass sich nichts mehr ändert, hat hier einen guten Grund.','Setze in der Vorschrift links und rechts denselben Wert ein. Was muss dann für den Bruch gelten?']},
+ '46c':{r:'b',ok:['Richtig','Geprüft wird bei 1,3645 und 1,3655.'+WARUM('Genau die Zahlen zwischen diesen Grenzen ergeben gerundet 1,365. Es ist f(1,3645) ≈ −0,0015 und f(1,3655) ≈ 0,0081. Der Vorzeichenwechsel sichert das Ergebnis.')],
+  a:['Zu weit auseinander','Dort gibt es zwar einen Vorzeichenwechsel. Die Nullstelle könnte dann aber auch 1,3642 sein, und das ergibt gerundet 1,364.','Zwischen welchen Grenzen liegen genau die Zahlen, die gerundet 1,365 ergeben?'],c:['Hier fehlt der Wechsel','f(1,365) und f(1,366) sind beide positiv. Die Nullstelle liegt etwas links von 1,365.','Die Grenzen müssen links und rechts von 1,365 liegen, beide gleich weit entfernt.']},
+ '47a':{r:'c',ok:['Richtig','Es sind 23 Halbierungen. Mit „Bis ins Ziel“ siehst du das ganze Rennen.'+WARUM('Jede Halbierung macht das Intervall nur halb so breit. Für eine weitere richtige Nachkommastelle braucht man drei bis vier davon. Newton verdoppelt dagegen die Zahl der richtigen Stellen ungefähr mit jedem Schritt.')],
+  a:['Weit unterschätzt','Nach fünf Halbierungen ist das Intervall noch etwa 0,03 breit.','Lass das Rennen laufen und verfolge die Linie der Intervallhalbierung.'],b:['Zu wenig','Nach zehn Halbierungen ist das Intervall noch etwa 0,001 breit. Das sind erst drei Nachkommastellen.','Lass das Rennen laufen und achte auf die Ziellinie.']},
+ '48a':{r:'b',ok:['Richtig','Ein Newton-Schritt ist hier ein Mittelwert.'+WARUM(`${M(X+o('−')+fr(p2+o('−')+i('a'),n(2)+X)+o('=')+X+o('−')+fr(X,n(2))+o('+')+fr(i('a'),n(2)+X))} ${M(HER)}. Das ist der Mittelwert von x und ${M(fr(i('a'),X))}.`)],
+  a:['Ein Faktor fehlt','Im Nenner steht 2x, nicht x.',`Setze zur Kontrolle a = 9 und x = 3 ein. Weil 3 die Wurzel ist, muss wieder 3 herauskommen.`],c:['Achte auf das Vorzeichen','Vor dem Bruch steht ein Minus und im Zähler noch eines.','Minus mal Minus ergibt Plus. Was passiert mit dem a im Zähler?']}
+};
+function pruefWahl(id){const c=WAHL[id],v=$(`input[name=w${id}]:checked`)?.value,fb=$('#fb'+id);
+  if(!v)return FB(fb,'hm','Noch nichts ausgewählt','Wähle eine Antwort aus.');
+  if(v===c.r)return teilOk(id,...c.ok);
+  falsch(+id.slice(0,2),fb,c[v][0],c[v][1]+TIPP(c[v][2]))}
+/* Schritt 1: Bild */
+{const g=F.kub,a=1.75,y=g.f(a),m=g.d(a),z=a-y/m;
+ const p=new Plot($('#p41'),g.view,p=>{const da=erl.has('41c');let s=p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.curve(g.f)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')+p.line(a,0,a,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
+  if(da)s+=p.line(z-.15,-.15*m,a+.3,y+.3*m,'var(--tang)','stroke-dasharray="7 5"');else s+=p.line(a-.1,y-.1*m,a+.1,y+.1*m,'var(--tang)','style="stroke-width:4"');
+  s+=p.dot(1,0,'var(--axis)',4.5)+p.dot(a,0,'var(--naeh)')+p.dot(a,y,'var(--naeh)')+(da?p.dot(z,0,'var(--naeh)',6,false):'');
+  return s+p.labels([{x:1,k:0,col:'var(--text2)'},{x:a,k:1,col:'var(--naeh)'},...(da?[{x:z,k:2,col:'var(--naeh)'}]:[])],g.f)},{alt:'Graph von f mit dem Punkt bei x1 gleich 1,75 und einem Stück der Tangente'});
+ NACH[41]=()=>p.render()}
+/* Schritt 2: Tabelle */
+(NACH[42]=()=>{const l='<span style="color:var(--text2)">?</span>',a=erl.has('42a'),b=erl.has('42b');
+ $('#t42').innerHTML=[['0','1','−3','4','1,75'],['1','1,75','2,1094','10,1875','1,5429'],['2','1,5429',...(a?['0,2158','8,1416','1,5164']:[l,l,l])],['3',a?'1,5164':l,...(b?['0,0033','7,8984','1,5160']:[l,l,l])]].map(z=>`<tr>${z.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')})();
+/* Schritt 3: Lupe */
+{const g=F.kub,p=new Plot($('#p43'),[1.5146,1.5174,-.0112,.0122],p=>{const y0=p.Y(0);let s=`<rect x="${p.X(1.5155)}" y="0" width="${p.X(1.5165)-p.X(1.5155)}" height="${p.h}" fill="var(--primary)" opacity=".09"/>`+p.curve(g.f)+p.txt(p.X(1.5171),p.Y(g.f(1.5171))+22,'f','var(--f)');
+  [['43b',1.5155],['43c',1.5165]].forEach(([id,x])=>{const da=erl.has(id);s+=p.line(x,0,x,da?g.f(x):0,'var(--axis)','stroke-dasharray="3 4"')+p.dot(x,0,'var(--axis)',4.5)+(da?p.dot(x,g.f(x),'var(--naeh)'):'')});return s},{alt:'Stark vergrößerter Graph von f zwischen 1,5146 und 1,5174. Der Bereich von 1,5155 bis 1,5165 ist hinterlegt.'});
+ NACH[43]=()=>{$('#p43t').hidden=!erl.has('43a');$('#w43d').hidden=!(erl.has('43b')&&erl.has('43c'));p.render()}}
+/* Schritt 4: Stellen */
+(NACH[44]=()=>{const Z4=[['1','1,75',0],['2','1,542944785276073…',1],['3','1,516391176681264…',2,'44a'],['4','1,515980324952764…',6,'44b'],['5','1,515980227692826…',14,'44c']];
+ $('#t44').innerHTML=Z4.map(([k,v,d,id])=>{const da=!id||erl.has(id),h=2+d;return `<tr><td>${k}</td><td>${id==='44c'&&!da?'<span style="color:var(--text2)">?</span>':da&&d?`<strong style="color:var(--ok)">${v.slice(0,h)}</strong>${v.slice(h)}`:v}</td><td>${da?d:'<span style="color:var(--text2)">?</span>'}</td></tr>`}).join('')+`<tr><td>Null&shy;stelle</td><td>1,515980227692820…</td><td></td></tr>`})();
+/* Vertiefung 1: Wettrennen */
+{let r=0,timer=0;const g=F.kub,W=g.nst,NW=[1];for(let q=0;q<4;q++)NW.push(NW[q]-g.f(NW[q])/g.d(NW[q]));
+ const HW=[[1,2]];for(let q=0;q<23;q++){const[a,b]=HW[q],m=(a+b)/2;HW.push(g.f(m)<0?[m,b]:[a,m])}
+ const st=e=>-Math.log10(e);
+ const p=new Plot($('#p47'),[-1.6,25,-1,8.6],p=>{const linie=(pt,col,ex='')=>pt.length>1?`<path d="${pt.map(([x,y],q)=>(q?'L':'M')+p.X(x)+' '+p.Y(y)).join('')}" fill="none" stroke="${col}" stroke-width="2.5" ${ex}/>`:'';
+   const N=NW.slice(0,Math.min(r,4)+1).map((v,q)=>[q,st(Math.abs(v-W))]),H=HW.slice(0,r+1).map(([a,b],q)=>[q,st((b-a)/2)]);
+   return p.line(-1.6,7,25,7,'var(--text)','stroke-dasharray="6 5" style="stroke-width:1.5"')+p.txt(p.w-10,p.Y(7)-8,'Ziel','var(--text)','text-anchor="end"')+linie(H,'var(--axis)')+H.map(([x,y])=>p.dot(x,y,'var(--axis)',4)).join('')+linie(N,'var(--naeh)')+N.map(([x,y])=>p.dot(x,y,'var(--naeh)',5)).join('')
+    +(r>1?p.txt(p.X(N[N.length-1][0])+(r>3?12:10),p.Y(N[N.length-1][1])+(r>3?18:0),'Newton','var(--naeh)','text-anchor="start"')+p.txt(p.X(Math.min(r,17)),p.Y(H[Math.min(r,17)][1])+18,'Halbierung','var(--text2)','text-anchor="start" dx="10"'):'')},{ax:['Schritte',''],alt:'Diagramm: Zahl der richtigen Nachkommastellen nach jedem Schritt für Newton und Intervallhalbierung'});
+ const ui=()=>{p.render();const[a,b]=HW[r],q=Math.min(r,4);$('#t47').innerHTML=`<tr><th>Runde</th><td>${r}</td></tr><tr><th>Newton</th><td>${de(NW[q],8)}${r>=4?'<br><strong style="color:var(--ok)">im Ziel nach 4 Schritten</strong>':''}</td></tr><tr><th>Halbierung</th><td>zwischen ${de(a,8)}<br>und ${de(b,8)}${r>=23?'<br><strong style="color:var(--ok)">im Ziel nach 23 Schritten</strong>':''}</td></tr>`;$('#r47v').disabled=$('#r47e').disabled=r>=23};
+ const lauf=()=>{if(r<23){r++;ui();timer=setTimeout(lauf,260)}};
+ $('#r47v').addEventListener('click',()=>{clearTimeout(timer);if(r<23)r++;ui()});$('#r47e').addEventListener('click',()=>{clearTimeout(timer);if(ruhig()){r=23;ui()}else lauf()});$('#r47n').addEventListener('click',()=>{clearTimeout(timer);r=0;ui()});ui()}
+/* Vertiefung 2: Rechtecke */
+(NACH[48]=()=>{$('#d48').hidden=!erl.has('48a');const L=[2];if(erl.has('48b'))L.push(3.5);if(erl.has('48c'))L.push(3.1785714286);
+ $('#b48').innerHTML=L.map(x=>{const y=10/x,e=30;return `<svg width="${x*e+54}" height="${y*e+26}" role="img" aria-label="Rechteck mit den Seiten ${de(x)} und ${de(y)}"><rect x="1" y="1" width="${x*e}" height="${y*e}" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/><text x="${x*e/2}" y="${y*e+20}" text-anchor="middle" fill="var(--naeh)" style="font:500 14px var(--font)">${de(x)}</text><text x="${x*e+7}" y="${y*e/2+5}" fill="var(--text2)" style="font:500 14px var(--font)">${de(y)}</text></svg>`}).join('')})();
+/* Vertiefung 3: Sekante */
+{const f=t=>MED.c(t)-6,P=[5,7,6.11,5.97];
+ const p=new Plot($('#p49'),[4.1,8.2,-3.2,3.6],p=>{const a=erl.has('49a'),b=erl.has('49b');let s=b?`<g opacity=".4">${p.curve(f)}</g>`:'';
+  const sek=(u,v,op)=>{const m=(f(v)-f(u))/(v-u);return p.line(u-.35,f(u)-.35*m,v+.35,f(v)+.35*m,'var(--tang)',`stroke-dasharray="7 5" opacity="${op}"`)};
+  if(a)s+=sek(5,7,b?.4:1);if(b)s+=sek(6.11,7,1)+sek(5.97,7,0);
+  P.slice(0,b?4:a?3:2).forEach((t,q)=>{s+=p.line(t,0,t,f(t),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.dot(t,f(t),q>1?'var(--naeh)':'var(--axis)',5.5)+p.txt(p.X(t)+(q===3?-12:12),p.Y(f(t))+(f(t)>0?-10:20),q+1,'var(--text2)')});return s},{ax:['t in h',''],alt:'Koordinatensystem mit den Proben. Die Sekante durch zwei Proben trifft die t-Achse.'});
+ (NACH[49]=()=>{$('#d49').hidden=!erl.has('49a');$('#t49').innerHTML=[['1','5','2,21'],['2','7','−1,77'],...(erl.has('49a')?[['3','6,11','−0,24']]:[]),...(erl.has('49b')?[['4','5,97','0,03']]:[])].map(z=>`<tr>${z.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');p.render()})()}
 
 /* ---------- Start ---------- */
 heftBauen();

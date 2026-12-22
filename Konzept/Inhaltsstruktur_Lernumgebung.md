@@ -104,6 +104,24 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **V – Alte Bekannte:** Newton für x² − a ergibt das Heron-Verfahren. Aufhänger: Was macht der Taschenrechner bei √2? Deutung als Mittelwert aus x und a/x (Walz, S. 45–46).
 - **V – Ohne Ableitung (Sekantenverfahren):** Echte Blutproben liefern keine Steigung. Zwei Proben ergeben aber eine Gerade, deren Nullstelle die nächste Probe vorgibt (Walz, S. 38–41; Neher, S. 35–36). Von der Regula falsi unterscheiden, Neher folgen (S. 37).
 
+**Umsetzung (6 Kernschritte, 3 Vertiefungen)**
+
+| Schritt | Inhalt | Beispiel |
+|---|---|---|
+| 1 Zweiter Schritt | f(1,75), f′(1,75) und x₂ in drei Feldern | x³ + x − 5, x₂ ≈ 1,5429 |
+| 2 Weiterrechnen | x₃ und x₄ ohne vorgegebene Zwischenschritte, ANS-Taste | 1,5164 und 1,5160 |
+| 3 Genau genug? | Abbruch bei drei Nachkommastellen, danach Vorzeichenprobe an den Rundungsgrenzen | f(1,5155) ≈ −0,0038, f(1,5165) ≈ 0,0041 |
+| 4 Stellen zählen | richtige Nachkommastellen vergleichen, nächste vorhersagen | 0, 1, 2, 6, 14 |
+| 5 Merken | Merkkasten Abbruch und Probe; warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt | xₙ₊₁ = xₙ |
+| 6 Üben | zwei Gleichungen vollständig lösen, davon eine zum Umstellen; Grenzen für die Probe wählen | x³ + 4x − 8 = 0 (1,365), x³ = 7 − x (1,739) |
+| V1 Wettrennen | erst schätzen, dann Rennen Runde für Runde, Ziel: Fehler unter 0,0000001 | 4 Schritte gegen 23 Halbierungen |
+| V2 Wurzeln | Heron-Verfahren, Rechtecke mit gleichem Flächeninhalt werden zum Quadrat | √10 ab 2: 3,5; 3,1786; 3,1623 |
+| V3 Ohne Ableitung | Sekantenverfahren mit Blutproben von Frau D. (Wirkschwelle 6 mg/l) | Proben bei 5 und 7 h, dann 6,11 und 5,97, Ende bei 5,99 h |
+
+- **Abbruch und Probe getrennt:** Eine kleine Änderung ist nur ein gutes Zeichen. Gesichert ist das Ergebnis erst durch den Vorzeichenwechsel an den Rundungsgrenzen.
+- **Fairer Vergleich:** Das Wettrennen weist darauf hin, dass Newton je Schritt auch die Ableitung braucht und die Intervallhalbierung dafür ein sicheres Intervall liefert.
+- **Reihenfolge:** Die Vertiefungen stehen hinter dem Kernweg. „Weiter“ führt vom letzten Kernschritt direkt zu Station 5.
+
 ### Station 5 – Wenn es schiefgeht (ca. 35 min)
 - **Fehlerfälle untersuchen:** erst vorhersagen, dann ausprobieren, dann erklären.
   - waagerechte Tangente: x³ − 3x + 1 mit x₀ = 1

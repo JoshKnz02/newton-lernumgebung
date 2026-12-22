@@ -58,7 +58,7 @@ Grundregel: **Nachschauen verlässt nie die Aufgabe.**
 - **Eine Linie** verbindet die Stationen. Nur die aktuelle Station ist aufgeklappt und zeigt ihre Schritte.
 - **Ein Schritt je Ansicht.** So entsteht keine lange Scrollseite. Ein Schritt enthält einen Auftrag und eine Darstellung.
 - **Zustände:** bearbeitet (Haken), aktuell (gefüllter Punkt), offen (leerer Kreis), jeweils auch als Text für Vorleseprogramme. „Bearbeitet“ sagt nichts über richtig oder falsch.
-- **Kern und Vertiefung:** Vertiefungen zweigen seitlich vom Weg ab und tragen das Wort „Vertiefung“. „Weiter“ folgt immer dem Kernweg; die Vertiefung ist ein zweiter, weißer Button.
+- **Kern und Vertiefung:** Vertiefungen zweigen seitlich vom Weg ab und tragen das Wort „Vertiefung“. „Weiter“ folgt immer dem Kernweg; die Vertiefung ist ein zweiter, weißer Button. Umgesetzt ab Station 4: Vertiefungen stehen im Lernweg hinter den Kernschritten, heißen „Vertiefung 1 von 3“ statt „Schritt 7“ und zählen nicht für den Haken der Station. Jede Vertiefung bietet einen Rückweg zum Hauptweg.
 - **Freier Zugang:** Alle Stationen sind anklickbar. Wer vorspringt, sieht einen Hinweis, worauf die Station aufbaut.
 - **Tablet hochkant und Smartphone:** Statt der Leiste steht oben ein schmaler Balken „Station 3 von 7 · Schritt 2 von 5“. Antippen öffnet den Lernweg.
 
