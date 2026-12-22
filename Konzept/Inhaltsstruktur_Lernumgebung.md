@@ -141,6 +141,24 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **V – Immer weiter weg:** Bei f(x) = ∛x gilt xₙ₊₁ = −2 · xₙ. Man entfernt sich von jedem Startwert außer 0 immer weiter (Arbeitsblatt Uni Wien, S. 4).
 - **V – Mehrfache Nullstelle:** x³ − 3x + 2 bei x = 1. Der Fehler halbiert sich je Schritt nur noch ungefähr.
 
+**Umsetzung (7 Kernschritte, 2 Vertiefungen)**
+
+| Schritt | Inhalt | Beispiel |
+|---|---|---|
+| 1 Stillstand | waagerechte Tangente, dazu ein Startwert knapp daneben | x³ − 3x + 1; ab 1 Abbruch, ab 1,1 → 2,6381 |
+| 2 Kreislauf | zwei Schritte rechnen, Wiederholung erkennen, Ausweg finden | x³ − 5x ab 1: 1, −1, 1, … |
+| 3 Falsches Ziel | Ziel vorhersagen, dann prüfen | x³ − 3x + 1 ab 0,95 → −1,8794 |
+| 4 Landkarte | Startwerte einzeln oder zu zwanzig testen, Ausschnitt 0,8 bis 1, ganze Karte | Ziele A, B, C |
+| 5 Abseits | Zwischenwert deuten, gefundene Nullstelle deuten, besseren Startwert wählen | Tablette ab 1 h → −0,1756, dann 0,29 |
+| 6 Merken | Merkkästen „Wenn es scheitert“ und „Guter Startwert“ | Startwert 2 statt 1 oder 0,95 |
+| 7 Üben | ungeeigneten Startwert finden, Scheitern erklären, Startwert selbst wählen | x³ − 12x + 5; x² + 1; x³ − 4x + 1 (1,861) |
+| V1 Doppelte Nullstelle | Abstand halbiert sich nur noch | x³ − 3x + 2 ab 2 |
+| V2 Immer weiter weg | f ist an der Nullstelle nicht ableitbar | ∛x: 1, −2, 4, −8 |
+
+- **Erst vorhersagen:** In fünf Schritten lassen sich die Tangenten im Bild erst ansehen, wenn eine eigene Antwort abgegeben wurde. Auch eine falsche Antwort gibt das Bild frei.
+- **Landkarte ohne reine Farbcodierung:** Jeder Bereich trägt einen Buchstaben, zwei haben zusätzlich ein Muster.
+- **Keine Nullstelle:** x² + 1 zeigt, dass sich die Suche nach einem Vorzeichenwechsel vor dem Rechnen lohnt.
+
 ### Station 6 – Anwenden und prüfen (ca. 35 min)
 - **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
 - **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
