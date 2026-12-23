@@ -164,7 +164,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Landkarte ohne reine Farbcodierung:** Jeder Bereich trägt einen Buchstaben, zwei haben zusätzlich ein Muster.
 - **Keine Nullstelle:** x² + 1 zeigt, dass sich die Suche nach einem Vorzeichenwechsel vor dem Rechnen lohnt. Der Fall steht als fünfter Punkt im Merkkasten.
 
-### Station 6 – Anwenden und prüfen (ca. 35 min)
+### Station 6 – Anwenden und prüfen (ca. 75 min)
 - **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
 - **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
 - **Pflicht: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
@@ -178,17 +178,19 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | 1 Schnittstelle | Differenzfunktion finden, Newton, Schnittpunkt angeben | eˣ = 3 − x: 0,8068; 0,792; Punkt (0,79 \| 2,21) |
 | 2 Tablette berechnen | Ableitung, eigener Startwert, drei Nachkommastellen, Probe | ab 5: 6,3029; 6,5169; 6,5234; Ende 6,523 h |
 | 3 Antwort geben | Stunden und Minuten, Wirkdauer, Rechengenauigkeit und Modellgenauigkeit trennen | 6 h 31 min; Dauer 6,23 h |
-| 4 Merken | Merkkasten „In fünf Schritten zur Antwort“ | 0,289 statt 6,523: zurück zum Startwert |
-| 5 Ratenkauf | Restschuld zwei Monate rechnen, Gleichung deuten | 867 €; 833,67 €; 900q²⁵ − 942q²⁴ + 42 = 0 |
-| 6 Zinssatz | Startwert aus Wertetabelle, Newton, Monats- und Jahreszins | ab 1,01: 1,0093; 0,93 %; 11,7 % |
+| 4 Merken und anwenden | Merkkasten „In fünf Schritten zur Antwort“, danach eine Sachaufgabe ohne Zwischenschritte | 100 · e^(0,5t) = 1000 + 300t: 6,84 Tage, also am siebten Tag; Startwert 0 führt zu −3,27 |
+| 5 Ratenkauf | Restschuld zwei Monate rechnen, mit q verallgemeinern, Gleichung deuten | 867 €; 833,67 €; 900q²⁵ − 942q²⁴ + 42 = 0 |
+| 6 Zinssatz | Startwert aus Wertetabelle, Newton, Monats- und Jahreszins, irreführende Werbung beurteilen | ab 1,01: 1,0093; 0,93 %; 11,7 % |
 | 7 Fehler finden | fremde Rechnung zeilenweise prüfen und verbessern | x³ + 2x − 8 ab 2: 1,7143; 1,670 |
-| V1 Hoch- oder Tiefpunkt | Newton auf g′, Art der Extremstelle selbst prüfen | g(x) = ¼x⁴ − 3/2x² + x: Hochpunkt 0,3473, Tiefpunkt 1,5321 |
+| V1 Hoch- oder Tiefpunkt | Newton auf g′, selbst prüfen, ob Hoch-, Tief- oder Sattelpunkt | g(x) = ¼x⁴ − 3/2x² + x: Hochpunkt 0,3473, Tiefpunkt 1,5321 |
 
-- **Ratenkauf im Kernweg:** Die Startseite kündigt ihn an, und er zeigt, dass eine Lösung der Gleichung noch keine Antwort auf die Frage sein muss. Die umgeformte Gleichung wird angegeben, die Herleitung steht in Hilfestufe 4.
+- **Ratenkauf im Kernweg:** Die Startseite kündigt ihn an, und er zeigt, dass eine Lösung der Gleichung noch keine Antwort auf die Frage sein muss. Die Schulden nach einem, zwei und 24 Monaten stehen auf der Seite, nur die letzte Umformung steht in Hilfestufe 4. Bildungsplanbezug: Klasse 7/8 bestimmt den Zinssatz schon näherungsweise mit einer Tabellenkalkulation (3.2.1 (4)). Das Newton-Verfahren führt das weiter. Gut für die Handreichung.
+- **Eindeutigkeit beim Zinssatz:** f′(q) = q²³ · (22500q − 22608) hat für q > 0 nur eine Nullstelle. Rechts von 1 gibt es deshalb genau eine weitere Lösung.
+- **Zeit:** 75 Minuten sind geschätzt, der Kernweg hat 27 Teilaufgaben. Mit einer Testperson prüfen.
 - **Extremstellen als Vertiefung:** Sie brauchen die zweite Ableitung und sind für den Hauptweg nicht nötig.
 - **Rechengenauigkeit und Modellgenauigkeit:** In Schritt 3 formulieren die Lernenden die Antwort auf die Anfangsfrage in eigenen Worten und schätzen ihre Sicherheit ein.
 
-### Station 7 – Blick in die Forschung (V, ca. 15 min)
+### Station 7 – Blick in die Forschung (V, ca. 30 min, dazu der Podcast)
 - Elektrische Impedanztomographie: außen messen, auf das Innere schließen. Verfahren vom Newton-Typ helfen dabei.
 - Podcast Modellansatz, Folge 084 „Newton-Verfahren“ (R. Winkler im Gespräch mit G. Thäter, KIT, 2016), als Link mit drei Hörfragen: https://modellansatz.de/newton-verfahren
 - Brücke: auch dort wird Kompliziertes lokal durch Lineares ersetzt. Bei mehreren Unbekannten treten Tangentialebenen an die Stelle der Tangenten (Neher, S. 43–45). Nur als Bild, ohne Rechnung.
@@ -199,12 +201,13 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 |---|---|---|
 | 1 Außen messen | Radius eines Luftbereichs per Regler an den Messwert anpassen, inverses Problem erkennen | Messwert 1,5: r ≈ 0,45 |
 | 2 Newton rechnet zurück | Differenz aus Rechnung und Messung, Newton-Schritte, Flächenanteil | ab 0,5: 0,4531; 0,447; 20 % der Fläche |
-| 3 Messfehler | Messfehler 0,01 bei großem und kleinem Radius vergleichen | 1,50: r zwischen 0,444 und 0,451; 1,01: r zwischen 0 und 0,1 |
-| 4 Viele Unbekannte | Bildfelder zählen, Fläche vergrößern, Tangentialebene | 32 · 32 = 1024 |
+| 3 Messfehler | Messfehler 0,01 bei großem und kleinem Luftbereich vergleichen | 1,50: Fläche zwischen 19,7 % und 20,3 %; 1,01: r zwischen 0 und 0,1, vielleicht keine Luft |
+| 4 Viele Unbekannte | Fläche vergrößern, Tangentialebene, zwei Gleichungen für zwei Unbekannte | zwei Ebenen, zwei Geraden auf Höhe 0, ein Schnittpunkt |
 | 5 Zum Anhören | Podcast mit drei Hörfragen, Aussage zur nächstgelegenen Nullstelle beurteilen | Startwert 0,95 aus Station 5 |
 
 - **Das Modell:** Kreis mit Radius 1, in der Mitte ein nicht leitender Kreis mit Radius r. Der Strom tritt am Rand mit der Verteilung cos θ ein und aus. Die Laplace-Gleichung hat dann die Lösung u = (ρ + r²/ρ) · cos θ. Bezogen auf den Körper ohne Luft folgt U(r) = (1 + r²)/(1 − r²). Formel und Stromlinien im Bild sind für dieses Modell exakt, Lage und Form der Luft sind stark vereinfacht.
 - **Umstellbare Gleichung:** 1,5 = U(r) lässt sich nach r auflösen. Das ist Absicht und steht in der Erklärung: So kann man das Ergebnis prüfen. Bei echten Messungen geht das nicht.
+- **Grenze des Modells:** Ein Messwert genügt nur, weil Form und Lage der Luft feststehen. Das Modell zeigt, dass kleine Bereiche kaum erkennbar sind. Die eigentliche Instabilität (feine Einzelheiten im Inneren wirken sich am Rand fast nicht aus) wird nur genannt.
 - **Ableitung vorgegeben:** Die Quotientenregel wird nicht vorausgesetzt.
 - **Hörfragen:** Sie beruhen auf der Beschreibung der Folge, nicht auf dem Ton. Vor der Abgabe die Folge anhören und die Fragen abgleichen.
 - **Quelle zur Medizin:** G. Scaramuzzo u. a.: Electrical impedance tomography monitoring in adult ICU patients. Critical Care 28, 377 (2024), https://doi.org/10.1186/s13054-024-05173-x. Dort steht auch, dass der Nutzen für die Behandlung noch nicht eindeutig belegt ist. Die Lernumgebung behauptet deshalb nur, dass man die Belüftung der Lunge verfolgen kann.
