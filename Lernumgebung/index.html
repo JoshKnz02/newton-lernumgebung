@@ -245,6 +245,10 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 .regel .quelle .btn{font-size:14px}
 .regel.offen{background:none;border-style:dashed}
 .regel.offen h2{color:var(--text2);margin:0}
+.regel.vorab{border-style:dashed}
+.ralle{margin-top:24px}
+.ralle .hinweis{margin:0}
+.ralle .hinweis .zeile{margin-top:12px}
 .stand{font-size:15px;color:var(--text2)}
 .hinweis{background:var(--primary-soft);border-radius:12px;padding:14px 18px;margin:28px 0 0;font-size:16px;line-height:25px}
 
@@ -273,7 +277,7 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{
-  body[data-ansicht=regeln]>*:not(.shell),body[data-ansicht=regeln] .weg,body[data-ansicht=regeln] .regel .btn,body[data-ansicht=regeln] .regel.offen,body[data-ansicht=regeln] #regeln>.zeile{display:none!important}
+  body[data-ansicht=regeln]>*:not(.shell),body[data-ansicht=regeln] .weg,body[data-ansicht=regeln] .regel .btn,body[data-ansicht=regeln] .regel.offen,body[data-ansicht=regeln] #regeln>.zeile,body[data-ansicht=regeln] .ralle{display:none!important}
   body[data-ansicht=regeln] .shell{display:block}body[data-ansicht=regeln] main{padding:0}
   body[data-ansicht=regeln] .regel{border:0;padding:0 0 12px;border-bottom:1px solid #ccc;border-radius:0}
   body:not([data-ansicht=regeln])>*:not(.heft){display:none!important}
@@ -1223,7 +1227,7 @@ const uhr=t=>{const m=String(t).trim().match(/^(\d{1,2})\s*(?:[:.,]|uhr)\s*(\d{2
 
 /* ---------- Zustand ---------- */
 const KEY='newton-lernumgebung-1';
-let Z={fertig:[],letzte:0,frei:[1],text:{},test:{}};
+let Z={fertig:[],letzte:0,frei:[1],text:{},test:{},alle:false};
 /* a: Antworten, gew: zuletzt ausgewertete Antworten, erst: Ergebnis des ersten Versuchs, selbst: eigener Vergleich in 5a, ok: richtige Aufgaben */
 const TLEER=()=>({a:{},aus:false,ok:[],erst:{},gew:{},selbst:''});
 try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&Array.isArray(g.fertig))Z={...Z,...g}}catch(e){}
@@ -1365,13 +1369,21 @@ const REGEL=[
   <h3>Beispiel</h3><p>Wann sinkt die Konzentration ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)} unter 5 mg pro Liter?</p>
   <ol class="liste"><li>${M(f_(T)+o('=')+FTAB)}</li><li>${M(fs_(T)+o('=')+FTABS)}</li><li>Das Maximum liegt bei 2 Stunden, das Ende rechts davon. Startwert: 5</li><li>5 → 6,3029 → 6,5169 → 6,5234 → 6,5234. Probe: f(6,5225) &gt; 0 und f(6,5235) &lt; 0, also t ≈ 6,523.</li><li>0,523 · 60 ≈ 31. Im Modell endet die Wirkung nach etwa 6 Stunden und 31 Minuten.</li></ol>`
 ];
+/* Alle Regeln vorab zeigen: erst nach einem Hinweis, jederzeit umkehrbar. Der Fortschritt zählt weiter nur erarbeitete Regeln. */
+function regelnAlle(w){
+  const an=$('[data-ralle=frage]'),box=$('#rfrage');
+  if(w==='frage'||w==='warten'){const auf=w==='frage'&&box.hidden;box.hidden=!auf;an.setAttribute('aria-expanded',auf);if(auf){box.focus({preventScroll:true});box.scrollIntoView({block:'nearest'})}else an.focus();return}
+  Z.alle=w==='an';sichern();regelnBauen();
+  const z=Z.alle?$('.regel.vorab h2'):$('[data-ralle=frage]');z.scrollIntoView({block:'center',behavior:'auto'});z.focus({preventScroll:true})}
 function regelnBauen(){
   const zahl=HEFT.filter((_,q)=>frei(q)).length;
   $('#regeln').innerHTML=`<p class="pos">Nachschlagen</p><h1 tabindex="-1">Regelaufschrieb</h1>
   <p class="auftrag">Hier steht ausführlich, was im Merkheft kurz zusammengefasst ist. Neue Regeln kommen von selbst dazu, sobald du sie in einer Station erarbeitet hast. Wenn du möchtest, kannst du alles ausdrucken.</p>
-  <div class="zeile" style="justify-content:space-between"><p class="stand">${zahl} von ${HEFT.length} Regeln erarbeitet</p><button class="btn" data-druck>Regelaufschrieb drucken</button></div>`+
-  HEFT.map((e,q)=>frei(q)?`<section class="regel"><h2><span class="nr">${q+1}</span>${e[0]}</h2>${REGEL[q]()}<p class="quelle">${q===1?'Vorwissen, aufgefrischt in Station 2':`Erarbeitet in Station ${e[1]}`}<button class="btn text" data-link="${e[3]}">In der Station ansehen</button></p></section>`
-    :`<section class="regel offen"><h2><span class="nr">${q+1}</span>${e[0]}</h2><p class="spaeter">Kommt in Station ${e[1]} dazu.</p></section>`).join('');
+  <div class="zeile" style="justify-content:space-between"><p class="stand">${zahl} von ${HEFT.length} Regeln erarbeitet${Z.alle&&zahl<HEFT.length?', alle angezeigt':''}</p><button class="btn" data-druck>Regelaufschrieb drucken</button></div>`+
+  HEFT.map((e,q)=>frei(q)||Z.alle?`<section class="regel${frei(q)?'':' vorab'}"><h2 tabindex="-1"><span class="nr">${q+1}</span>${e[0]}</h2>${REGEL[q]()}<p class="quelle">${!frei(q)?`Noch nicht erarbeitet, gehört zu Station ${e[1]}`:q===1?'Vorwissen, aufgefrischt in Station 2':`Erarbeitet in Station ${e[1]}`}<button class="btn text" data-link="${e[3]}">In der Station ansehen</button></p></section>`
+    :`<section class="regel offen"><h2><span class="nr">${q+1}</span>${e[0]}</h2><p class="spaeter">Kommt in Station ${e[1]} dazu.</p></section>`).join('')+
+  (zahl===HEFT.length?'':`<div class="ralle">${Z.alle?'<button class="btn text" data-ralle="aus">Nur erarbeitete Regeln zeigen</button>'
+    :`<button class="btn text" data-ralle="frage" aria-expanded="false" aria-controls="rfrage">Alle Regeln anzeigen</button><div class="hinweis" id="rfrage" tabindex="-1" hidden><p>Hier stehen auch Ergebnisse, die du in den Stationen selbst entdeckst. Zum Wiederholen ist das ideal. Beim ersten Durcharbeiten lohnt es sich zu warten.</p><div class="zeile"><button class="btn" data-ralle="an">Trotzdem anzeigen</button><button class="btn" data-ralle="warten">Lieber warten</button></div></div>`}</div>`);
   const rp=$('#rp');if(rp)new Plot(rp,[-.2,2.6,-6,8.4],p=>tangBild(p,2),{h:220,alt:'Graph mit Tangente in x0, die die x-Achse bei x1 nahe der Nullstelle schneidet'}).render();
 }
 
@@ -1401,6 +1413,7 @@ document.addEventListener('click',e=>{
   if('heftauf' in d){wegZu(false);return heftAuf()}
   if('heftzu' in d)return heftZu();
   if('druck' in d)return print();
+  if('ralle' in d)return regelnAlle(d.ralle);
   if('auf' in d){const y=$('.body',heft).scrollTop;offenHeft.add(+d.auf);heftBauen();$('.body',heft).scrollTop=y;$(`.eintrag:nth-of-type(${+d.auf+1}) button`,heft)?.focus({preventScroll:true});return}
   if('link' in d){const von={...ort};heftZu(false);const[s,k]=d.link==='regeln'?[8,0]:d.link.split('/');if(hash({s:+s,k:+k||0})!==hash(ort))zurueck=zurueck||von;return geh(+s,+k||0)}
   if('ret' in d){const z=zurueck;zurueck._geh=true;return geh(z.s,z.k)}

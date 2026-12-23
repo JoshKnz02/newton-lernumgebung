@@ -315,6 +315,7 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 - **Rückmeldung:** benennt den nächsten Denkschritt, nicht nur richtig oder falsch
 - **Begleitheft:** kennzeichnet, was handschriftlich festgehalten wird
 - **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar. Es füllt sich von selbst, niemand muss etwas übertragen.
+- **Regelaufschrieb:** Er füllt sich ebenfalls von selbst. Zum Wiederholen, nach einem Gerätewechsel und für Lehrkräfte lässt er sich vollständig öffnen („Alle Regeln anzeigen“ unter den Regeln). Vorher erscheint ein Hinweis, dass dort Ergebnisse stehen, die man in den Stationen selbst entdeckt. Vorab gezeigte Regeln bleiben als „noch nicht erarbeitet“ markiert und zählen nicht zum Fortschritt.
 - **Rechnungen in einer Zeile:** Ein Rechenausdruck wird nicht umbrochen, solange er in die Zeile passt. Auf schmalen Bildschirmen wird er eher kleiner gesetzt.
 
 - **Antwortreihenfolge:** Bei Auswahlfragen steht die richtige Antwort an wechselnden Stellen. Zahlenfolgen und Schrittlisten behalten ihre natürliche Ordnung.
