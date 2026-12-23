@@ -167,9 +167,26 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 ### Station 6 – Anwenden und prüfen (ca. 35 min)
 - **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
 - **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
-- **Wahl A: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
-- **Wahl B: Extremstellen.** Newton auf f′ anwenden. Das Verfahren unterscheidet nicht zwischen Hoch- und Tiefpunkt.
+- **Pflicht: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
+- **V – Extremstellen.** Newton auf f′ anwenden. Das Verfahren unterscheidet nicht zwischen Hoch- und Tiefpunkt.
 - **Fehleranalyse:** Eine fremde Rechnung mit Vorzeichenfehler prüfen und verbessern.
+
+**Umsetzung (7 Kernschritte, 1 Vertiefung)**
+
+| Schritt | Inhalt | Beispiel |
+|---|---|---|
+| 1 Schnittstelle | Differenzfunktion finden, Newton, Schnittpunkt angeben | eˣ = 3 − x: 0,8068; 0,792; Punkt (0,79 \| 2,21) |
+| 2 Tablette berechnen | Ableitung, eigener Startwert, drei Nachkommastellen, Probe | ab 5: 6,3029; 6,5169; 6,5234; Ende 6,523 h |
+| 3 Antwort geben | Stunden und Minuten, Wirkdauer, Rechengenauigkeit und Modellgenauigkeit trennen | 6 h 31 min; Dauer 6,23 h |
+| 4 Merken | Merkkasten „In fünf Schritten zur Antwort“ | 0,289 statt 6,523: zurück zum Startwert |
+| 5 Ratenkauf | Restschuld zwei Monate rechnen, Gleichung deuten | 867 €; 833,67 €; 900q²⁵ − 942q²⁴ + 42 = 0 |
+| 6 Zinssatz | Startwert aus Wertetabelle, Newton, Monats- und Jahreszins | ab 1,01: 1,0093; 0,93 %; 11,7 % |
+| 7 Fehler finden | fremde Rechnung zeilenweise prüfen und verbessern | x³ + 2x − 8 ab 2: 1,7143; 1,670 |
+| V1 Hoch- oder Tiefpunkt | Newton auf g′, Art der Extremstelle selbst prüfen | g(x) = ¼x⁴ − 3/2x² + x: Hochpunkt 0,3473, Tiefpunkt 1,5321 |
+
+- **Ratenkauf im Kernweg:** Die Startseite kündigt ihn an, und er zeigt, dass eine Lösung der Gleichung noch keine Antwort auf die Frage sein muss. Die umgeformte Gleichung wird angegeben, die Herleitung steht in Hilfestufe 4.
+- **Extremstellen als Vertiefung:** Sie brauchen die zweite Ableitung und sind für den Hauptweg nicht nötig.
+- **Rechengenauigkeit und Modellgenauigkeit:** In Schritt 3 formulieren die Lernenden die Antwort auf die Anfangsfrage in eigenen Worten und schätzen ihre Sicherheit ein.
 
 ### Station 7 – Blick in die Forschung (V, ca. 15 min)
 - Elektrische Impedanztomographie: außen messen, auf das Innere schließen. Verfahren vom Newton-Typ helfen dabei.
