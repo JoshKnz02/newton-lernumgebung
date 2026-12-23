@@ -221,15 +221,17 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 
 | Aufgabe | Lernziel | Inhalt | Lösung |
 |---|---|---|---|
-| 1 | begründen, warum man Näherungsverfahren braucht | vier Gleichungen vergleichen, Grund auswählen | cos(x) = x; keine bekannte Umformung hilft |
+| 1 | begründen, warum man Näherungsverfahren braucht | vier Gleichungen vergleichen; Existenz und Berechenbarkeit einer Lösung unterscheiden | cos(x) = x; eˣ + x − 5 wechselt das Vorzeichen, also gibt es eine Lösung |
 | 2 | Newton-Schritt am Graphen | nächste Näherung im Bild wählen, Schritt beschreiben | Punkt B |
 | 3 | Vorschrift herleiten | ersten Fehler in einer Herleitung finden, y = 0 begründen | Zeile 2, x₁ ist Nullstelle der Tangente |
 | 4 | Startwert, Durchführung, Abbruch | f(x) = eˣ − 4x, größere Nullstelle | Startwert 2; 2,153; Vorzeichen an den Rundungsgrenzen |
-| 5 | Scheitern erklären | f(x) = x³ − 12x + 4, Startwert 1,9 landet bei −3,62 | fast waagerechte Tangente; kein nächster Wert bei 2 |
+| 5 | Scheitern erklären | f(x) = x³ − 12x + 4, Startwert 1,9 landet bei −3,62; eigene Erklärung schreiben und mit Musterlösung vergleichen | Tangente zu flach, Sprung um etwa 10,2 nach links; kein nächster Wert bei 2 |
 | 6 | Ergebnis deuten und prüfen | Planschbecken, W(t) = −0,02t³ + 0,2t² + 0,5t + 18, wieder unter 22 °C | t ≈ 10,58, also etwa 18:35 Uhr |
 
 - **Erst alles bearbeiten, dann auswerten:** Während des Tests gibt es keine Rückmeldung und keine Hilfen, damit das Ergebnis etwas aussagt. Das Hilfeprinzip greift danach: Tipp zur eigenen Antwort, passender Schritt in der Station, Lösungsweg.
-- **Keine Note:** Die Auswertung nennt je Lernziel „Sicher“ oder die Zahl der richtigen Teile. Antworten kann man ändern und erneut auswerten.
+- **Keine Note:** Die Auswertung nennt je Lernziel „Im ersten Versuch sicher“, „Nach Überarbeitung richtig“ oder die Zahl der richtigen Teile. Der erste Versuch wird festgehalten, denn sonst käme man auch durch Durchklicken zu „sicher“. Wer den Lösungsweg vor einer Antwort öffnet, erreicht dort nur noch „Nach Überarbeitung richtig“.
+- **Folgefehler:** Wer in Aufgabe 6 einen falschen Wert richtig in eine Uhrzeit umrechnet, bekommt die Umrechnung angerechnet.
+- **Grenze:** 9 von 13 Teilaufgaben sind Auswahlfragen. Die eigene Erklärung in Aufgabe 5 beurteilen die Lernenden selbst.
 - **Neue Funktionen:** Alle Aufgaben verwenden andere Funktionen als die Stationen, damit man nicht aus dem Gedächtnis antwortet.
 
 ## 5. Leitprinzip: selbst entdecken mit gestuften Hilfen
