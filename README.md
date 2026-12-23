@@ -16,4 +16,4 @@ Digitale Lernumgebung zum Newton-Verfahren für das Selbststudium im Leistungsfa
 
 ## Stand
 
-In Arbeit: Alle sieben Stationen sind ausgearbeitet. Der Selbsttest zum Abschluss fehlt noch.
+Alle sieben Stationen und der Selbsttest sind ausgearbeitet. Handreichung und Begleitheft folgen noch.

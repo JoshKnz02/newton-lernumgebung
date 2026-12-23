@@ -215,7 +215,22 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 ### Abschluss
 - Selbsttest mit einer Aufgabe je Lernziel und Verweis auf die passende Station.
 - Eigene Erklärung in fünf Sätzen: „Erkläre das Verfahren jemandem, der gefehlt hat.“ Mit Musterlösung zum Vergleich.
-- Übersicht der Merkkästen zum Drucken.
+- Übersicht der Merkkästen zum Drucken: Verweis auf Merkheft und Regelaufschrieb.
+
+**Umsetzung (eigene Seite `#/test`, von Anfang an erreichbar):**
+
+| Aufgabe | Lernziel | Inhalt | Lösung |
+|---|---|---|---|
+| 1 | begründen, warum man Näherungsverfahren braucht | vier Gleichungen vergleichen, Grund auswählen | cos(x) = x; keine bekannte Umformung hilft |
+| 2 | Newton-Schritt am Graphen | nächste Näherung im Bild wählen, Schritt beschreiben | Punkt B |
+| 3 | Vorschrift herleiten | ersten Fehler in einer Herleitung finden, y = 0 begründen | Zeile 2, x₁ ist Nullstelle der Tangente |
+| 4 | Startwert, Durchführung, Abbruch | f(x) = eˣ − 4x, größere Nullstelle | Startwert 2; 2,153; Vorzeichen an den Rundungsgrenzen |
+| 5 | Scheitern erklären | f(x) = x³ − 12x + 4, Startwert 1,9 landet bei −3,62 | fast waagerechte Tangente; kein nächster Wert bei 2 |
+| 6 | Ergebnis deuten und prüfen | Planschbecken, W(t) = −0,02t³ + 0,2t² + 0,5t + 18, wieder unter 22 °C | t ≈ 10,58, also etwa 18:35 Uhr |
+
+- **Erst alles bearbeiten, dann auswerten:** Während des Tests gibt es keine Rückmeldung und keine Hilfen, damit das Ergebnis etwas aussagt. Das Hilfeprinzip greift danach: Tipp zur eigenen Antwort, passender Schritt in der Station, Lösungsweg.
+- **Keine Note:** Die Auswertung nennt je Lernziel „Sicher“ oder die Zahl der richtigen Teile. Antworten kann man ändern und erneut auswerten.
+- **Neue Funktionen:** Alle Aufgaben verwenden andere Funktionen als die Stationen, damit man nicht aus dem Gedächtnis antwortet.
 
 ## 5. Leitprinzip: selbst entdecken mit gestuften Hilfen
 
