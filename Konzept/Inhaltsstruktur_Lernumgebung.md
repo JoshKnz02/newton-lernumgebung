@@ -95,7 +95,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 
 - **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.
 - **Herleitung:** Schritte in die richtige Reihenfolge bringen und begründen, von der Tangentengleichung bis x₁ = x₀ − f(x₀)/f′(x₀). Hilfen je Teilschritt (siehe 5.4).
-- **Sicherung (Merke, fürs Regelheft):** Iterationsvorschrift, Bedingung f′(xₙ) ≠ 0, Rolle des Startwerts.
+- **Sicherung (Merke, landet automatisch im Merkheft):** Iterationsvorschrift, Bedingung f′(xₙ) ≠ 0, Rolle des Startwerts.
 
 ### Station 4 – Rechnen wie der Algorithmus (ca. 30 min)
 - **Beispiel mit abnehmender Hilfe:** erster Schritt vorgerechnet, zweiter mit Lücken, dritter selbst.
@@ -292,7 +292,8 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 - **Ablauf:** Vermuten → Ausprobieren → Erklären → Merken → Üben
 - **Rückmeldung:** benennt den nächsten Denkschritt, nicht nur richtig oder falsch
 - **Begleitheft:** kennzeichnet, was handschriftlich festgehalten wird
-- **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar
+- **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar. Es füllt sich von selbst, niemand muss etwas übertragen.
+- **Rechnungen in einer Zeile:** Ein Rechenausdruck wird nicht umbrochen, solange er in die Zeile passt. Auf schmalen Bildschirmen wird er eher kleiner gesetzt.
 
 ## 6. Abgrenzung zur Arbeit aus dem WS 2025/26
 
