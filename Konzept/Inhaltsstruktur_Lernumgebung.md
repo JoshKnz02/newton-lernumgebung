@@ -81,7 +81,11 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 **Fachliche und didaktische Festlegungen nach der Begutachtung (Stationen 1 bis 3)**
 - **Lösbarkeit:** Nie „es gibt keine Lösungsformel“, sondern „mit den Funktionen aus der Schule nicht lösbar“. Für x³ + x − 5 = 0 gibt es eine Formel, für die Tablettengleichung hilft die Lambert-W-Funktion.
 - **Tangente:** beschrieben über gleiche Steigung und Anschmiegen, nicht über „berührt nur“.
-- **Vorzeichenwechsel und Intervallhalbierung:** immer mit Voraussetzung (verschiedene Vorzeichen, kein Sprung).
+- **Vorzeichenwechsel und Intervallhalbierung:** immer mit Voraussetzung (verschiedene Vorzeichen, f stetig, also ohne Lücke und ohne Sprung). Gegenbeispiel im Regelaufschrieb: 1/x.
+- **Konvergieren:** Das Wort wird in Station 3 anschaulich eingeführt (die Werte kommen einer Nullstelle beliebig nahe), ohne Beweis.
+- **In eigenen Worten:** Je eine freie Schreibaufgabe in Station 3 (Verfahren erklären), 4 (reicht es, wenn sich der Wert nicht mehr ändert?) und 5 (reicht ein naher Startwert?). Mit Stichworten, Musterlösung und Vergleichsfragen, ohne Bewertung.
+- **Modell:** Startseite und Station 1 weisen darauf hin, dass das Medikamentenmodell vereinfacht und erfunden ist.
+- **Film in Station 3:** beginnt wie die Schritte davor bei x₀ = 1.
 - **Startseite:** verrät weder das Ergebnis noch das Scheitern der Umformungen aus Station 1.
 - **Herr C.:** Führt eine Tangente aus dem Zeitraum heraus oder ist sie waagerecht, erklärt die Rückmeldung das (Vorgriff auf Station 5). Vergleich mit gleichem Ziel: Intervallhalbierung acht Proben, Tangente ab 7 Stunden vier.
 - **Voraussetzung:** Merkkasten, Merkheft und Regelaufschrieb nennen, dass f ableitbar sein muss.
@@ -155,9 +159,10 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | V1 Doppelte Nullstelle | Abstand halbiert sich nur noch | x³ − 3x + 2 ab 2 |
 | V2 Immer weiter weg | f ist an der Nullstelle nicht ableitbar | ∛x: 1, −2, 4, −8 |
 
+- **Vorhersagen sind keine Fehler:** Bei „Falsches Ziel“ und beim Wettrennen in Station 4 ist die Rückmeldung zu einer falschen Vorhersage neutral, ohne rotes Kreuz.
 - **Erst vorhersagen:** In fünf Schritten lassen sich die Tangenten im Bild erst ansehen, wenn eine eigene Antwort abgegeben wurde. Auch eine falsche Antwort gibt das Bild frei.
 - **Landkarte ohne reine Farbcodierung:** Jeder Bereich trägt einen Buchstaben, zwei haben zusätzlich ein Muster.
-- **Keine Nullstelle:** x² + 1 zeigt, dass sich die Suche nach einem Vorzeichenwechsel vor dem Rechnen lohnt.
+- **Keine Nullstelle:** x² + 1 zeigt, dass sich die Suche nach einem Vorzeichenwechsel vor dem Rechnen lohnt. Der Fall steht als fünfter Punkt im Merkkasten.
 
 ### Station 6 – Anwenden und prüfen (ca. 35 min)
 - **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
