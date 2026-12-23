@@ -1,6 +1,6 @@
 # Lernumgebung Newton-Verfahren: Inhaltsstruktur
 
-Entwurf 3 · 21.12.2026 · zur Abstimmung in der Gruppe
+Entwurf 4 · 23.12.2026 · zur Abstimmung in der Gruppe
 
 ## 1. Eckdaten
 
@@ -73,7 +73,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Frage:** Wie nutzt du die neue Information für den nächsten Tipp?
 - **Ziel:** Die Tangentenidee wird möglichst selbst gefunden, bei Bedarf mit Hilfen.
 - **Sicherungspunkt:** Danach wird die Idee für alle vollständig erklärt.
-- **Umsetzung (4 Schritte):** Suchen (Frau B., Wirkschwelle 4 mg/l, verdeckter Graph von f(t) = c(t) − 4 auf 2 bis 12 h, „Blutproben“, Ziel 0,1 h mit höchstens 8 Proben, Ende bei etwa 7,15 h) · Tangenten-Check (Vorwissen) · Tangente nutzen (Herr C., Wirkschwelle 8 mg/l, f(t) = c(t) − 8, Tangentenstück an jeder Probe, Ziel |f(t)| < 0,02 mit höchstens 4 Proben, Ende bei etwa 5,09 h, dann Frage nach der Strategie) · Merken (Idee des Verfahrens, Bildfolge über drei Newton-Schritte für Herrn C. ab t₀ = 7).
+- **Umsetzung (4 Schritte):** Suchen (Frau B., Wirkschwelle 4 mg/l, verdeckter Graph von f(t) = c(t) − 4 auf 2 bis 12 h, aufbewahrte Blutproben, von denen das Labor nur die ausgewählten untersucht, Ziel 0,1 h mit höchstens 8 Proben, Ende bei etwa 7,15 h) · Tangenten-Check (Vorwissen) · Tangente nutzen (Herr C., Wirkschwelle 8 mg/l, f(t) = c(t) − 8, Tangentenstück an jeder Probe, Ziel |f(t)| < 0,02 mit höchstens 4 Proben, Ende bei etwa 5,09 h, dann Frage nach der Strategie) · Merken (Idee des Verfahrens, Bildfolge über drei Newton-Schritte für Herrn C. ab t₀ = 7).
 - **Warum andere Schwellen:** In Station 1 wurde das Ende bei 5 mg/l schon auf etwa 6,5 h abgelesen. Mit derselben Schwelle könnte man in Station 2 das Ergebnis einfach eintragen, und die Suche wäre kein echtes Problem mehr. Deshalb bleibt die Konzentrationskurve gleich, aber die Wirkschwelle wechselt (bei stärkeren Schmerzen ist sie höher), und zwar in jeder Runde neu. Die Ausgangsfrage mit 5 mg/l wird erst in Station 6 mit dem Newton-Verfahren genau beantwortet.
 
 ### Station 3 – Der Tangente folgen (ca. 30 min)
@@ -82,7 +82,8 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Lösbarkeit:** Nie „es gibt keine Lösungsformel“, sondern „mit den Funktionen aus der Schule nicht lösbar“. Für x³ + x − 5 = 0 gibt es eine Formel, für die Tablettengleichung hilft die Lambert-W-Funktion.
 - **Tangente:** beschrieben über gleiche Steigung und Anschmiegen, nicht über „berührt nur“.
 - **Vorzeichenwechsel und Intervallhalbierung:** immer mit Voraussetzung (verschiedene Vorzeichen, f stetig, also ohne Lücke und ohne Sprung). Gegenbeispiel im Regelaufschrieb: 1/x.
-- **Konvergieren:** Das Wort wird in Station 3 anschaulich eingeführt (die Werte kommen einer Nullstelle beliebig nahe), ohne Beweis.
+- **Konvergieren:** Das Wort wird in Station 3 anschaulich eingeführt (der Abstand zur Nullstelle wird beliebig klein und bleibt es), ohne Beweis. Dort steht auch der Begriff „iterativ“ aus dem Bildungsplan.
+- **Verlässliche Aussage:** Merkkasten in Station 5, Merkheft und Regelaufschrieb nennen, dass das Verfahren konvergiert, wenn man nahe genug an einer Nullstelle mit f′ ≠ 0 startet (Neher, Satz 2.14).
 - **In eigenen Worten:** Je eine freie Schreibaufgabe in Station 3 (Verfahren erklären), 4 (reicht es, wenn sich der Wert nicht mehr ändert?) und 5 (reicht ein naher Startwert?). Mit Stichworten, Musterlösung und Vergleichsfragen, ohne Bewertung.
 - **Modell:** Startseite und Station 1 weisen darauf hin, dass das Medikamentenmodell vereinfacht und erfunden ist.
 - **Film in Station 3:** beginnt wie die Schritte davor bei x₀ = 1.
@@ -94,7 +95,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Station 3:** begründet den Wechsel zu x³ + x − 5. Die dritte Übung, f(x) = 10 − x³, hat eine negative Steigung.
 
 - **Applet:** f(x) = x³ + x − 5 mit x₀ = 1. Erst x₁ vermuten, dann Tangente zeichnen, dann wiederholen.
-- **Herleitung:** Schritte in die richtige Reihenfolge bringen und begründen, von der Tangentengleichung bis x₁ = x₀ − f(x₀)/f′(x₀). Hilfen je Teilschritt (siehe 5.4).
+- **Herleitung:** Zuerst dieselbe Rechnung mit Zahlen (y = 4 · (x − 1) − 3 führt auf 1,75), dann allgemein: Schritte in die richtige Reihenfolge bringen und begründen, von der Tangentengleichung bis x₁ = x₀ − f(x₀)/f′(x₀). Hilfen je Teilschritt (siehe 5.4).
 - **Sicherung (Merke, landet automatisch im Merkheft):** Iterationsvorschrift, Bedingung f′(xₙ) ≠ 0, Rolle des Startwerts.
 
 ### Station 4 – Rechnen wie der Algorithmus (ca. 30 min)
@@ -164,14 +165,14 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Landkarte ohne reine Farbcodierung:** Jeder Bereich trägt einen Buchstaben, zwei haben zusätzlich ein Muster.
 - **Keine Nullstelle:** x² + 1 zeigt, dass sich die Suche nach einem Vorzeichenwechsel vor dem Rechnen lohnt. Der Fall steht als fünfter Punkt im Merkkasten.
 
-### Station 6 – Anwenden und prüfen (ca. 75 min)
+### Station 6 – Anwenden und prüfen (ca. 50 min, mit Vertiefungen mehr)
 - **Baustein davor: Schnittstellen.** Wo treffen sich zwei Graphen? Nullstellen der Differenz suchen. c(t) = 5 ist genau dieser Fall (Walz, S. 43).
 - **Pflicht: Medikament.** Die Anfangsfrage beantworten, Startwert begründen, Ergebnis in Stunden und Minuten deuten.
-- **Pflicht: Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
+- **V – Ratenkauf.** Ein Gerät kostet 900 € oder 24 Monatsraten zu 42 €. Welcher Zinssatz steckt dahinter? Ergebnis: Monatsfaktor q ≈ 1,00927, also etwa 11,7 % effektiv im Jahr. Falle: q = 1 löst die umgeformte Gleichung, beantwortet die Frage aber nicht.
 - **V – Extremstellen.** Newton auf f′ anwenden. Das Verfahren unterscheidet nicht zwischen Hoch- und Tiefpunkt.
 - **Fehleranalyse:** Eine fremde Rechnung mit Vorzeichenfehler prüfen und verbessern.
 
-**Umsetzung (7 Kernschritte, 1 Vertiefung)**
+**Umsetzung (5 Kernschritte, 3 Vertiefungen)**
 
 | Schritt | Inhalt | Beispiel |
 |---|---|---|
@@ -179,14 +180,14 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | 2 Tablette berechnen | Ableitung, eigener Startwert, drei Nachkommastellen, Probe | ab 5: 6,3029; 6,5169; 6,5234; Ende 6,523 h |
 | 3 Antwort geben | Stunden und Minuten, Wirkdauer, Rechengenauigkeit und Modellgenauigkeit trennen | 6 h 31 min; Dauer 6,23 h |
 | 4 Merken und anwenden | Merkkasten „In fünf Schritten zur Antwort“, danach eine Sachaufgabe ohne Zwischenschritte | 100 · e^(0,5t) = 1000 + 300t: 6,84 Tage, also am siebten Tag; Startwert 0 führt zu −3,27 |
-| 5 Ratenkauf | Restschuld zwei Monate rechnen, mit q verallgemeinern, Gleichung deuten | 867 €; 833,67 €; 900q²⁵ − 942q²⁴ + 42 = 0 |
-| 6 Zinssatz | Startwert aus Wertetabelle, Newton, Monats- und Jahreszins, irreführende Werbung beurteilen | ab 1,01: 1,0093; 0,93 %; 11,7 % |
-| 7 Fehler finden | fremde Rechnung zeilenweise prüfen und verbessern | x³ + 2x − 8 ab 2: 1,7143; 1,670 |
-| V1 Hoch- oder Tiefpunkt | Newton auf g′, selbst prüfen, ob Hoch-, Tief- oder Sattelpunkt | g(x) = ¼x⁴ − 3/2x² + x: Hochpunkt 0,3473, Tiefpunkt 1,5321 |
+| 5 Fehler finden | fremde Rechnung zeilenweise prüfen und verbessern | x³ + 2x − 8 ab 2: 1,7143; 1,670 |
+| V1 Ratenkauf | Restschuld zwei Monate rechnen, mit q verallgemeinern, Gleichung deuten | 867 €; 833,67 €; 900q²⁵ − 942q²⁴ + 42 = 0 |
+| V2 Zinssatz | Startwert aus Wertetabelle, Newton, Monats- und Jahreszins, irreführende Werbung beurteilen | ab 1,01: 1,0093; 0,93 %; 11,7 % |
+| V3 Hoch- oder Tiefpunkt | Newton auf g′, selbst prüfen, ob Hoch-, Tief- oder Sattelpunkt | g(x) = ¼x⁴ − 3/2x² + x: Hochpunkt 0,3473, Tiefpunkt 1,5321 |
 
-- **Ratenkauf im Kernweg:** Die Startseite kündigt ihn an, und er zeigt, dass eine Lösung der Gleichung noch keine Antwort auf die Frage sein muss. Die Schulden nach einem, zwei und 24 Monaten stehen auf der Seite, nur die letzte Umformung steht in Hilfestufe 4. Bildungsplanbezug: Klasse 7/8 bestimmt den Zinssatz schon näherungsweise mit einer Tabellenkalkulation (3.2.1 (4)). Das Newton-Verfahren führt das weiter. Gut für die Handreichung.
+- **Ratenkauf als Vertiefung:** Er ist der schwerste Teil und für die Leitfrage nicht nötig. Er zeigt, dass eine Lösung der Gleichung noch keine Antwort auf die Frage sein muss. Die Schulden nach einem, zwei und 24 Monaten stehen auf der Seite, nur die letzte Umformung steht in Hilfestufe 4. Bildungsplanbezug: Klasse 7/8 bestimmt den Zinssatz schon näherungsweise mit einer Tabellenkalkulation (3.2.1 (4)). Das Newton-Verfahren führt das weiter. Gut für die Handreichung.
 - **Eindeutigkeit beim Zinssatz:** f′(q) = q²³ · (22500q − 22608) hat für q > 0 nur eine Nullstelle. Rechts von 1 gibt es deshalb genau eine weitere Lösung.
-- **Zeit:** 75 Minuten sind geschätzt, der Kernweg hat 27 Teilaufgaben. Mit einer Testperson prüfen.
+- **Zeit:** 50 Minuten sind geschätzt, ohne den Ratenkauf. Mit einer Testperson prüfen.
 - **Extremstellen als Vertiefung:** Sie brauchen die zweite Ableitung und sind für den Hauptweg nicht nötig.
 - **Rechengenauigkeit und Modellgenauigkeit:** In Schritt 3 formulieren die Lernenden die Antwort auf die Anfangsfrage in eigenen Worten und schätzen ihre Sicherheit ein.
 
@@ -227,11 +228,12 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | 4 | Startwert, Durchführung, Abbruch | f(x) = eˣ − 4x, größere Nullstelle | Startwert 2; 2,153; Vorzeichen an den Rundungsgrenzen |
 | 5 | Scheitern erklären | f(x) = x³ − 12x + 4, Startwert 1,9 landet bei −3,62; eigene Erklärung schreiben und mit Musterlösung vergleichen | Tangente zu flach, Sprung um etwa 10,2 nach links; kein nächster Wert bei 2 |
 | 6 | Ergebnis deuten und prüfen | Planschbecken, W(t) = −0,02t³ + 0,2t² + 0,5t + 18, wieder unter 22 °C | t ≈ 10,58, also etwa 18:35 Uhr |
+| 7 | Funktion selbst aufstellen | Schnittstelle der Graphen von x³ und 2x + 5; zur Kontrolle f(2) angeben | f(x) = x³ − 2x − 5, f(2) = −1; 2,095 |
 
 - **Erst alles bearbeiten, dann auswerten:** Während des Tests gibt es keine Rückmeldung und keine Hilfen, damit das Ergebnis etwas aussagt. Das Hilfeprinzip greift danach: Tipp zur eigenen Antwort, passender Schritt in der Station, Lösungsweg.
 - **Keine Note:** Die Auswertung nennt je Lernziel „Im ersten Versuch sicher“, „Nach Überarbeitung richtig“ oder die Zahl der richtigen Teile. Der erste Versuch wird festgehalten, denn sonst käme man auch durch Durchklicken zu „sicher“. Wer den Lösungsweg vor einer Antwort öffnet, erreicht dort nur noch „Nach Überarbeitung richtig“.
 - **Folgefehler:** Wer in Aufgabe 6 einen falschen Wert richtig in eine Uhrzeit umrechnet, bekommt die Umrechnung angerechnet.
-- **Grenze:** 9 von 13 Teilaufgaben sind Auswahlfragen. Die eigene Erklärung in Aufgabe 5 beurteilen die Lernenden selbst.
+- **Grenze:** 9 von 15 Teilaufgaben sind Auswahlfragen. Die eigene Erklärung in Aufgabe 5 beurteilen die Lernenden selbst.
 - **Neue Funktionen:** Alle Aufgaben verwenden andere Funktionen als die Stationen, damit man nicht aus dem Gedächtnis antwortet.
 
 ## 5. Leitprinzip: selbst entdecken mit gestuften Hilfen
@@ -315,6 +317,9 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 - **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar. Es füllt sich von selbst, niemand muss etwas übertragen.
 - **Rechnungen in einer Zeile:** Ein Rechenausdruck wird nicht umbrochen, solange er in die Zeile passt. Auf schmalen Bildschirmen wird er eher kleiner gesetzt.
 
+- **Antwortreihenfolge:** Bei Auswahlfragen steht die richtige Antwort an wechselnden Stellen. Zahlenfolgen und Schrittlisten behalten ihre natürliche Ordnung.
+- **Startwert-Landkarte (berichtigt):** Die schmalen Streifen liegen bei etwa 0,9 und −0,65, nicht direkt an Hoch- und Tiefpunkt. Von 0,911 bis knapp unter 1 landet man immer bei A, von knapp über −1 bis −0,678 immer bei C.
+
 ## 6. Abgrenzung zur Arbeit aus dem WS 2025/26
 
 | | Vorjahr | Unser Entwurf |
@@ -322,7 +327,7 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 | Format | Foliensatz mit QR-Codes zu LearningApps, GeoGebra, YouTube | eine zusammenhängende Lernumgebung mit eigenen Applets |
 | Einstieg | Tangente wiederholen, dann Verfahren zeigen | Problem und Suchspiel, Idee selbst finden |
 | Beispiele | x³+2x−1, x³+3x²−8, x³−2x+2, sin x − 1/3 u. a. | x³+x−5, x³−3x+c, x³−5x |
-| Anwendung | Wasserstand in der Halbkugel | Medikament als Leitkontext, Ratenkauf |
+| Anwendung | Wasserstand in der Halbkugel | Medikament als Leitkontext, Ratenkauf als Vertiefung |
 | Scheitern | an Beispielen gezeigt | selbst untersucht, Startwert-Landkarte |
 | Geschwindigkeit | nicht behandelt | Wettrennen mit der Intervallhalbierung |
 | Lösungen | bei der Lehrkraft | gestufte Hilfen und direkte Rückmeldung |
