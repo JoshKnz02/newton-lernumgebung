@@ -190,8 +190,24 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 
 ### Station 7 – Blick in die Forschung (V, ca. 15 min)
 - Elektrische Impedanztomographie: außen messen, auf das Innere schließen. Verfahren vom Newton-Typ helfen dabei.
-- Podcast Modellansatz, Folge 084, als Link mit zwei bis drei Hörfragen.
+- Podcast Modellansatz, Folge 084 „Newton-Verfahren“ (R. Winkler im Gespräch mit G. Thäter, KIT, 2016), als Link mit drei Hörfragen: https://modellansatz.de/newton-verfahren
 - Brücke: auch dort wird Kompliziertes lokal durch Lineares ersetzt. Bei mehreren Unbekannten treten Tangentialebenen an die Stelle der Tangenten (Neher, S. 43–45). Nur als Bild, ohne Rechnung.
+
+**Umsetzung (5 Schritte, die ganze Station ist freiwillig)**
+
+| Schritt | Inhalt | Beispiel |
+|---|---|---|
+| 1 Außen messen | Radius eines Luftbereichs per Regler an den Messwert anpassen, inverses Problem erkennen | Messwert 1,5: r ≈ 0,45 |
+| 2 Newton rechnet zurück | Differenz aus Rechnung und Messung, Newton-Schritte, Flächenanteil | ab 0,5: 0,4531; 0,447; 20 % der Fläche |
+| 3 Messfehler | Messfehler 0,01 bei großem und kleinem Radius vergleichen | 1,50: r zwischen 0,444 und 0,451; 1,01: r zwischen 0 und 0,1 |
+| 4 Viele Unbekannte | Bildfelder zählen, Fläche vergrößern, Tangentialebene | 32 · 32 = 1024 |
+| 5 Zum Anhören | Podcast mit drei Hörfragen, Aussage zur nächstgelegenen Nullstelle beurteilen | Startwert 0,95 aus Station 5 |
+
+- **Das Modell:** Kreis mit Radius 1, in der Mitte ein nicht leitender Kreis mit Radius r. Der Strom tritt am Rand mit der Verteilung cos θ ein und aus. Die Laplace-Gleichung hat dann die Lösung u = (ρ + r²/ρ) · cos θ. Bezogen auf den Körper ohne Luft folgt U(r) = (1 + r²)/(1 − r²). Formel und Stromlinien im Bild sind für dieses Modell exakt, Lage und Form der Luft sind stark vereinfacht.
+- **Umstellbare Gleichung:** 1,5 = U(r) lässt sich nach r auflösen. Das ist Absicht und steht in der Erklärung: So kann man das Ergebnis prüfen. Bei echten Messungen geht das nicht.
+- **Ableitung vorgegeben:** Die Quotientenregel wird nicht vorausgesetzt.
+- **Hörfragen:** Sie beruhen auf der Beschreibung der Folge, nicht auf dem Ton. Vor der Abgabe die Folge anhören und die Fragen abgleichen.
+- **Quelle zur Medizin:** G. Scaramuzzo u. a.: Electrical impedance tomography monitoring in adult ICU patients. Critical Care 28, 377 (2024), https://doi.org/10.1186/s13054-024-05173-x. Dort steht auch, dass der Nutzen für die Behandlung noch nicht eindeutig belegt ist. Die Lernumgebung behauptet deshalb nur, dass man die Belüftung der Lunge verfolgen kann.
 
 ### Abschluss
 - Selbsttest mit einer Aufgabe je Lernziel und Verweis auf die passende Station.

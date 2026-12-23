@@ -182,6 +182,8 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 .aufg+.aufg{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
 
 /* In eigenen Worten */
+a[href^=http]{color:var(--primary);font-weight:600;text-underline-offset:3px}
+.eig+.karte{margin-top:20px}
 textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px solid var(--control);border-radius:10px;padding:12px;background:#fff;font:inherit;color:inherit;resize:vertical}
 .eig{margin-top:24px}.eig .zeile{margin-top:14px}
 .eig .liste{padding-left:22px;margin:6px 0 0}
@@ -1041,6 +1043,82 @@ const S6=[
  next:'In Station 7 siehst du, wo Verfahren dieser Art in der Forschung eingesetzt werden.',btn:'Weiter: Station 7, Forschung'}
 ];
 
+/* ---------- Station 7: Forschung ---------- */
+const SCHRITTE7=['Außen messen','Newton rechnet zurück','Messfehler','Viele Unbekannte','Zum Anhören'];
+const RV=i('r'), R2=sup(RV,n(2)), UR=fr(n(1)+o('+')+R2,n(1)+o('−')+R2), URV=i('U')+kl(RV), r1v=`<msub class="cx"><mi>r</mi>${n(1)}</msub>`, r0v=`<msub class="cx"><mi>r</mi>${n(0)}</msub>`;
+const F72=row(UR,o('−'),n('1,5')), FS72=fr(n(4)+RV,sup(kl(n(1)+o('−')+R2),n(2)));
+const S7=[
+{titel:'Was steckt im Inneren?',
+ auftrag:'Auf der Intensivstation möchte man sehen, wie sich eine Lunge mit Luft füllt, und zwar ohne Röntgenstrahlen. Dafür legt man Elektroden um den Brustkorb, schickt einen schwachen Strom hindurch und misst außen Spannungen. Das Verfahren heißt elektrische Impedanztomographie, kurz EIT.',
+ html:`<div class="karte erk ws"><div class="ws2"><div><div id="p71"></div><p class="cap2">Querschnitt durch ein vereinfachtes Modell. Der Strom fließt von links nach rechts und muss der Luft ausweichen.</p></div><div class="steuer">
+  <p>Luft leitet Strom viel schlechter als Gewebe. Je größer der Bereich mit Luft ist, desto höher ist bei gleichem Strom die Spannung am Rand.</p>
+  <div class="feld"><label for="r71">Radius r des Bereichs mit Luft: <output id="o71" for="r71"></output></label><input type="range" id="r71" min="0" max="0.8" step="0.01" value="0.2" style="width:100%"></div>
+  <p id="u71" style="font-variant-numeric:tabular-nums"></p><div class="zeile"><button class="btn" id="z71">Zurücksetzen</button></div>
+  <p class="cap2">Der Körper hat den Radius 1. Zahlen und Form sind vereinfacht.</p></div></div>
+  <div class="steuer" style="margin-top:24px">${fh('71a','a) Welche Spannung berechnet das Modell, wenn es keine Luft im Inneren gibt?')}
+  ${fh('71b','b) Gemessen wurde die Spannung 1,5. Bei welchem Radius passt das Modell am besten dazu? Gib zwei Nachkommastellen an.','r ≈')}</div>
+  ${wh('71c','c) Was ist bei einer echten Untersuchung bekannt, und was ist gesucht?',['Das Innere ist bekannt, die Spannung am Rand ist gesucht.','Die Spannung am Rand ist bekannt, das Innere ist gesucht.','Beides ist bekannt.'])}</div>`,
+ hilfe:['Verschiebe den Regler langsam. Was passiert mit den Stromlinien und mit der berechneten Spannung?',
+  'Bei a schiebst du den Regler ganz nach links. Bei b vergleichst du die berechnete Spannung mit 1,5 und schiebst in die passende Richtung.',
+  'Bei r = 0,40 ist die berechnete Spannung etwa 1,38, also noch zu klein. Bei r = 0,50 ist sie etwa 1,67, also zu groß.',
+  `<p><strong>a)</strong> Ohne Luft fließt der Strom geradeaus. Das Modell ergibt die Spannung 1.</p><p><strong>b)</strong> Bei r = 0,44 ergibt sich 1,480, bei r = 0,45 ergibt sich 1,508. Der zweite Wert liegt näher an 1,5.</p><p><strong>c)</strong> Vom Inneren auf die Spannung zu schließen ist der einfache Weg: Man setzt ein und rechnet. In der Klinik braucht man den umgekehrten Weg. Gemessen wird außen, gesucht ist das Innere. So etwas nennt man ein <strong>inverses Problem</strong>.</p><p>Du hast es durch Probieren gelöst: ein Inneres vermuten, die Spannung berechnen, mit der Messung vergleichen, die Vermutung verbessern.</p>`],
+ mini:['Stelle den Regler oben auf r = 0,60. Welche Spannung berechnet das Modell? Gib zwei Nachkommastellen an.',2.125,'Das Modell ergibt 2,125. Bei diesem Radius ist die Spannung mehr als doppelt so hoch wie ohne Luft.',.0051,'Lies die berechnete Spannung unter dem Regler ab.'],
+ fund:'Bei der EIT misst man außen und schließt auf das Innere. Das ist ein inverses Problem. Durch Probieren hast du r ≈ 0,45 gefunden.',
+ next:'Probieren klappt bei einer einzigen Unbekannten. Schneller geht es mit einem Verfahren, das du schon kennst.',btn:'Weiter: Newton rechnet zurück'},
+{titel:'Newton rechnet zurück',
+ auftrag:`Für das Modell lässt sich die Spannung mit einer Formel berechnen: ${M(URV+o('=')+UR)}. Gemessen wurde 1,5. Bestimme r mit dem Newton-Verfahren.`,
+ html:`<div class="karte erk ws">${wh('72a','a) Von welcher Funktion suchst du eine Nullstelle?',[M(f_(RV)+o('=')+UR+o('+')+n('1,5')),M(f_(RV)+o('=')+n('1,5')+o('·')+UR),M(f_(RV)+o('=')+UR+o('−')+n('1,5'))]).replace('<fieldset','<fieldset style="margin:0"')}
+  <div id="d72" hidden><p style="margin-top:24px">Die Funktion ist ${M(f_(RV)+o('=')+F72)}. Ihre Ableitung geben wir dir: ${M(fs_(RV)+o('=')+FS72)}.</p>
+  <div class="steuer" style="margin-top:20px">${fh('72b',`b) Beginne bei ${M(r0v+o('=')+n('0,5'))}. Berechne die erste Näherung auf vier Nachkommastellen.`,M(r1v+o('≈')))}</div>
+  <div id="sp72" style="margin-top:24px"></div>
+  <div class="steuer" style="margin-top:24px">${fh('72c','c) Radius des Bereichs mit Luft, auf drei Nachkommastellen','r ≈')}${fh('72d','d) Wie viel Prozent der Querschnittsfläche nimmt die Luft ein? Runde auf ganze Prozent.')}</div></div></div>`,
+ hilfe:['Wann passt das Modell genau zur Messung? Welcher Unterschied muss dann null sein?',
+  'Zieh den Messwert von der berechneten Spannung ab. Setze danach 0,5 in f und in f′ ein. Für d vergleichst du zwei Kreisflächen.',
+  `f(0,5) ≈ 0,1667 und f′(0,5) ≈ 3,5556. Für d: Ein Kreis mit dem Radius r hat den Flächeninhalt ${M(i('π')+R2)}, der ganze Körper hat den Radius 1.`,
+  `<p><strong>a)</strong> Berechnete und gemessene Spannung sollen gleich sein. Ihre Differenz ist dann null:</p><span class="fblock">${M(F72+o('=')+n(0))}</span><p><strong>b)</strong> Einsetzen in die Vorschrift:</p><span class="fblock">${M(n('0,5')+o('−')+Q('0,1667','3,5556')+o('≈')+n('0,4531'))}</span><p><strong>c)</strong> Danach folgen 0,4473; 0,4472 und 0,4472, also r ≈ 0,447.</p><p><strong>d)</strong> 0,4472² ≈ 0,20. Die Luft nimmt etwa 20 % der Fläche ein.</p><p>Diese Gleichung kannst du zur Kontrolle auch umstellen: Aus 1 + r² = 1,5 · (1 − r²) folgt r² = 0,2. Bei echten Messungen gibt es keine so einfache Formel. Dann bleibt nur ein Näherungsverfahren.</p>`],
+ mini:['Bei einer anderen Messung ist die Spannung 1,25. Der Startwert ist wieder 0,5. Berechne die erste Näherung auf vier Nachkommastellen.',.3828125,'f(0,5) ≈ 1,6667 − 1,25 = 0,4167. Die Ableitung bleibt gleich: f′(0,5) ≈ 3,5556. Also 0,5 − 0,1172 ≈ 0,3828.',null,'Nur der Messwert ändert sich, die Ableitung bleibt gleich. Berechne zuerst 1,6667 − 1,25.'],
+ fund:'Das Newton-Verfahren schließt vom Messwert auf das Innere: vermuten, berechnen, vergleichen, verbessern. Im Modell ist r ≈ 0,447, das sind 20 % der Fläche.',
+ next:'Bisher war der Messwert genau 1,5. Echte Messgeräte sind nie ganz genau. Was macht das mit dem Ergebnis?',btn:'Weiter: Messfehler'},
+{titel:'Wie sicher ist das Ergebnis?',
+ auftrag:`Das Messgerät kann um 0,01 danebenliegen. Untersuche, was das für den berechneten Radius bedeutet. Die Spannung ist wieder ${M(URV+o('=')+UR)}.`,
+ html:`<div class="karte erk ws"><div class="ws2"><div><div class="plot" id="p73"></div><p class="cap2">Nach oben ist U − 1 aufgetragen, also um wie viel die Spannung höher ist als ohne Luft.</p></div><div class="steuer"><h3>Messwert 1,50</h3><p>Die wahre Spannung liegt zwischen 1,49 und 1,51. Dazu gehören Radien zwischen 0,444 und 0,451. Der Radius ist also ziemlich genau bekannt.</p>
+  ${fh('73a','a) Welche Spannung gehört zu einem kleinen Bereich mit r = 0,1? Gib zwei Nachkommastellen an.','U ≈')}</div></div>
+  <div id="d73" hidden>${wh('73b','b) Das Gerät zeigt 1,01. Die wahre Spannung liegt also zwischen 1,00 und 1,02. Was weißt du über den Bereich mit Luft?',['Sein Radius liegt zwischen 0,06 und 0,08.','Sein Radius liegt zwischen 0 und etwa 0,1. Vielleicht gibt es gar keine Luft.','Sein Radius ist genau bekannt, denn zu 1,01 gehört nur ein Wert.'])}
+  ${wh('73c','c) Das Newton-Verfahren liefert für den Messwert 1,01 den Radius 0,0705346. Was bringen die vielen Nachkommastellen?',['Nichts. Die Messung ist zu ungenau.','Sie gleichen den Messfehler aus.','Sie zeigen, dass das Gerät richtig gemessen hat.'])}</div></div>`,
+ hilfe:['Ändert sich die Spannung stark, wenn ein sehr kleiner Bereich ein wenig größer wird? Schau dir den Graphen links unten an.',
+  'Setze bei a den Radius 0,1 in die Formel ein. Vergleiche das Ergebnis mit dem Bereich zwischen 1,00 und 1,02.',
+  `${M(i('U')+kl(n('0,1'))+o('=')+Q('1,01','0,99')+o('≈')+n('1,02'))}. Welche Spannung gehört zu r = 0?`,
+  `<p><strong>a)</strong> ${M(i('U')+kl(n('0,1'))+o('=')+Q('1,01','0,99')+o('≈')+n('1,02'))}. Der Bereich ändert die Spannung nur um 2 %.</p><p><strong>b)</strong> Zu 1,00 gehört r = 0, zu 1,02 gehört r ≈ 0,1. Beides passt zum Messwert 1,01. Man kann nicht einmal sicher sagen, ob es Luft gibt.</p><p>Im Bild erkennst du den Grund: Links ist der Graph fast flach. Ein kleiner Unterschied in der Spannung bedeutet dort einen großen Unterschied im Radius.</p><p><strong>c)</strong> Das Newton-Verfahren rechnet genau, aber mit einem ungenauen Messwert. Das Ergebnis kann nicht genauer sein als die Messung. Wie bei der Tablette in Station 6 muss man unterscheiden: Wie genau ist die Rechnung, und wie genau sind die Daten?</p>`],
+ mini:[`Berechne ${M(i('U')+kl(n('0,2')))} auf zwei Nachkommastellen.`,1.0833333,'(1 + 0,04) : (1 − 0,04) = 1,04 : 0,96 ≈ 1,08.',.0051,'0,2² = 0,04. Setze das in Zähler und Nenner ein.'],
+ fund:'Bei inversen Problemen können kleine Messfehler große Fehler im Ergebnis verursachen. Weiterrechnen hilft dagegen nicht.',
+ next:'Dein Modell hatte eine einzige Unbekannte. Ein echtes Bild hat sehr viele. Was wird dann aus der Tangente?',btn:'Weiter: Viele Unbekannte'},
+{titel:'Was wird aus der Tangente?',
+ auftrag:'Ein echtes Bild besteht aus vielen kleinen Feldern. Für jedes Feld ist gesucht, wie gut es den Strom leitet. Auch dafür gibt es Verfahren vom Newton-Typ. Finde heraus, welche Idee dahintersteckt.',
+ html:`<div class="karte erk ws"><div class="steuer">${fh('74a','a) Ein Bild hat 32 Zeilen mit je 32 Feldern. Wie viele Unbekannte sind das?')}</div>
+  <div class="ws2" style="margin-top:28px"><div><div id="p74"></div><p class="cap2" id="c74" aria-live="polite"></p></div><div class="steuer"><h3>Zwei Unbekannte</h3><p>Hängt eine Funktion von zwei Größen ab, ist ihr Graph keine Kurve, sondern eine Fläche. Geh näher an den markierten Punkt heran.</p><div class="zeile"><button class="btn" id="n74">Näher heran</button><button class="btn" id="w74">Weiter weg</button><button class="btn" id="z74">Zurücksetzen</button></div></div></div>
+  ${wh('74b','b) Wie sieht die Fläche aus der Nähe aus?',['wie eine Kugel','wie eine Ebene','wie eine einzelne Gerade'])}
+  ${wh('74c','c) Bei einer Unbekannten suchst du f(x) = 0. Was entspricht dem bei der EIT?',['Berechnete und gemessene Spannungen stimmen überein.','Alle gemessenen Spannungen sind null.','Alle Felder leiten gleich gut.'])}</div>`,
+ hilfe:['Wie unterscheiden sich Graph und Tangente noch, wenn man das Bild am Berührpunkt stark vergrößert?',
+  'Drück mehrmals auf „Näher heran“ und vergleiche die blaue Fläche mit der grünen. Für c denkst du an die Funktion aus Schritt 2 dieser Station.',
+  'In Schritt 2 war f(r) die berechnete Spannung minus die gemessene Spannung.',
+  `<p><strong>a)</strong> 32 · 32 = 1024 Unbekannte.</p><p><strong>b)</strong> Aus der Nähe sieht eine Kurve wie ihre Tangente aus. Eine Fläche sieht aus der Nähe wie eine Ebene aus. Sie heißt <strong>Tangentialebene</strong>.</p><p><strong>c)</strong> Gesucht ist das Innere, bei dem berechnete und gemessene Spannungen übereinstimmen. Alle Unterschiede sollen also null sein.</p><p><strong>Ein Schritt im großen Verfahren:</strong></p><ol class="liste"><li>Ein Bild vom Inneren vermuten.</li><li>Dazu die Spannungen berechnen.</li><li>Mit den gemessenen Spannungen vergleichen.</li><li>Das komplizierte Problem in der Nähe der Vermutung durch ein lineares ersetzen. Daraus wird ein lineares Gleichungssystem.</li><li>Das Gleichungssystem lösen und die Vermutung verbessern.</li></ol><p>Oft gibt es weniger unabhängige Messwerte als Unbekannte. Dann braucht man Vorwissen, zum Beispiel, dass jedes Gewebe überall ungefähr gleich gut leitet.</p>`],
+ mini:['Ein Bild hat 64 Zeilen mit je 64 Feldern. Wievielmal so viele Unbekannte sind das wie bei 32 mal 32 Feldern?',4,'64 · 64 = 4096, und 4096 : 1024 = 4. Doppelt so viele Zeilen und Spalten ergeben viermal so viele Unbekannte.',null,'Berechne 64 · 64 und teile durch 1024.'],
+ fund:'Auch bei vielen Unbekannten ersetzt man Kompliziertes in der Nähe durch Lineares. An die Stelle der Tangente tritt bei zwei Unbekannten die Tangentialebene.',
+ next:'Wie Forschende am KIT damit arbeiten, erzählt eine Podcastfolge.',btn:'Weiter: Zum Anhören'},
+{titel:'Das Newton-Verfahren im Podcast',
+ auftrag:'Im Podcast „Modellansatz“ des KIT spricht Gudrun Thäter mit Robert Winkler. Er hat daran geforscht, die Bilder der EIT mit Verfahren vom Newton-Typ schneller und genauer zu machen. Hör dir die Folge an und beantworte die Fragen.',
+ html:`<div class="karte ws"><h2>Folge 084: Newton-Verfahren</h2><p style="margin-top:8px"><a href="https://modellansatz.de/newton-verfahren" target="_blank" rel="noopener">Folge auf modellansatz.de öffnen</a> (neuer Tab, Internet nötig)</p>
+  <h3 style="margin-top:20px">Achte beim Hören darauf</h3><ol class="liste"><li>Was wird bei der EIT gemessen, und was ist gesucht?</li><li>Warum sind Messfehler dabei so ein großes Problem?</li><li>Welche Stärke und welche Schwäche des Newton-Verfahrens erkennst du aus den Stationen 4 und 5 wieder?</li></ol><p style="margin-top:12px">Einige Begriffe kommen erst im Studium vor. Du musst nicht alles verstehen. Kannst du die Folge gerade nicht hören, beantworte die Fragen mit dem, was du in dieser Station gelernt hast.</p></div>
+  ${eig('75','Beantworte die drei Fragen in eigenen Worten. Ein bis zwei Sätze pro Frage reichen.',['Spannung am Rand','Leitfähigkeit im Inneren','kleine Messfehler','Zahl der richtigen Stellen','Startwert'],'<p><strong>1.</strong> Gemessen werden Spannungen an der Oberfläche des Körpers. Gesucht ist, wie gut die einzelnen Bereiche im Inneren den Strom leiten.</p><p><strong>2.</strong> Kleine Fehler bei der Messung können das berechnete Innere stark verändern. Man darf dem Ergebnis deshalb nicht mehr Genauigkeit zutrauen, als die Daten hergeben.</p><p><strong>3.</strong> Stärke: In der Nähe der Nullstelle verdoppelt sich die Zahl der richtigen Stellen ungefähr mit jedem Schritt. Schwäche: Der Startwert muss nahe genug an der Nullstelle liegen.</p>',['Hast du bei Frage 1 Messung und gesuchte Größe unterschieden?','Hast du bei Frage 2 erklärt, was ein kleiner Messfehler bewirkt?','Hast du bei Frage 3 je eine Stärke und eine Schwäche genannt?'])}
+  <div class="karte erk ws">${wh('75a','Jemand fasst zusammen: „Das Newton-Verfahren findet immer die Nullstelle, die dem Startwert am nächsten liegt.“ Was sagst du mit deinem Wissen aus Station 5 dazu?',['Das stimmt immer.','Das stimmt oft, aber nicht immer.','Das stimmt nie.']).replace('<fieldset','<fieldset style="margin:0"')}</div>`,
+ hilfe:['Welche der drei Fragen kannst du schon ohne den Podcast beantworten?',
+  'Für die Fragen 1 und 2 helfen dir die Schritte 1 und 3 dieser Station. Für Frage 3 blätterst du im Merkheft. Für die Aussage unten schaust du dir noch einmal die Startwert-Landkarte an.',
+  `In Station 5 hast du ${DM} mit dem Startwert 0,95 untersucht. Die Nullstellen liegen bei −1,8794, 0,3473 und 1,5321. Wo bist du gelandet?`,
+  '<p><strong>Zu den Fragen:</strong> Unter deinem Text findest du die Musterlösung.</p><p><strong>Zur Aussage:</strong> Liegt der Startwert nahe genug an einer Nullstelle, an der die Ableitung nicht null ist, findet das Verfahren diese Nullstelle. Weiter weg ist das nicht sicher. Vom Startwert 0,95 aus liegen 0,3473 und 1,5321 beide näher als −1,8794. Trotzdem landet das Verfahren bei −1,8794, weil die Tangente dort fast waagerecht ist und weit wegführt.</p>'],
+ fund:'Du hast gesehen, wie eine Idee aus der Schule in der Forschung weiterlebt: Kompliziertes in der Nähe durch Lineares ersetzen, rechnen, verbessern.',
+ next:'Damit hast du alle sieben Stationen geschafft. Im Regelaufschrieb findest du alles Wichtige zum Nachlesen und Ausdrucken.',btn:'Zum Regelaufschrieb',btn2:['Zur Startseite','start']}
+];
+
 const HEFT=[
  ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`,'1/4'],
  ['Tangente aufstellen',2,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`,'2/2'],
@@ -1061,7 +1139,7 @@ let ort={s:0,k:0},zurueck=null,offenHeft=new Set(),neuFertig=-1;
 
 /* ---------- Seiten aufbauen (bleiben erhalten, damit Eingaben bleiben) ---------- */
 const main=$('#inhalt');
-const STEPS={1:S1,2:S2,3:S,4:S4,5:S5,6:S6}, NAMEN={1:SCHRITTE1,2:SCHRITTE2,3:SCHRITTE,4:SCHRITTE4,5:SCHRITTE5,6:SCHRITTE6};
+const STEPS={1:S1,2:S2,3:S,4:S4,5:S5,6:S6,7:S7}, NAMEN={1:SCHRITTE1,2:SCHRITTE2,3:SCHRITTE,4:SCHRITTE4,5:SCHRITTE5,6:SCHRITTE6,7:SCHRITTE7};
 /* Kernschritte stehen vorn, Vertiefungen (v:true) dahinter. „Weiter“ führt vom letzten Kernschritt direkt zur nächsten Station. */
 const KERN=t=>STEPS[t].filter(z=>!z.v).length;
 const posName=(t,k)=>k>KERN(t)?`Vertiefung ${k-KERN(t)} von ${STEPS[t].length-KERN(t)}`:`Schritt ${k} von ${KERN(t)}`;
@@ -1131,7 +1209,7 @@ function startBauen(){
   <div class="zwei"><div class="karte"><h3>Am Ende kannst du</h3><ul class="liste"><li>Nullstellen so genau berechnen, wie du willst</li><li>erklären, warum das Verfahren funktioniert</li><li>erkennen, wann es scheitert</li></ul></div>
   <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
   <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
-  <p class="hinweis"><strong>In Arbeit:</strong> Die Stationen 1 bis 6 sind ausgearbeitet. Station 7 zeigt, was dort geplant ist.</p>
+  <p class="hinweis"><strong>In Arbeit:</strong> Alle sieben Stationen sind ausgearbeitet. Ein Selbsttest zum Abschluss fehlt noch.</p>
   <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}</ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich, mit Beispielen, zum Übernehmen ins Heft.</p></div>`;
   const c=t=>20*t*Math.exp(-.5*t);
@@ -1235,7 +1313,7 @@ document.addEventListener('click',e=>{
   if('w' in d)return pruefWahl(d.w);
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!heft.classList.contains('zu'))heftZu();else wegZu()}
-  if(e.key==='Enter'&&e.target.matches('input[type=text]')){const x={v1:'#c1',v2:'#c2',ua:'[data-u=a]',ub:'[data-u=b]',uc:'[data-u=c]'}[e.target.id]||(EINGABE[e.target.id]||(/^f[456]\d[a-d]$/.test(e.target.id)?`[data-f="${e.target.id.slice(1)}"]`:/^m\d+$/.test(e.target.id)?`[data-m="${e.target.id.slice(1)}"]`:null));if(x)$(x).click()}});
+  if(e.key==='Enter'&&e.target.matches('input[type=text]')){const x={v1:'#c1',v2:'#c2',ua:'[data-u=a]',ub:'[data-u=b]',uc:'[data-u=c]'}[e.target.id]||(EINGABE[e.target.id]||(/^f[4567]\d[a-d]$/.test(e.target.id)?`[data-f="${e.target.id.slice(1)}"]`:/^m\d+$/.test(e.target.id)?`[data-m="${e.target.id.slice(1)}"]`:null));if(x)$(x).click()}});
 
 /* ---------- Fehlversuche ---------- */
 const vers={};
@@ -1751,6 +1829,63 @@ Object.assign(WAHL,{
   a:['Das wären die Nullstellen von g','Dort schneidet der Graph die x-Achse. Gesucht sind aber die Stellen mit waagerechter Tangente.','Welche Funktion gibt die Steigung an?'],c:['Eine Ableitung zu weit','Nullstellen der zweiten Ableitung gehören zu möglichen Wendestellen.','Welche Funktion gibt die Steigung an?']},
  '68c':{r:'b',ok:['Richtig','Dort liegt ein Hochpunkt.'+WARUM(`${M(gf(n('0,3473'),'″')+o('≈')+n('−2,64'))} ist negativ. Das Verfahren sucht nur Stellen mit waagerechter Tangente. Ob dort ein Hoch- oder ein Tiefpunkt liegt, unterscheidet es nicht.`)],
   a:['Schau genauer hin','Im Bild liegt der Graph bei 0,35 höher als links und rechts davon.','Berechne die zweite Ableitung 3x² − 3 bei 0,3473. Welches Vorzeichen hat sie?'],c:['Doch, es ist eine','Die Tangente ist dort waagerecht, und die zweite Ableitung ist nicht null.','Berechne 3x² − 3 bei 0,3473. Was sagt das Vorzeichen?']}
+});
+
+/* ---------- Station 7 ---------- */
+Object.assign(TEILE,{71:['71a','71b','71c'],72:['72a','72b','72c','72d'],73:['73a','73b','73c'],74:['74a','74b','74c'],75:['75a']});
+/* Vereinfachtes EIT-Modell: Kreis mit Radius 1, in der Mitte ein nicht leitender Kreis mit Radius r.
+   Außen fließt der Strom mit der Verteilung cos(θ) ein und aus. Die Lösung ist u = (ρ + r²/ρ)·cos θ, daraus folgt U(r) = (1 + r²)/(1 − r²), bezogen auf den Körper ohne Luft. */
+const EIT=r=>(1+r*r)/(1-r*r);
+{const el=$('#p71'),R=150,C=180,P=(x,y)=>(C+R*x).toFixed(1)+' '+(C-R*y).toFixed(1);
+ const linie=(s,r)=>{const c=Math.abs(s)*(1-r*r),a=Math.asin(Math.abs(s));let d='';for(let q=0;q<=80;q++){const t=Math.PI-a-(Math.PI-2*a)*q/80,z=Math.sin(t),ro=(c+Math.sqrt(c*c+4*r*r*z*z))/(2*z);d+=(q?'L':'M')+P(ro*Math.cos(t),Math.sign(s)*ro*z)}return `<path d="${d}" fill="none" stroke="var(--f)" stroke-width="2"/>`};
+ const set=r=>{$('#r71').value=r;$('#o71').textContent=r.toFixed(2).replace('.',',');$('#u71').innerHTML=`Berechnete Spannung: <strong>${EIT(r).toFixed(3).replace('.',',')}</strong>`;
+  el.innerHTML=`<svg viewBox="0 0 360 360" role="img" aria-label="Kreisförmiger Querschnitt mit 16 Elektroden am Rand. Die Stromlinien weichen einem Kreis mit Luft in der Mitte aus. Radius ${de(r,2)}." style="display:block;width:100%;max-width:420px;margin:0 auto;font-size:14px"><circle cx="${C}" cy="${C}" r="${R}" fill="#fff" stroke="var(--axis)" stroke-width="2"/>${[.05,.25,.45,.65,.85].flatMap(s=>[s,-s]).map(s=>linie(s,r)).join('')}${r>0?`<circle cx="${C}" cy="${C}" r="${R*r}" fill="var(--border)" stroke="var(--axis)" stroke-width="1.5"/>`:''}${r>=.17?`<text x="${C}" y="${C+5}" text-anchor="middle" fill="var(--text)">Luft</text>`:''}${Array.from({length:16},(_,q)=>{const t=(q+.5)*Math.PI/8;return `<circle cx="${C+R*Math.cos(t)}" cy="${C-R*Math.sin(t)}" r="6" fill="var(--naeh)" stroke="#fff" stroke-width="1.5"/>`}).join('')}<path d="M4 ${C}h16m-6 -5l6 5l-6 5M340 ${C}h16m-6 -5l6 5l-6 5" fill="none" stroke="var(--f)" stroke-width="2"/></svg>`};
+ $('#r71').addEventListener('input',e=>set(+e.target.value));$('#z71').addEventListener('click',()=>set(.2));set(.2)}
+/* Schritt 2: Newton im Modell */
+Sprung($('#sp72'),{f:r=>EIT(r)-1.5,d:r=>4*r/(1-r*r)**2,view:[-.05,.85,-1,2.4],x0:.5,N:4,wahl:[.2,.8],v:'r',ax:['r',''],nst:[[Math.sqrt(.2)]],nach:'72b',alt:'Graph der Differenz aus berechneter und gemessener Spannung mit einer Nullstelle bei etwa 0,447'});
+NACH[72]=()=>{$('#d72').hidden=!erl.has('72a')};
+/* Schritt 3: Messfehler */
+{const inv=u=>Math.sqrt((u-1)/(u+1)),p=new Plot($('#p73'),[-.045,.6,-.07,.66],p=>{
+  const band=(a,b,x)=>{const l=inv(1+a),r=inv(1+b);return `<rect x="${p.X(0)}" y="${p.Y(b)}" width="${p.X(r)-p.X(0)}" height="${p.Y(a)-p.Y(b)}" fill="var(--naeh)" opacity=".35"/><rect x="${p.X(l)}" y="${p.Y(b)}" width="${p.X(r)-p.X(l)}" height="${p.Y(0)-p.Y(b)}" fill="var(--naeh)" opacity=".22"/>`+p.line(l,0,r,0,'var(--naeh)','style="stroke-width:7"')+p.txt(x?p.X((l+r)/2)+x:p.X(.02),p.Y(b)-(x?10:34),(p.w<400?'':'Messwert ')+(1+(a+b)/2).toFixed(2).replace('.',','),'var(--naeh)',x?'text-anchor="end"':'text-anchor="start"')};
+  return band(.49,.51,-14)+(erl.has('73b')?band(0,.02):'')+p.curve(r=>EIT(Math.abs(r))-1)},{ax:['r','U − 1'],alt:'Spannung in Abhängigkeit vom Radius. Bei kleinem Radius ist der Graph fast flach, dort gehört zu einem Messfehler ein breiter Bereich möglicher Radien.'});
+ NACH[73]=()=>{$('#d73').hidden=!erl.has('73a');p.render()}}
+/* Schritt 4: Fläche und Tangentialebene, echte Vergrößerung um den Berührpunkt */
+{const H=[1.6,.8,.4,.2,.1];let s=0;const el=$('#p74'),gx=.12,gy=.3,z=(u,v,h)=>gx*u+gy*v-.42*h*(u*u+v*v),P=(u,v,w)=>(180+(u-v)*92).toFixed(1)+' '+(135+(u+v)*46-w*78).toFixed(1);
+ const bild=()=>{const h=H[s],N=10,K=[...Array(N+1)].map((_,q)=>-1+2*q/N);let g='';
+  for(const a of K){for(const dir of[0,1]){let d='';K.forEach((b,q)=>{const[u,v]=dir?[a,b]:[b,a];d+=(q?'L':'M')+P(u,v,z(u,v,h))});g+=`<path d="${d}" fill="none" stroke="var(--f)" stroke-width="1.6"/>`}}
+  const e=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>P(u,v,gx*u+gy*v)).join('L');
+  el.innerHTML=`<svg viewBox="0 0 360 320" role="img" aria-label="Gewölbte Fläche mit ihrer Tangentialebene, ${2**s}-fach vergrößert" style="display:block;width:100%;max-width:440px;margin:0 auto;background:#fff;border-radius:12px">${g}<path d="M${e}Z" fill="var(--tang)" fill-opacity=".16" stroke="var(--tang)" stroke-width="2" stroke-dasharray="7 5"/><circle cx="180" cy="135" r="6" fill="var(--naeh)" stroke="#fff" stroke-width="1.5"/></svg>`;
+  $('#c74').textContent=`Vergrößerung: ${2**s}-fach. Blau ist die Fläche, grün gestrichelt die Ebene, die sie im markierten Punkt berührt.`;$('#n74').disabled=s===H.length-1;$('#w74').disabled=s===0};
+ $('#n74').addEventListener('click',()=>{if(s<H.length-1)s++;bild()});$('#w74').addEventListener('click',()=>{if(s)s--;bild()});$('#z74').addEventListener('click',()=>{s=0;bild()});bild()}
+Object.assign(FELD,{
+ '71a':{w:1,tol:0,ok:['Richtig','Ohne Luft ist die berechnete Spannung 1.'+WARUM('Der Strom fließt dann geradeaus durch den Körper. Diese Spannung dient als Vergleichswert.')],fehler:[[0,'Das ist der Radius','r = 0 bedeutet: keine Luft.','Gefragt ist die berechnete Spannung. Sie steht unter dem Regler.']],tipp:'Schieb den Regler ganz nach links und lies die berechnete Spannung ab.'},
+ '71b':{w:.45,tol:.0045,ok:['Richtig','Bei r ≈ 0,45 passt das Modell am besten zur Messung.'+WARUM('Dort berechnet das Modell 1,508. Bei 0,44 sind es nur 1,480. Genauer geht es mit dem Regler nicht.')],
+  fehler:[[.44,'Fast richtig','Bei 0,44 ergibt das Modell 1,480.','Vergleiche mit dem Wert bei 0,45. Welcher liegt näher an 1,5?','hm'],[.46,'Fast richtig','Bei 0,46 ergibt das Modell 1,537.','Vergleiche mit dem Wert bei 0,45. Welcher liegt näher an 1,5?','hm'],[1.5,'Das ist der Messwert','Gesucht ist der Radius, der zu dieser Spannung gehört.','Verschiebe den Regler, bis die berechnete Spannung möglichst nahe bei 1,5 liegt.']],tipp:'Verschiebe den Regler, bis die berechnete Spannung möglichst nahe bei 1,5 liegt. Ist sie zu klein, muss r größer werden.',t2:'Der Radius liegt zwischen 0,40 und 0,50.'},
+ '72b':{w:.453125,ok:['Richtig',M(r1v+o('≈')+n('0,4531'))+WARUM(`f(0,5) ≈ 0,1667 und f′(0,5) ≈ 3,5556. Eingesetzt: ${M(n('0,5')+o('−')+Q('0,1667','3,5556')+o('≈')+n('0,4531'))}. Die Tangenten im Bild kannst du jetzt Schritt für Schritt ansehen.`)],
+  fehler:[[.5469,'Achte auf das Vorzeichen',PLUS,'Ziehe den Bruch von 0,5 ab.'],[.0469,'Fast fertig','Der Bruch stimmt.','Ziehe ihn noch von 0,5 ab.'],[-20.8333,'Zähler und Nenner vertauscht',DREH,'Teile 0,1667 durch 3,5556.']],tipp:'Berechne f(0,5) und f′(0,5) einzeln. 0,5² ist 0,25.',t2:'f(0,5) = 1,25 : 0,75 − 1,5 ≈ 0,1667 und f′(0,5) = 2 : 0,75² ≈ 3,5556.'},
+ '72c':{w:.447,ok:['Richtig','Der Radius ist etwa 0,447.'+WARUM('Die Näherungen lauten 0,5; 0,4531; 0,4473; 0,4472. Gerundet stehen zweimal nacheinander 0,447 da. Das passt zu deinem Wert 0,45 vom Regler.')],
+  fehler:[[.45,'Noch nicht genau genug','So genau war schon der Regler.','Gefragt sind drei Nachkommastellen.','hm'],[.4472,'Fast richtig','So genau stimmt der Wert.','Gefragt sind drei Nachkommastellen. Runde noch.','hm'],[.453,'Das ist erst der erste Schritt','Der Wert ist noch nicht genau genug.','Setze 0,4531 wieder in die Vorschrift ein.'],[.4531,'Das ist erst der erste Schritt','Der Wert ist noch nicht genau genug.','Setze 0,4531 wieder in die Vorschrift ein.']],tipp:'Rechne von 0,4531 aus weiter, bis sich drei Nachkommastellen nicht mehr ändern.',t2:'Der nächste Schritt ergibt etwa 0,4473.'},
+ '72d':{w:20,tol:.1,ok:['Richtig','Die Luft nimmt etwa 20 % der Querschnittsfläche ein.'+WARUM(`Der Kreis mit Luft hat den Flächeninhalt ${M(i('π')+o('·')+sup(n('0,447'),n(2)))}, der ganze Körper ${M(i('π')+o('·')+sup(n(1),n(2)))}. Das Verhältnis ist 0,447² ≈ 0,20.`)],
+  fehler:[[45,'Das ist der Anteil am Radius','Gefragt ist der Anteil an der Fläche.','Flächen wachsen mit dem Quadrat des Radius.'],[44.7,'Das ist der Anteil am Radius','Gefragt ist der Anteil an der Fläche.','Flächen wachsen mit dem Quadrat des Radius.'],[.2,'Noch nicht in Prozent','0,2 ist der Anteil als Dezimalzahl.','Multipliziere mit 100.']],tipp:'Vergleiche die Flächeninhalte der beiden Kreise. Der ganze Körper hat den Radius 1.',t2:'Berechne 0,447² und rechne in Prozent um.'},
+ '73a':{w:1.0202020202,tol:.0051,ok:['Richtig','Die Spannung ist etwa 1,02.'+WARUM(`${M(Q('1 + 0,01','1 − 0,01')+o('=')+Q('1,01','0,99')+o('≈')+n('1,02'))}. Gegenüber einem Körper ohne Luft sind das nur 2 % mehr.`)],
+  fehler:[[1.22,'Das Quadrat fehlt','Du hast 0,1 statt 0,1² eingesetzt.','0,1² ist 0,01.'],[1.2222,'Das Quadrat fehlt','Du hast 0,1 statt 0,1² eingesetzt.','0,1² ist 0,01.'],[1.01,'Der Nenner fehlt','1,01 ist nur der Zähler.','Teile noch durch 1 − 0,01.'],[.98,'Zähler und Nenner vertauscht','Oben steht 1 + r², unten 1 − r².','Teile 1,01 durch 0,99.']],tipp:'Setze r = 0,1 in die Formel ein. 0,1² ist 0,01.'},
+ '74a':{w:1024,tol:0,ok:['Richtig','Das sind 1024 Unbekannte.'+WARUM('32 · 32 = 1024. In deinem Modell war es eine einzige: der Radius.')],fehler:[[64,'Nicht addieren','Du hast 32 + 32 gerechnet.','Jede der 32 Zeilen hat 32 Felder. Multipliziere.']],tipp:'Multipliziere die Zahl der Zeilen mit der Zahl der Felder pro Zeile.'}
+});
+Object.assign(WAHL,{
+ '71c':{r:'b',ok:['Richtig','Außen wird gemessen, das Innere ist gesucht.'+WARUM('Ins Innere kann man nicht direkt schauen, die Elektroden liegen auf der Haut. Man schließt also von der Wirkung auf die Ursache. So etwas heißt inverses Problem.')],
+  a:['Das ist die umgekehrte Richtung','So rechnet das Modell: Du gibst r vor und bekommst die Spannung.','Was weiß man in der Klinik, bevor man rechnet?'],c:['Dann bräuchte man keine Untersuchung','Die Elektroden liegen auf der Haut. Was darunter ist, sieht man nicht.','Überlege, was die Elektroden messen und was man wissen möchte.']},
+ '72a':{r:'c',ok:['Richtig','f ist die berechnete Spannung minus die gemessene.'+WARUM('Passt das Modell zur Messung, sind beide Spannungen gleich und ihre Differenz ist null. Das ist dasselbe Vorgehen wie bei den Schnittstellen in Station 6.')],
+  a:['Achte auf das Vorzeichen','Die Summe zweier positiver Spannungen wird nie null.','Beide Spannungen sollen gleich sein. Welche Rechnung ergibt dann null?'],b:['Kein Produkt','Dieses Produkt ist nie null, denn beide Faktoren sind positiv.','Beide Spannungen sollen gleich sein. Welche Rechnung ergibt dann null?']},
+ '73b':{r:'b',ok:['Richtig','Der Radius liegt irgendwo zwischen 0 und etwa 0,1.'+WARUM('Zu 1,00 gehört r = 0, zu 1,02 gehört r ≈ 0,1. Alles dazwischen passt zur Messung, auch „keine Luft“. Im Bild siehst du es jetzt: Der Bereich möglicher Radien ist viel breiter als beim Messwert 1,50.')],
+  a:['Der Bereich ist größer','Rechne nach, welche Radien zu den Grenzen gehören.','Zu 1,02 gehört r ≈ 0,1, das hast du in a berechnet. Und zu 1,00?'],c:['Der Messwert ist nicht genau','Die wahre Spannung kann jeder Wert zwischen 1,00 und 1,02 sein.','Zu 1,02 gehört r ≈ 0,1. Und zu 1,00?']},
+ '73c':{r:'a',ok:['Richtig','Die vielen Stellen täuschen eine Genauigkeit vor, die es nicht gibt.'+WARUM('Das Verfahren löst die Gleichung sehr genau. Der Messwert darin ist aber ungenau. Schon die erste Nachkommastelle des Radius ist nicht sicher.')],
+  b:['Das kann keine Rechnung','Das Verfahren kennt nur den Messwert, nicht den wahren Wert.','Wie genau ist der Radius nach Aufgabe b überhaupt bekannt?'],c:['Das zeigen sie nicht','Das Verfahren liefert auch zu einem falschen Messwert viele Nachkommastellen.','Wie genau ist der Radius nach Aufgabe b überhaupt bekannt?']},
+ '74b':{r:'b',ok:['Richtig','Aus der Nähe sieht die Fläche wie eine Ebene aus.'+WARUM('Die Krümmung fällt umso weniger auf, je näher man herangeht. Genauso war es in Station 3 bei Graph und Tangente. Die Ebene heißt Tangentialebene.')],
+  a:['Schau genauer hin','Eine Kugel ist gekrümmt. Was passiert mit der Krümmung, wenn du näher herangehst?','Drück mehrmals auf „Näher heran“.'],c:['Fast der richtige Gedanke','Bei einer Kurve stimmt das: Sie sieht aus der Nähe wie eine Gerade aus. Hier ist es aber eine Fläche.','Vergleiche die blaue Fläche mit der grünen.']},
+ '74c':{r:'a',ok:['Richtig','Alle Unterschiede zwischen Rechnung und Messung sollen null sein.'+WARUM('In Schritt 2 war f die berechnete Spannung minus die gemessene. Bei der EIT gibt es viele Messwerte, also viele solcher Gleichungen gleichzeitig.')],
+  b:['Die Messwerte stehen fest','Gemessene Spannungen kann man nicht auf null bringen.','Was war in Schritt 2 dieser Station null: die Spannung oder ein Unterschied?'],c:['Dann gäbe es nichts zu sehen','Gerade die Unterschiede zwischen Luft und Gewebe machen das Bild aus.','Was war in Schritt 2 dieser Station null?']},
+ '75a':{r:'b',ok:['Richtig','Nahe genug an der Nullstelle klappt es, sicher ist es sonst nicht.'+WARUM('In Station 5 hat der Startwert 0,95 zu −1,8794 geführt, obwohl die beiden anderen Nullstellen viel näher lagen.')],
+  a:['Denk an die Landkarte','Es gibt Startwerte, von denen aus das Verfahren weit wegspringt.','Wo bist du in Station 5 vom Startwert 0,95 aus gelandet?'],c:['Zu streng','Mit gut gewählten Startwerten hast du oft die nächste Nullstelle gefunden.','Wovon hängt es ab, ob das klappt? Denk an den Startwert 0,95 in Station 5.']}
 });
 
 /* ---------- In eigenen Worten ---------- */
