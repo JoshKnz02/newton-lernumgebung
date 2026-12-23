@@ -614,7 +614,7 @@ const S=[
  fund:`Die Tangente schneidet die x-Achse bei ${M(x1+o('=')+n('1,75'))}. Diese Stelle liegt näher an der Nullstelle des Graphen als der Startwert.`,
  next:'Eine Tangente hat geholfen. Jetzt prüfst du, ob eine zweite noch näher heranführt.',btn:'Weiter: zweite Tangente legen'},
 {titel:'Lege die zweite Tangente an',
- auftrag:`Wir machen bei ${M(x1+o('=')+n('1,75'))} weiter. Drehe die Gerade um ${P1}, bis sie dort genauso steil ist wie der Graph.`,
+ auftrag:`Wir machen mit ${KUB} bei ${M(x1+o('=')+n('1,75'))} weiter. Drehe die Gerade um ${P1}, bis sie dort genauso steil ist wie der Graph.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p2"></div><div class="steuer">
    <div class="feld"><label for="v2">Steigung der Geraden</label><div class="zeile"><input type="range" id="v2r" min="1" max="20" step="0.1" value="3" aria-label="Steigung verändern"><input type="text" id="v2" inputmode="decimal" value="3" style="width:86px"></div></div>
    <p class="werte" id="w2"></p><button class="btn pri" id="c2">Gerade prüfen</button></div></div><div class="fb" id="fb2" role="status" hidden></div></div>`,
@@ -680,7 +680,6 @@ const S=[
 /* ---------- Station 4: Rechnen ---------- */
 const SCHRITTE4=['Zweiter Schritt','Weiterrechnen','Genau genug?','Stellen zählen','Merken','Üben','Wettrennen','Wurzeln','Ohne Ableitung'];
 const NN=(neu,alt)=>xs(n(neu))+o('=')+xs(n(alt))+o('−')+fr(f_(xs(n(alt))),fs_(xs(n(alt))));
-const ANS=i('ANS'), ANSF=ANS+o('−')+fr(sup(ANS,n(3))+o('+')+ANS+o('−')+n(5),n(3)+o('·')+sup(ANS,n(2))+o('+')+n(1));
 const HER=o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('+')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`;
 const fh=(id,label,vor='')=>`<div class="feld"><label for="f${id}">${label}</label><div class="zeile">${vor?`<span>${vor}</span>`:''}<input type="text" id="f${id}" inputmode="decimal"><button class="btn" data-f="${id}">Prüfen</button></div><div class="fb" id="fb${id}" role="status" hidden></div></div>`;
 const wh=(id,frage,opts,btn='Antwort prüfen')=>`<fieldset id="w${id}"><legend>${frage}</legend>${opts.map((t,q)=>`<label class="opt"><input type="radio" name="w${id}" value="${'abc'[q]}"><span>${t}</span></label>`).join('')}<button class="btn pri" data-w="${id}" style="margin-top:6px">${btn}</button><div class="fb" id="fb${id}" role="status" hidden></div></fieldset>`;
@@ -698,23 +697,22 @@ const S4=[
  fund:`Jeder Schritt läuft gleich ab: Funktionswert, Ableitung, einsetzen. Aus 1,75 wird ${M(x2+o('≈')+n('1,5429'))}.`,
  next:'Rechne nun ohne vorgegebene Zwischenschritte weiter.',btn:'Weiter: Weiterrechnen'},
 {titel:'Rechne selbst weiter',
- auftrag:`Mit ${M(x2+o('≈')+n('1,5429'))} geht es weiter. Berechne ${M(xs(n(3)))} und ${M(xs(n(4)))} auf vier Nachkommastellen.`,
+ auftrag:`Für ${KUB} geht es mit ${M(x2+o('≈')+n('1,5429'))} weiter. Berechne ${M(xs(n(3)))} und ${M(xs(n(4)))} auf vier Nachkommastellen.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>${M(f_(xn))}</th><th>${M(fs_(xn))}</th><th>${M(xn1)}</th></tr></thead><tbody id="t42"></tbody></table></div><div class="steuer">
    ${fh('42a',`a) Dritter Schritt: ${M(xs(n(3)))}`)}
-   <div class="feld"><h3>Schneller mit der ANS-Taste</h3><p>ANS steht für das letzte Ergebnis. Gib den Startwert 1 ein und drücke „=“. Tippe dann einmal</p><span class="fblock">${M(ANSF)}</span><p>Jedes weitere „=“ liefert die nächste Näherung.</p></div>
    ${fh('42b',`b) Vierter Schritt: ${M(xs(n(4)))}`)}</div></div></div>`,
  hilfe:['Was hat sich vom ersten zum zweiten Schritt geändert, und was ist gleich geblieben?',
   `Setze ${M(x2)} überall dort ein, wo vorher ${M(x1)} stand: ${M(NN(3,2))}.`,
   `f(1,5429) ≈ 0,2158 und f′(1,5429) ≈ 8,1416. Damit bekommst du ${M(xs(n(3)))}. Mit diesem Wert machst du für ${M(xs(n(4)))} dasselbe.`,
-  `<p>Dritter Schritt:</p><span class="fblock">${M(xs(n(3))+o('≈')+n('1,5429')+o('−')+Q('0,2158','8,1416')+o('≈')+n('1,5164'))}</span><p>Vierter Schritt:</p><span class="fblock">${M(xs(n(4))+o('≈')+n('1,5164')+o('−')+Q('0,0033','7,8984')+o('≈')+n('1,5160'))}</span><p>Runde nur das, was du aufschreibst. Im Taschenrechner rechnest du am besten mit allen Stellen weiter, zum Beispiel mit der ANS-Taste. Dort steht für f(x₂) dann 0,2162 statt 0,2158. Auf das Ergebnis wirkt sich das hier nicht aus.</p>`],
+  `<p>Dritter Schritt:</p><span class="fblock">${M(xs(n(3))+o('≈')+n('1,5429')+o('−')+Q('0,2158','8,1416')+o('≈')+n('1,5164'))}</span><p>Vierter Schritt:</p><span class="fblock">${M(xs(n(4))+o('≈')+n('1,5164')+o('−')+Q('0,0033','7,8984')+o('≈')+n('1,5160'))}</span><p>Runde nur das, was du aufschreibst. Rechnet man mit allen Stellen weiter, erhält man für f(x₂) 0,2162 statt 0,2158. Auf das Ergebnis wirkt sich das hier nicht aus.</p>`],
  mini:[`Für denselben Graphen und den Startwert 2 ist ${M(x1+o('≈')+n('1,6154'))}. Berechne ${M(x2)} auf vier Nachkommastellen.`,1.5212930501,`f(1,6154) ≈ 0,8308 und f′(1,6154) ≈ 8,8286. Also ${M(x2+o('≈')+n('1,6154')+o('−')+Q('0,8308','8,8286')+o('≈')+n('1,5213'))}.`,null,'Setze 1,6154 in f(x) = x³ + x − 5 und in f′(x) = 3x² + 1 ein. Dividiere und ziehe das Ergebnis von 1,6154 ab.'],
  fund:`Die Näherungen lauten 1; 1,75; 1,5429; 1,5164; 1,5160. Die Vorschrift bleibt in jedem Schritt gleich.`,
  next:'Du könntest immer weiterrechnen. Überlege, wann du aufhören darfst.',btn:'Weiter: Genau genug?'},
 {titel:'Wann ist es genau genug?',
- auftrag:'Die Nullstelle soll auf drei Nachkommastellen genau angegeben werden. Entscheide, wann du aufhörst, und sichere dein Ergebnis mit einer Probe ab.',
+ auftrag:`Die Nullstelle von ${KUB} soll auf drei Nachkommastellen genau angegeben werden. Entscheide, wann du aufhörst, und sichere dein Ergebnis mit einer Probe ab.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)} auf sechs Stellen</th></tr></thead><tbody>${['1','1,75','1,542945','1,516391','1,515980','1,515980'].map((v,q)=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')}</tbody></table></div></div>
    <div>${wh('43a','a) Du rechnest Schritt für Schritt und kennst immer nur die bisherigen Werte. Bei welcher Näherung kannst du zum ersten Mal aufhören?',[`bei ${M(x2)}`,`bei ${M(xs(n(3)))}`,`bei ${M(xs(n(4)))}`]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
-   <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Probe mit dem Vorzeichen</h3><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Berechne f an diesen beiden Grenzen auf vier Nachkommastellen.</p>
+   <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Probe mit dem Vorzeichen</h3><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Setze diese beiden Grenzen in ${KUB} ein und runde auf vier Nachkommastellen.</p>
    <div class="ws2"><div class="plot" id="p43"></div><div class="steuer">${fh('43b',`b) ${M(f_(n('1,5155')))}`)}${fh('43c',`c) ${M(f_(n('1,5165')))}`)}</div></div>
    <div id="w43d" hidden>${wh('43d','d) Was folgt aus den beiden Ergebnissen?',['Die Nullstelle ist genau 1,516.','Die Nullstelle liegt zwischen 1,5155 und 1,5165.','Es lässt sich nichts sagen, man muss weiterrechnen.'])}</div></div></div>`,
  hilfe:['Runde die Näherungen der Reihe nach auf drei Nachkommastellen. Was fällt dir auf?',
@@ -748,7 +746,7 @@ const S4=[
  fund:'Du weißt, wann man aufhört, wie man das Ergebnis absichert und warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt.',
  next:'Führe das ganze Verfahren an zwei neuen Gleichungen selbst durch.',btn:'Weiter: Üben'},
 {titel:'Jetzt das ganze Verfahren',
- auftrag:'Bestimme die Lösungen mit dem Newton-Verfahren auf drei Nachkommastellen genau. Rechne so viele Schritte, wie du brauchst. Die ANS-Taste spart Arbeit.',
+ auftrag:'Bestimme die Lösungen mit dem Newton-Verfahren auf drei Nachkommastellen genau. Rechne so viele Schritte, wie du brauchst. Eine Tabelle wie in Schritt 2 hilft dir, den Überblick zu behalten.',
  html:`<div class="karte erk ws"><div class="aufg"><h2 class="ah">Aufgabe a</h2><p style="margin-bottom:12px">${M(F46a+o('=')+n(0))} mit dem Startwert ${M(x0+o('=')+n(1))}</p>${fh('46a','Lösung, auf drei Nachkommastellen','x ≈')}</div>
   <div class="aufg"><h2 class="ah">Aufgabe b</h2><p style="margin-bottom:12px">${M(p3+o('=')+n(7)+o('−')+X)} mit dem Startwert ${M(x0+o('=')+n(2))}</p>${fh('46b','Lösung, auf drei Nachkommastellen','x ≈')}</div>
   <div class="aufg"><h2 class="ah">Aufgabe c</h2>${wh('46c','Du willst das Ergebnis x ≈ 1,365 aus Aufgabe a mit einer Probe sichern. An welchen beiden Stellen prüfst du das Vorzeichen?',['bei 1,364 und 1,366','bei 1,3645 und 1,3655','bei 1,365 und 1,366'])}</div></div>`,
@@ -1263,7 +1261,7 @@ Suche($('#su21'),{s:4}).addEventListener('geschafft',()=>fertig(21));
  const set=v=>{m=Math.max(1,Math.min(20,Math.round(v*100)/100));$('#v2').value=de(m,2);$('#v2r').value=m;$('#w2').textContent=`Die Gerade schneidet die x-Achse bei ${de(a-y/m,3)}.`;p.render()};
  $('#v2r').addEventListener('input',e=>set(+e.target.value));$('#v2').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});set(3);
  $('#c2').addEventListener('click',()=>{const v=zahl($('#v2').value),fb=$('#fb2');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
-  if(Math.abs(m-10.1875)<=.9){FB(fb,'ok','Passt','Deine Gerade ist in P₁ fast genau so steil wie der Graph. Sie ist jetzt auf den genauen Wert eingestellt.'+WARUM(`Die Tangente geht durch P₁ und hat dort dieselbe Steigung wie der Graph. Darauf kommt es an, nicht darauf, dass sie den Graphen nur berührt: Manche Tangenten durchqueren ihn. Genau berechnet: ${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+sup(n('1,75'),n(2))+o('+')+n(1)+o('≈')+n('10,19'))}. Die Tangente schneidet die x-Achse dann bei ${M(n('1,75')+o('−')+Q('2,1094','10,1875')+o('≈')+n('1,543'))}.`));set(10.19);fertig(32)}
+  if(Math.abs(m-10.1875)<=.9){FB(fb,'ok','Passt','Deine Gerade ist in P₁ fast genau so steil wie der Graph. Sie ist jetzt auf den genauen Wert eingestellt.'+WARUM(`Die Tangente geht durch P₁ und hat dort dieselbe Steigung wie der Graph. P₁ heißt deshalb Berührpunkt. Genau berechnet: ${M(fs_(n('1,75'))+o('=')+n(3)+o('·')+sup(n('1,75'),n(2))+o('+')+n(1)+o('≈')+n('10,19'))}. Die Tangente schneidet die x-Achse dann bei ${M(n('1,75')+o('−')+Q('2,1094','10,1875')+o('≈')+n('1,543'))}.`));set(10.19);fertig(32)}
   else falsch(32,fb,m<10?'Noch zu flach':'Zu steil',(m<10?'Der Graph ist in P₁ steiler als deine Gerade.':'Deine Gerade ist in P₁ steiler als der Graph.')+TIPP(`${m<10?'Erhöhe':'Verringere'} die Steigung und vergleiche ganz nah bei P₁.`),'Die genaue Steigung liefert die Ableitung f′(x) = 3x² + 1 an der Stelle 1,75.')});
 }
 /* Schritt 3 */
@@ -1323,7 +1321,7 @@ const FELD={
   tipp:`Berechne zuerst f(1,5429) und f′(1,5429) einzeln. Setze sie in ${M(NN(3,2))} ein.`,t2:'f(1,5429) ≈ 0,2158 und f′(1,5429) ≈ 8,1416.'},
  '42b':{w:1.515980325,ok:['Richtig',M(xs(n(4))+o('≈')+n('1,5160'))+WARUM(`f(1,5164) ≈ 0,0033 und f′(1,5164) ≈ 7,8984. Eingesetzt: ${M(n('1,5164')+o('−')+Q('0,0033','7,8984')+o('≈')+n('1,5160'))}. Der Funktionswert ist fast 0, deshalb ändert sich die Näherung kaum noch.`)],
   fehler:[[1.5164,'Das ist noch der dritte Schritt',`Der Wert gehört zu ${M(xs(n(3)))}.`,'Rechne von 1,5164 aus noch einen Schritt weiter.'],[1.5168,'Achte auf das Vorzeichen',PLUS,'Ziehe den Bruch von 1,5164 ab.']],
-  tipp:`Setze dein Ergebnis ${M(xs(n(3)))} wieder in die Vorschrift ein, oder drücke mit der ANS-Taste noch einmal „=“.`,t2:'Mit ANS: Startwert 1 eingeben und „=“, dann die Formel eintippen und viermal „=“ drücken. Prüfe die Klammern um Zähler und Nenner.'},
+  tipp:`Setze dein Ergebnis ${M(xs(n(3)))} wieder in die Vorschrift ein. Berechne zuerst den Funktionswert und die Ableitung an dieser Stelle einzeln.`,t2:'f(1,5164) ≈ 0,0033 und f′(1,5164) ≈ 7,8984.'},
  '43b':{w:-.003790151,ok:['Richtig',M(f_(n('1,5155'))+o('≈')+n('−0,0038'))+WARUM('Der Wert ist negativ. An der unteren Grenze liegt der Graph also noch unter der x-Achse.')],fehler:[[.0038,'Achte auf das Vorzeichen','Der Betrag stimmt.','Ist 1,5155³ + 1,5155 größer oder kleiner als 5?']],
   tipp:'Setze 1,5155 in f(x) = x³ + x − 5 ein. Runde erst am Schluss, denn das Ergebnis liegt sehr nahe bei 0.',t2:'1,5155³ ≈ 3,48071. Addiere 1,5155 und ziehe 5 ab.'},
  '43c':{w:.004104617,ok:['Richtig',M(f_(n('1,5165'))+o('≈')+n('0,0041'))+WARUM('Der Wert ist positiv. An der oberen Grenze liegt der Graph schon über der x-Achse.')],fehler:[[-.0041,'Achte auf das Vorzeichen','Der Betrag stimmt.','Ist 1,5165³ + 1,5165 größer oder kleiner als 5?']],
@@ -1453,7 +1451,7 @@ const zielA=x=>{for(let q=0;q<300;q++){const m=DF.d(x);if(Math.abs(m)<1e-12)retu
 const nahA=x=>DF.nst.map((r,q)=>[Math.abs(r-x),q]).sort((a,b)=>a[0]-b[0])[0][1];
 {let s=.5,voll=false,lupe=false;const P=new Map(),root=$('#k54');
  root.innerHTML=`<div class="ws2"><div class="plot"></div><div class="steuer"><div class="feld"><label for="k54s">Startwert (−2,5 bis 2,5)</label><div class="zeile"><input type="text" id="k54s" inputmode="decimal" value="0,5" style="width:100px"><button class="btn pri" id="k54t">Testen</button></div></div><p class="werte" style="color:var(--text2)">Du kannst auch in die Zeichnung tippen.</p><p id="k54i" role="status" style="min-height:54px">Noch kein Startwert getestet.</p>
-  <div class="zeile"><button class="btn" id="k54z">20 auf einmal</button><button class="btn" id="k54l" aria-pressed="false">Ausschnitt 0,8 bis 1</button><button class="btn" id="k54v" disabled title="Teste zuerst fünf Startwerte.">Ganze Karte</button></div></div></div>`;
+  <div class="zeile"><button class="btn" id="k54z">20 auf einmal</button><button class="btn" id="k54l" aria-pressed="false">Ausschnitt 0,8 bis 1</button><button class="btn" id="k54v" disabled title="Teste zuerst fünf Startwerte.">Ganze Karte</button><button class="btn" id="k54n">Zurücksetzen</button></div></div></div>`;
  const GV=[-2.6,2.6,-6.6,4.6],LV=[.795,1.005,-1.6,.7];
  const p=new Plot($('.plot',root),GV,p=>{const y=p.h-38,bh=26;let t=`<defs><pattern id="k54B" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${ZF[1]}"/><rect width="2" height="7" fill="#fff" opacity=".55"/></pattern><pattern id="k54C" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="${ZF[2]}"/><circle cx="3.5" cy="3.5" r="1.3" fill="#fff" opacity=".7"/></pattern></defs>`;
   const fl=['var(--A)','url(#k54B)','url(#k54C)'];fl[0]=ZF[0];
@@ -1470,6 +1468,7 @@ const nahA=x=>DF.nst.map((r,q)=>[Math.abs(r-x),q]).sort((a,b)=>a[0]-b[0])[0][1];
  $('#k54z').addEventListener('click',()=>{const a=lupe?.8:-2.45,b=lupe?.999:2.45;for(let q=0;q<20;q++){const x=Math.round((a+(b-a)*(q+.5)/20)*1e3)/1e3;P.set(x,zielA(x))}p.render();info(`20 Startwerte zwischen ${de(lupe?.8:-2.5)} und ${de(lupe?1:2.5)} sind eingetragen.`)});
  $('#k54l').addEventListener('click',e=>{lupe=!lupe;p.view=lupe?LV:GV;e.target.textContent=lupe?'Ganzer Bereich':'Ausschnitt 0,8 bis 1';e.target.setAttribute('aria-pressed',lupe);if(lupe&&(s<.8||s>1))set(.9);p.render()});
  $('#k54v').addEventListener('click',e=>{voll=!voll;e.target.textContent=voll?'Nur getestete zeigen':'Ganze Karte';p.render()});
+ $('#k54n').addEventListener('click',()=>{P.clear();voll=lupe=false;p.view=GV;const l=$('#k54l'),v=$('#k54v');l.textContent='Ausschnitt 0,8 bis 1';l.setAttribute('aria-pressed',false);v.textContent='Ganze Karte';v.disabled=true;v.title='Teste zuerst fünf Startwerte.';$('#k54i').textContent='Noch kein Startwert getestet.';set(.5)});
 }
 Object.assign(FELD,{
  '51a':{w:0,tol:0,ok:['Richtig',M(fs_(n(1))+o('=')+n(0))+WARUM('f′(x) = 3x² − 3, also ist f′(1) = 3 − 3 = 0. Bei x = 1 hat der Graph einen Tiefpunkt, die Tangente ist dort waagerecht.')],

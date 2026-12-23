@@ -97,7 +97,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **Beispiel mit abnehmender Hilfe:** erster Schritt vorgerechnet, zweiter mit Lücken, dritter selbst.
 - Kontrollwerte: 1 → 1,75 → 1,5429 → 1,5164 → 1,5160 (von Hand gut beginnbar, da f(1) = −3 und f′(1) = 4).
 - **Abbruch:** Wann ist es genau genug? Kleine Änderung und Probe durch Einsetzen oder Vorzeichenwechsel.
-- **Werkzeug:** Vorgehen mit der ANS-Taste des Taschenrechners.
+- **Werkzeug:** Rechnen Schritt für Schritt mit Tabelle. Keine Anleitung für bestimmte Tasten, weil die Schülerinnen und Schüler mit dem TI-30X Plus arbeiten.
 - **Warum landet man bei einer Nullstelle?** Ändert sich xₙ nicht mehr, ist xₙ₊₁ = xₙ, also f(xₙ)/f′(xₙ) = 0 und damit f(xₙ) = 0 (Walz, S. 35). Als kurze Begründungsaufgabe.
 - **Richtige Stellen zählen:** In der Tabelle die schon richtigen Nachkommastellen markieren. Nahe der Nullstelle verdoppelt sich ihre Zahl ungefähr pro Schritt (Neher, S. 33).
 - **V – Wettrennen:** Newton gegen Intervallhalbierung an derselben Funktion. Newton liegt ab x₀ = 1 nach 4 Schritten weniger als 0,0000001 daneben. Die Halbierung auf [1; 2] kann diese Genauigkeit erst nach 23 Schritten garantieren.
@@ -109,7 +109,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | Schritt | Inhalt | Beispiel |
 |---|---|---|
 | 1 Zweiter Schritt | f(1,75), f′(1,75) und x₂ in drei Feldern | x³ + x − 5, x₂ ≈ 1,5429 |
-| 2 Weiterrechnen | x₃ und x₄ ohne vorgegebene Zwischenschritte, ANS-Taste | 1,5164 und 1,5160 |
+| 2 Weiterrechnen | x₃ und x₄ ohne vorgegebene Zwischenschritte | 1,5164 und 1,5160 |
 | 3 Genau genug? | Abbruch bei drei Nachkommastellen, danach Vorzeichenprobe an den Rundungsgrenzen | f(1,5155) ≈ −0,0038, f(1,5165) ≈ 0,0041 |
 | 4 Stellen zählen | richtige Nachkommastellen vergleichen, nächste vorhersagen | 0, 1, 2, 6, 14 |
 | 5 Merken | Merkkasten Abbruch und Probe; warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt | xₙ₊₁ = xₙ |
