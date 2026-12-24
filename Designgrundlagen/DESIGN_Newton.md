@@ -1,6 +1,8 @@
 # Design-Ergänzung: Lernumgebung Newton-Verfahren
 
-Version 0.2 · 21.12.2026 · ergänzt DESIGN.md 1.2
+Version 0.3 · 24.12.2026 · ergänzt DESIGN.md 1.2
+
+Änderungen in 0.3 nach dem Vergleich mit anderen Lernseiten: feste Rollen für alle Kästen (§7a), Hinweise grau statt bernstein, neue Farben der Startwert-Landkarte (§7.4), dunklere Formelfarben im Text (§7.1).
 
 Änderungen in 0.2 nach dem ersten Prototyp: automatisches Zoomen im Newton-Film (§7.3), Regelaufschrieb als eigene Seite (§4.1), Startseite mit Motivation und ohne Zeitangaben (§10).
 
@@ -10,7 +12,8 @@ Es gilt DESIGN.md 1.2. Wo diese Ergänzung etwas anderes festlegt, hat sie Vorra
 
 | Bereich | Entscheidung |
 |---|---|
-| Grundfarben, Schrift, Abstände, Buttons, Kartentypen | bleibt |
+| Grundfarben, Schrift, Buttons | bleibt |
+| Kästen und ihre Abstände | **festgelegt:** jede Rolle hat genau ein Aussehen (§7a) |
 | Rückmeldungen, Barrierefreiheit, Ansprache („du“) | bleibt |
 | Navigation | **neu:** Lernweg statt Kapitelliste (§3) |
 | Nachschlagen | **neu:** Merkheft, das sich über die Seite legt, und ausführlicher Regelaufschrieb (§4) |
@@ -97,7 +100,7 @@ Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Lesen der Erklä
 
 ## 6. Hilfen
 
-- Eine Leiste direkt unter der Aufgabe: „1 Denkanstoß · 2 Ansatz · 3 Teilschritt · Erklärung“.
+- Eine Leiste direkt unter der Aufgabe: „1 Denkanstoß · 2 Ansatz · 3 Teilschritt · 4 Erklärung“. Die geöffnete Hilfe trägt ihre Stufe im Titel, zum Beispiel „Hilfe 2: Ansatz“.
 - Geöffnete Hilfen bleiben untereinander stehen, damit der Gedankengang lesbar bleibt.
 - Neutrale Gestaltung ohne Warnfarbe. Hilfe nutzen ist normal.
 - Nach zwei erfolglosen Versuchen nennt die Rückmeldung die nächste Hilfe und hebt sie mit einer Kontur hervor.
@@ -120,7 +123,7 @@ Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Lesen der Erklä
 | gesuchte Nullstelle | Dunkel `#172033` | Raute, erst nach der Entdeckung sichtbar |
 | frühere Näherungen | Grau `#64748B` | kleiner, mit x₀, x₁ beschriftet |
 
-Dieselben Farben gelten in Formel, Tabelle und Text: f(xₙ) indigo, f′(xₙ) petrol, xₙ orange. Kontrast auf Weiß mindestens 5,0 : 1, auf der Erkunden-Tönung mindestens 4,5 : 1 (für Graph, Tangente und Näherung berechnet).
+Dieselben Farben gelten in Formel, Tabelle und Text: f(xₙ) indigo, f′(xₙ) petrol, xₙ orange. Formeln im Text nutzen die dunkleren Töne Petrol `#066A62` und Orange `#974607`, damit sie auch auf dem Auftragskasten mindestens 5,5 : 1 erreichen. In Rückmeldungen sind Formeln einfarbig dunkel, damit kein Orange auf Rot steht. Kontrast auf Weiß mindestens 5,0 : 1, auf der Erkunden-Tönung mindestens 4,5 : 1 (für Graph, Tangente und Näherung berechnet).
 
 ### 7.2 Verknüpfte Darstellungen
 
@@ -137,7 +140,31 @@ Nach zwei bis drei Schritten liegen die Punkte optisch aufeinander. Der Newton-F
 
 ### 7.4 Startwert-Landkarte
 
-Ein Farbband unter der x-Achse zeigt, zu welcher Nullstelle ein Startwert führt: A Blau `#2F5DB3`, B Magenta `#B0307A`, C Braun `#8A5A2B`, zusätzlich mit Buchstabe und Muster. Weil Blau dem Indigo ähnelt, ist der Graph in dieser Ansicht dunkel statt indigo.
+Ein Farbband unter der x-Achse zeigt, zu welcher Nullstelle ein Startwert führt: A Hellblau `#4280D7`, B Magenta `#A32966`, C Ocker `#A08A1C`, B und C zusätzlich mit Muster, alle mit dunklem Buchstaben. Die drei Farben unterscheiden sich auch in der Helligkeit und bleiben bei Rot-, Grün- und Blauschwäche unterscheidbar (kleinster berechneter Farbabstand ΔE 24,6, vorher 10,5). Der Graph ist hier dunkel statt indigo. Der gewählte Startwert ist ein dunkler Ring statt eines orangen Punkts, damit kein Orange neben Ocker steht.
+
+In allen anderen Bildern sind Nullstellen dunkle Rauten, bei mehreren zusätzlich mit Buchstabe.
+
+## 7a. Kästen
+
+Jede Rolle hat genau ein Aussehen, auf jeder Seite, im Merkheft und im Regelaufschrieb. Farbe ist nie das einzige Merkmal: Überschrift, Symbol oder Balken kommen immer dazu.
+
+| Rolle | Aussehen | Klasse |
+|---|---|---|
+| Dein Auftrag | hellblau `#EEF0FF`, blauer Rahmen, Stift-Symbol, Wort „Dein Auftrag:“ | `.tu` |
+| Merke | weiß, dunkler Balken links (6 px), Überschrift „Merke“ oder „Merke: Thema“ | `.merke` |
+| Arbeitsfläche | hellgrau `#F1F4FA`, Überschrift „Erkunden“ oder „Üben“ (im Selbsttest „Aufgabe 1 von 7“) | `.karte.erk` |
+| Information | weiß, dünner grauer Rahmen, Überschrift | `.karte` |
+| Hilfe | weiß, Titel mit Stufe („Hilfe 1: Denkanstoß“) | `.hl` |
+| Richtig | grün, Kreis mit ✓ | `.fb.ok` |
+| Noch nicht | rot, Kreis mit ✕ | `.fb.no` |
+| Fast richtig, Eingabe fehlt | grau `#E6EAF2`, dunkler Rahmen, Kreis mit ! | `.fb.hm` |
+| Vorhersage | grau ohne Symbol, heller Rahmen | `.fb.in` |
+| Das hast du herausgefunden | weiß, dunkler Rahmen, dunkler Kreis mit ✓ | `.fertigk` |
+
+- Hellblau ist dem Auftrag vorbehalten. Zusätzlich markiert es nur den aktuellen Schritt im Lernweg und die aktuelle Tabellenzeile. Ausgewählte Antworten und geöffnete Hilfen haben einen kräftigen blauen Rahmen.
+- Kein Bernstein und kein Gelb: Orange gehört der Näherung xₙ. Das weicht bewusst von DESIGN.md 1.2 ab.
+- **Maße:** Radius 12 px, Innenabstand 24 px (Auftrag und Hilfe oben und unten 20 px, unter 768 px Breite überall 16 px), Abstand zwischen Kästen 24 px. Rückmeldungen und Merkkästen innerhalb anderer Kästen sind innen etwas enger.
+- Alle Kästen einer Stationsseite sind gleich breit. Nur die Textzeilen in Auftrag und Hilfe bleiben bei höchstens 720 px.
 
 ## 8. Bewegtbild: Newton-Film statt fertiger Videos
 
@@ -213,4 +240,5 @@ Der Vorwissen-Check ist der erste Schritt nach „Beginnen“.
 - [ ] Der Kernweg ist allein über den Hauptbutton vollständig durchlaufbar.
 - [ ] Jede Entdeckungsaufgabe hat vier Hilfestufen und einen Sicherungspunkt.
 - [ ] Der Newton-Film ist per Tastatur und mit reduzierter Bewegung nutzbar.
+- [ ] Jeder Kasten entspricht genau einer Rolle aus §7a und ist auch im Schwarz-Weiß-Druck erkennbar.
 - [ ] Mindestens zwei Personen ohne Vorerfahrung bearbeiten eine Station ohne Bedienfragen.

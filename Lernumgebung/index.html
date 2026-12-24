@@ -9,8 +9,8 @@
   color-scheme:light;
   --bg:#F7F8FC;--surface:#fff;--subtle:#F1F4FA;--text:#172033;--text2:#526078;--border:#DCE2ED;--control:#768299;
   --primary:#4255C7;--primary-h:#3445AA;--primary-soft:#EEF0FF;
-  --ok:#166B49;--ok-soft:#EAF7EF;--warn:#855300;--warn-soft:#FFF4DC;--err:#B42338;--err-soft:#FFF0F1;
-  --f:#4255C7;--tang:#087C73;--naeh:#B45309;--grid:#E2E7EF;--axis:#64748B;
+  --ok:#166B49;--ok-soft:#EAF7EF;--hin:#3D4A63;--hin-soft:#E6EAF2;--err:#B42338;--err-soft:#FFF0F1;
+  --f:#4255C7;--tang:#087C73;--naeh:#B45309;--tang-t:#066A62;--naeh-t:#974607;--grid:#E2E7EF;--axis:#64748B;
   --erk-bg:#F1F4FA;--erk-b:#C9D2E3;--erk-h:#3D4A63;--merke:#1E2A44;
   --font:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
@@ -25,8 +25,9 @@ h3{font-size:18px;line-height:26px;font-weight:600}
 h1:focus{outline:none}
 math{font-size:1.08em}
 sub{line-height:0}
-math .cf{color:var(--f)} math .ct{color:var(--tang)} math .cx{color:var(--naeh)}
-.cf{color:var(--f)} .ct{color:var(--tang)} .cx{color:var(--naeh)}
+/* Farbiger Text in Formeln nutzt die dunkleren Töne, Linien und Punkte im Graphen die normalen */
+.cf{color:var(--f)} .ct{color:var(--tang-t)} .cx{color:var(--naeh-t)} .leg .cx{color:var(--naeh)}
+.fb .cf,.fb .ct,.fb .cx{color:inherit}
 .steuer>*,.steuer .feld,.karte fieldset{min-width:0;max-width:100%}
 .fblock{display:block;margin:12px 0;overflow-x:auto;overflow-y:hidden;padding:4px 0}
 .fblock math{font-size:1.25em}
@@ -95,8 +96,12 @@ main{padding:32px 32px 72px;min-width:0}
 .page.lese{max-width:1040px}.page.lese>*{max-width:760px}
 .pos{font-size:15px;line-height:20px;color:var(--text2);margin-bottom:6px}
 .auftrag{font-size:18px;line-height:28px;margin:12px 0 24px;max-width:720px}
-.karte{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
-.erk{background:var(--erk-bg);border-color:var(--erk-b)}
+/* Kästen: jede Rolle hat genau ein Aussehen (DESIGN_Newton.md, Abschnitt 7a)
+   .tu Auftrag · .merke Merke · .karte.erk Arbeitsfläche · .karte Information · .hl Hilfe · .fb Rückmeldung · .fertigk Ergebnis */
+.karte{background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:24px}
+.erk{background:var(--erk-bg)}
+.kopf{font-size:14px;line-height:20px;font-weight:600;color:var(--erk-h);margin-bottom:12px}
+.karte+.karte,.merke+.karte,.zwei+.karte{margin-top:24px}
 .ws{container-type:inline-size}
 .ws2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @container (min-width:740px){.ws2{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}}
@@ -111,23 +116,26 @@ input[type=text]{width:120px;min-height:44px;border:1px solid var(--control);bor
 input[type=range]{flex:1;min-width:130px;height:44px;accent-color:var(--primary)}
 select{min-height:44px;border:1px solid var(--control);border-radius:10px;background:#fff;padding:8px 12px;max-width:100%}
 .werte{font-size:16px;font-variant-numeric:tabular-nums}
-.fb{border-radius:10px;padding:12px 16px;border:1px solid;background:#fff;margin-top:16px;font-size:16px;line-height:25px}
-.fb b{display:block}
+.fb{border-radius:12px;padding:14px 16px;border:1px solid;background:#fff;margin-top:16px;font-size:16px;line-height:25px}
+.fb>b{display:flex;gap:10px;align-items:flex-start}
+.ico{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1;font-weight:700}
+.ok .ico{background:var(--ok)}.no .ico{background:var(--err)}.hm .ico{background:var(--hin)}
 .fb .fbx{margin-top:6px}
 .fb math,.hl p math,.hl li math{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 .fb math:has(mfrac),.hl li math:has(mfrac){margin-block:4px;padding-block:2px}
 .fb.ok{border-color:var(--ok);background:var(--ok-soft)} .fb.ok b{color:var(--ok)}
 .fb.no{border-color:var(--err);background:var(--err-soft)} .fb.no b{color:var(--err)}
-.fb.hm{border-color:var(--warn);background:var(--warn-soft)} .fb.hm b{color:var(--warn)}
-.fb.in{border-color:var(--border);background:var(--subtle)}
+.fb.hm{border-color:var(--hin);background:var(--hin-soft)} .fb.hm b{color:var(--hin)}
+.fb.in{border-color:var(--erk-b);background:var(--hin-soft)}
 
 /* Hilfen */
-.hilfe{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.hilfe{margin-top:24px;border-top:1px solid var(--border);padding-top:16px}
 .hilfe .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hilfe .chips strong{margin-right:4px;font-size:16px}
-.chip[aria-expanded=true]{background:var(--primary-soft);border-color:var(--primary)}
+.chip[aria-expanded=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary-h)}
 .chip.tipp{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
-.hl{margin-top:12px;background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:16px 20px}
+.hl{margin-top:16px;background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:20px 24px}
+.hl.lese{max-width:none}.hl.lese>*{max-width:720px}
 .hl h3{font-size:16px;margin-bottom:4px}
 .hl p+p,.hl p+ol,.hl ol+p{margin-top:10px}
 .hl ol{padding-left:22px}
@@ -145,7 +153,8 @@ th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-alig
 .film .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:20px;color:var(--text2);margin-top:8px}
 .film .leg b{font-weight:400;margin-right:4px}
 .film .zinfo{font-size:14px;line-height:20px;color:var(--text2);margin-top:6px}
-.btn[aria-pressed=true]{background:var(--primary-soft);border-color:var(--primary);color:var(--primary-h)}
+.film+.cap2{margin-top:12px}
+.btn[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary-h)}
 .film .rech{min-height:76px;border-top:1px solid var(--border);padding-top:10px;overflow-x:auto;overflow-y:hidden}
 
 /* Auswahl, Sortieren */
@@ -153,7 +162,7 @@ fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
 legend{font-weight:600;padding:0;margin-bottom:8px}
 .opt{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:#fff;margin-bottom:8px;cursor:pointer}
 .opt:hover{border-color:var(--control)}
-.opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.opt:has(input:checked){border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
 .opt input{width:20px;height:20px;accent-color:var(--primary);flex:none;margin:0}
 .sort{list-style:none;padding:0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .sort li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--erk-b);border-radius:10px;padding:6px 6px 6px 14px;min-height:56px}
@@ -164,9 +173,10 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 @container (max-width:400px){.sort li{flex-wrap:wrap}.sort .in{flex:1 1 calc(100% - 40px)}.sort .in+.btn{margin-left:auto}}
 
 /* Abschluss, Merke */
-.fertigk{margin-top:24px;background:#fff;border:1px solid var(--primary);border-radius:16px;padding:20px 24px;display:grid;gap:14px}
+.fertigk{margin-top:24px;background:#fff;border:1px solid var(--merke);border-radius:12px;padding:24px;display:grid;gap:14px}
+.fertigk .ico{display:inline-grid;background:var(--merke);margin-right:10px;vertical-align:1px}
 .fertigk h2{font-size:18px;line-height:26px}
-.nav{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
 .re{display:inline-block;max-width:100%}
 .kette{list-style:none;padding:0;margin:0}
 .kette li{padding:10px 0;border-bottom:1px solid var(--border)}
@@ -177,8 +187,9 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 .sgz:last-of-type{border-bottom:0}
 .sgz select{flex:0 1 330px}
 .ah{font-size:18px;line-height:26px;margin-bottom:8px}
-.merke{background:#fff;border:1px solid var(--erk-b);border-left:6px solid var(--merke);border-radius:12px;padding:20px 24px;margin-bottom:24px}
-.merke h2{font-size:18px;color:var(--merke)}
+.merke{background:#fff;border:1px solid var(--erk-b);border-left:6px solid var(--merke);border-radius:12px;padding:24px;margin-bottom:24px}
+.merke:last-child{margin-bottom:0}
+.merke h2,.merke>h3:first-child{font-size:18px;line-height:26px;font-weight:700;color:var(--merke);margin:0}
 .merke p{margin-top:8px}
 .aufg+.aufg{margin-top:28px;padding-top:24px;border-top:1px solid var(--border)}
 
@@ -193,15 +204,16 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 .tz p{flex:1 1 260px}
 .auftrag:has(+.tu){margin-bottom:14px}
 .auftrag+.auftrag{margin-top:-12px}
-.tu{font-size:18px;line-height:28px;margin:12px 0 24px;max-width:720px;background:var(--primary-soft);border-radius:12px;padding:14px 18px}
+.tu{display:flex;gap:14px;font-size:18px;line-height:28px;margin:12px 0 24px;background:var(--primary-soft);border:1px solid var(--primary);border-radius:12px;padding:20px 24px}
+.tu p{max-width:720px;min-width:0}
+.tu svg{flex:none;margin-top:3px;color:var(--primary-h)}
 .tu strong{color:var(--primary-h)}
-.tz b{display:block;font-size:14px;line-height:20px;color:var(--warn)}
+.tz b{display:block;font-size:14px;line-height:20px;color:var(--hin)}
 .tz b.j{color:var(--ok)}.tz b.u{color:var(--text2)}
 #test .karte,#terg{scroll-margin-top:84px}
 
 /* In eigenen Worten */
 a[href^=http]{color:var(--primary);font-weight:600;text-underline-offset:3px}
-.eig+.karte,.karte.erk+.karte.erk{margin-top:20px}
 textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px solid var(--control);border-radius:10px;padding:12px;background:#fff;font:inherit;color:inherit;resize:vertical}
 .eig{margin-top:24px}.eig .zeile{margin-top:14px}
 .eig .liste{padding-left:22px;margin:6px 0 0}
@@ -211,9 +223,12 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 .heft.zu{transform:translateX(105%);visibility:hidden;transition:transform .2s ease-out,visibility 0s .2s}
 .heft header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 10px 24px;border-bottom:1px solid var(--border)}
 .heft header h2{font-size:20px;line-height:28px}
-.heft .body{overflow:auto;padding:8px 24px 32px;flex:1}
-.eintrag{padding:20px 0;border-bottom:1px solid var(--border)}
-.eintrag h3{margin-bottom:6px}
+.heft .body{overflow:auto;padding:20px 20px 32px;flex:1}
+.heft .body>*+*{margin-top:16px}
+.eintrag{margin:0;padding:16px 20px}
+.eintrag.offen{border:1px dashed var(--erk-b);border-radius:12px}
+.eintrag.offen h3{margin-bottom:6px}
+.merke.eintrag{margin-bottom:0}
 .eintrag p+p{margin-top:8px}
 .eintrag .plot{margin:12px 0}
 .eintrag .btn.text{padding-left:0;color:var(--primary)}
@@ -230,17 +245,20 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 .motiv{margin-top:28px}
 .motiv .plot{margin:16px 0 8px}
 .cap2,.motiv .cap2{font-size:15px;line-height:22px;color:var(--text2)}
+div+.cap2,div.plot+.zinfo{margin-top:8px}
 .liste{margin:10px 0 0;padding-left:22px}
 .liste li+li{margin-top:6px}
-.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.zwei{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:24px}
+.zwei .karte+.karte{margin-top:0}
+.merke .zwei{margin-top:12px}
 .zwei .karte h3{margin-bottom:6px}
-.regel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin-top:20px;break-inside:avoid}
+.regel{background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:24px;margin-top:24px;break-inside:avoid}
 .regel h2{display:flex;gap:12px;align-items:center;font-size:22px;line-height:30px;margin-bottom:10px}
-.regel h2 .nr{flex:none;width:30px;height:30px;border-radius:8px;background:var(--primary-soft);color:var(--primary-h);display:grid;place-items:center;font-size:15px}
+.regel h2 .nr{flex:none;width:30px;height:30px;border-radius:8px;background:var(--erk-bg);border:1px solid var(--erk-b);color:var(--erk-h);display:grid;place-items:center;font-size:15px}
 .regel h3{font-size:17px;line-height:24px;margin:16px 0 4px}
 .regel p+p{margin-top:8px}
 .regel .fblock{margin:10px 0}
-.regel .merke2{border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0}
+.regel .merke{padding:16px 20px;margin:16px 0}
 .regel table{border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
 .regel th,.regel td{border-bottom:1px solid var(--border);padding:6px 12px 6px 0;text-align:right}
 .regel th:first-child,.regel td:first-child{text-align:left}
@@ -253,7 +271,8 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 .ralle .hinweis{margin:0}
 .ralle .hinweis .zeile{margin-top:12px}
 .stand{font-size:15px;color:var(--text2)}
-.hinweis{background:var(--primary-soft);border-radius:12px;padding:14px 18px;margin:28px 0 0;font-size:16px;line-height:25px}
+.hinweis{background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:24px;margin:24px 0 0;font-size:16px;line-height:25px}
+.hinweis h3{margin-bottom:6px}
 
 @media (max-width:1199px){
   .shell{grid-template-columns:minmax(0,1fr)}
@@ -268,11 +287,12 @@ textarea{display:block;width:100%;min-height:130px;margin:14px 0 8px;border:1px 
 @media (max-width:767px){
   main{padding:20px 16px 56px}
   h1{font-size:28px;line-height:36px}
-  .karte{padding:14px}
+  .karte,.tu,.merke,.hl,.regel,.hinweis,.fertigk{padding:16px}
+  .tu{gap:10px}
+  .regel .merke,.eintrag{padding:14px 16px}
   .heft{width:100vw}
   .top .btn{padding-inline:12px;font-size:15px}
   .return{padding:8px 16px}
-  .fertigk{padding:18px}
 }
 @media (max-width:479px){
   .lang{display:none}.kurz{display:inline}
@@ -488,11 +508,12 @@ function pruefZahl(v,w){
   return Math.abs(v-w)<2e-4?'fast':'no'}
 const TIPP=t=>`<p class="fbx"><strong>Tipp:</strong> ${t}</p>`, WARUM=t=>`<p class="fbx"><strong>Warum?</strong> ${t}</p>`;
 const Q=(a,b)=>fr(n(a),n(b)), MQ=(a,b)=>M(Q(a,b)), FX0=fr(f_(x0),fs_(x0));
-const FB=(el,art,titel,text)=>{el.hidden=false;el.className='fb '+art;el.innerHTML=`<b>${art==='ok'?'✓ ':art==='no'?'✕ ':art==='in'?'':'! '}${titel}</b>${text}`};
+const FB=(el,art,titel,text)=>{el.hidden=false;el.className='fb '+art;el.innerHTML=`<b>${art==='in'?'':ICO(art==='ok'?'✓':art==='no'?'✕':'!')}<span>${titel}</span></b>${text}`};
 
 /* ---------- Inhalte ---------- */
 /* Hervorgehobene Zeile mit dem Arbeitsauftrag, auf jeder Seite gleich */
-const TU=x=>`<p class="tu"><strong>Dein Auftrag:</strong> ${x}</p>`;
+const TU=x=>`<div class="tu"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5l1-4.5L14.8 3.7a1.6 1.6 0 0 1 2.3 0l1.2 1.2a1.6 1.6 0 0 1 0 2.3L8 17.5z"/><path d="M12.8 5.7l3.5 3.5"/></svg><p><strong>Dein Auftrag:</strong> ${x}</p></div>`;
+const ICO=z=>`<span class="ico">${z}</span>`;
 const STATIONEN=[
  ['Das Problem','Wann genau endet die Wirkung?','ca. 15 min','Eine Konzentrationskurve zeigt, wie lange ein Medikament wirkt. Du versuchst, das Ende der Wirkung zu berechnen, und merkst, warum bekannte Verfahren hier nicht reichen.'],
  ['Suchen','Eine Nullstelle finden, ohne den Graphen zu sehen','ca. 20 min','Wie beim Topfschlagen tippst du Stellen an und bekommst nur wenig Information zurück. Du findest heraus, wie ein Tangentenstück die Suche verbessert.'],
@@ -578,7 +599,7 @@ const S1=[
    <tr><td>${M(sup(i('e'),n(2)+X)+o('=')+n(7))}</td><td>${M(X+o('=')+fr(LN(n(7)),n(2)))}</td><td>x ≈ 0,973 (drei Nachkommastellen)</td></tr>
    <tr><td>${M(p3+o('+')+X+o('−')+n(5)+o('=')+n(0))}</td><td>Formel vorhanden, aber sehr aufwendig</td><td>x ≈ 1,516 (drei Nachkommastellen)</td></tr>
    <tr><td>${M(GL)}</td><td>vorhanden, aber mit Schulmitteln nicht anzugeben</td><td>t ≈ 6,5 (abgelesen, auf etwa 0,1 genau)</td></tr></tbody></table></div></div>
-   <div class="karte"><h2 style="font-size:18px;line-height:26px">Exakt oder Näherung?</h2>${[M('<msqrt><mn>2</mn></msqrt>')+' als Lösung von '+M(p2+o('=')+n(2)),'1,4142 als Lösung von '+M(p2+o('=')+n(2)),'0,5 als Lösung von '+M(n(4)+X+o('=')+n(2)),M(LN(n(5)))+' als Lösung von '+M(sup(i('e'),X)+o('=')+n(5)),'6,5 Stunden, am Graphen abgelesen'].map((z,q)=>`<div class="sgz"><span class="sgl">${z}</span><select id="xn${q}" aria-label="Angabe ${q+1}"><option value="">wählen …</option><option value="ex">exakt</option><option value="na">Näherung</option></select></div>`).join('')}
+   <div class="karte erk"><h2 class="ah">Exakt oder Näherung?</h2>${[M('<msqrt><mn>2</mn></msqrt>')+' als Lösung von '+M(p2+o('=')+n(2)),'1,4142 als Lösung von '+M(p2+o('=')+n(2)),'0,5 als Lösung von '+M(n(4)+X+o('=')+n(2)),M(LN(n(5)))+' als Lösung von '+M(sup(i('e'),X)+o('=')+n(5)),'6,5 Stunden, am Graphen abgelesen'].map((z,q)=>`<div class="sgz"><span class="sgl">${z}</span><select id="xn${q}" aria-label="Angabe ${q+1}"><option value="">wählen …</option><option value="ex">exakt</option><option value="na">Näherung</option></select></div>`).join('')}
    <button class="btn" id="c14" style="margin-top:12px">Prüfen</button><div class="fb" id="fb14" role="status" hidden></div></div>`,
  hilfe:null,auto:true,heft:0,
  fund:'Du kannst eine exakte Lösung von einer Näherung unterscheiden. Du weißt auch, warum man Näherungsverfahren braucht: Viele Gleichungen lassen sich mit den Mitteln aus der Schule nicht exakt lösen. Der Merkkasten liegt jetzt in deinem Merkheft.',
@@ -591,7 +612,7 @@ const FT=f_(T).replace(/<mi>f<\/mi>/,'<mi>f</mi>');
 const S2=[
 {titel:'Suchen ohne Graph',
  auftrag:`Bei Frau B. wirkt dasselbe Schmerzmittel schon ab 4 mg pro Liter. Wann endet die Wirkung bei ihr? Der Graph bleibt diesmal verdeckt.`,
- html:`<div class="zwei" style="margin-bottom:20px"><div class="karte"><h2 class="ah">Die Situation</h2><p>Frau B. hat leichtere Schmerzen, deshalb genügt ihr weniger. Wir nehmen an, dass die Konzentration bei allen gleich verläuft. Nach der Einnahme wurden laufend Blutproben genommen und aufbewahrt. Das Labor untersucht nur die Proben, die du auswählst. Zwischen 2 und 12 Stunden endet die Wirkung genau einmal.</p></div>
+ html:`<div class="zwei" style="margin-bottom:24px"><div class="karte"><h2 class="ah">Die Situation</h2><p>Frau B. hat leichtere Schmerzen, deshalb genügt ihr weniger. Wir nehmen an, dass die Konzentration bei allen gleich verläuft. Nach der Einnahme wurden laufend Blutproben genommen und aufbewahrt. Das Labor untersucht nur die Proben, die du auswählst. Zwischen 2 und 12 Stunden endet die Wirkung genau einmal.</p></div>
   <div class="karte"><h2 class="ah">Das Messgerät</h2><p>Zu einer Probe zeigt es ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(4))}.</p><ul class="liste" style="margin-top:8px"><li>Positiv: Das Mittel wirkt noch.</li><li>Negativ: Die Konzentration liegt unter der Schwelle.</li></ul><p style="margin-top:8px">Die Wirkung endet also an einer Nullstelle von f.</p></div></div>
   ${TU('Finde eine Probe mit positivem und eine Probe mit negativem Messwert. Sie dürfen höchstens 0,1 Stunden auseinanderliegen. Schaffst du es mit höchstens 8 Proben?')}<div id="su21"></div>`,
  hilfe:['Was verrät dir eine einzelne Probe? Liegt das Ende der Wirkung davor oder danach?',
@@ -605,7 +626,7 @@ const S2=[
  next:'Gleich liefert das Messgerät mehr Information: eine Tangente. Prüfe vorher kurz, ob du Tangenten sicher beherrschst.',btn:'Weiter: Tangenten-Check'},
 {titel:'Kurzer Check: Tangenten',
  auftrag:`Für die nächste Runde brauchst du Tangenten. Klappt etwas nicht, bekommst du genau dazu eine kurze Auffrischung.`,tu:`Löse die drei kurzen Aufgaben. Wenn du dir sicher bist, kannst du den Schritt überspringen.`,
- html:`<div class="karte">
+ html:`<div class="karte erk">
    <div class="aufg"><h2 class="ah">a) Steigung</h2><p>Welche Steigung hat die Tangente an den Graphen von ${M(f_(X)+o('=')+p2)} an der Stelle x = 3?</p><div class="zeile" style="margin-top:10px"><label for="ta">Steigung</label><input type="text" id="ta" inputmode="decimal"><button class="btn pri" data-tc="a">Prüfen</button></div><div class="fb" id="tafb" role="status" hidden></div></div>
    <div class="aufg"><h2 class="ah">b) Schnitt mit der x-Achse</h2><p>Wo schneidet die Gerade ${M(i('y')+o('=')+n(2)+X+o('−')+n(3))} die x-Achse?</p><div class="zeile" style="margin-top:10px"><label for="tb">x =</label><input type="text" id="tb" inputmode="decimal"><button class="btn pri" data-tc="b">Prüfen</button></div><div class="fb" id="tbfb" role="status" hidden></div></div>
    <div class="aufg"><h2 class="ah">c) Tangente aufstellen</h2><p>Stelle die Gleichung der Tangente an den Graphen von ${M(f_(X)+o('=')+p2)} an der Stelle x = 3 auf.</p><div class="zeile" style="margin-top:10px"><span>y =</span><input type="text" id="tcm" inputmode="decimal" aria-label="Steigung m" style="width:80px"><span>· x +</span><input type="text" id="tcb" inputmode="decimal" aria-label="y-Achsenabschnitt b" style="width:80px"><button class="btn pri" data-tc="c">Prüfen</button></div><div class="fb" id="tcfb" role="status" hidden></div></div></div>`,
@@ -614,7 +635,7 @@ const S2=[
  next:'Jetzt zeigt das Messgerät an jeder Probe ein Stück der Tangente. Nutze es für die Suche.',btn:'Weiter: Tangente nutzen'},
 {titel:'Das Messgerät zeigt mehr',
  auftrag:`Herr C. hat stärkere Schmerzen. Bei ihm wirkt das Mittel erst ab 8 mg pro Liter. Auch seine Blutproben sind aufbewahrt.`,
- html:`<div class="karte" style="margin-bottom:20px"><h2 class="ah">Das ist neu</h2><p>Das Messgerät zeigt ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(8))} und zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente.</p></div>${TU('Finde das Ende der Wirkung. Du bist am Ziel, wenn der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben? Nach zwei Proben erscheint eine Frage. Beantworte sie auch.')}<div id="su23"></div><fieldset id="q23" hidden><legend>Wie wählst du die nächste Probe, um schnell ans Ziel zu kommen?</legend>
+ html:`<div class="karte" style="margin-bottom:24px"><h2 class="ah">Das ist neu</h2><p>Das Messgerät zeigt ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(8))} und zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente.</p></div>${TU('Finde das Ende der Wirkung. Du bist am Ziel, wenn der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben? Nach zwei Proben erscheint eine Frage. Beantworte sie auch.')}<div id="su23"></div><fieldset id="q23" hidden><legend>Wie wählst du die nächste Probe, um schnell ans Ziel zu kommen?</legend>
    <label class="opt"><input type="radio" name="q23" value="a"> In der Mitte zwischen zwei Proben</label>
    <label class="opt"><input type="radio" name="q23" value="b"> Dort, wo die verlängerte Tangente die t-Achse schneidet</label>
    <label class="opt"><input type="radio" name="q23" value="c"> Dort, wo das Tangentenstück am steilsten ist</label>
@@ -641,7 +662,7 @@ const REIHE={'43d':'bac','46c':'bac','51b':'bca','54b':'bac','55b':'bac','61a':'
 const fh=(id,label,vor='')=>`<div class="feld"><label for="f${id}">${label}</label><div class="zeile">${vor?`<span>${vor}</span>`:''}<input type="text" id="f${id}" inputmode="decimal"><button class="btn" data-f="${id}">Prüfen</button></div><div class="fb" id="fb${id}" role="status" hidden></div></div>`;
 const wh=(id,frage,opts,btn='Antwort prüfen')=>`<fieldset id="w${id}"><legend>${frage}</legend>${[...(REIHE[id]||'abcde'.slice(0,opts.length))].map(b=>`<label class="opt"><input type="radio" name="w${id}" value="${b}"><span>${opts['abcde'.indexOf(b)]}</span></label>`).join('')}<button class="btn pri" data-w="${id}" style="margin-top:6px">${btn}</button><div class="fb" id="fb${id}" role="status" hidden></div></fieldset>`;
 /* Aufgabe „In eigenen Worten“: erst schreiben oder Stichworte ansehen, dann mit der Musterlösung vergleichen */
-const eig=(id,frage,stich,muster,check)=>`<div class="karte eig"><h2 class="ah">In eigenen Worten</h2><p id="e${id}q">${frage}</p><textarea id="e${id}" rows="5" data-eig="${id}" aria-labelledby="e${id}q"></textarea><p class="cap2">Dein Text wird nur in diesem Browser gespeichert und nicht bewertet.</p>
+const eig=(id,frage,stich,muster,check)=>`<div class="karte erk eig"><h2 class="ah">In eigenen Worten</h2><p id="e${id}q">${frage}</p><textarea id="e${id}" rows="5" data-eig="${id}" aria-labelledby="e${id}q"></textarea><p class="cap2">Dein Text wird nur in diesem Browser gespeichert und nicht bewertet.</p>
   <div class="zeile"><button class="btn" data-est="${id}" aria-expanded="false" aria-controls="e${id}s">Stichworte zeigen</button><button class="btn" data-emu="${id}" aria-expanded="false" aria-controls="e${id}m" disabled title="Schreibe zuerst etwas auf oder öffne die Stichworte.">Musterlösung zeigen</button></div>
   <div class="hl" id="e${id}s" hidden><h3>Stichworte</h3><ul class="liste">${stich.map(t=>`<li>${t}</li>`).join('')}</ul></div>
   <div class="hl" id="e${id}m" hidden><h3>So könnte es lauten</h3>${muster}<h3 style="margin-top:16px">Vergleiche mit deinem Text</h3><ul class="liste">${check.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
@@ -713,7 +734,7 @@ const S=[
  next:'Wende die Vorschrift an drei neuen Funktionen selbst an.',btn:'Weiter: Üben'},
 {titel:'Jetzt du',
  auftrag:`Die Rechenvorschrift findest du auch im Merkheft.`,tu:`Berechne jeweils ${M(x1)} mit der Rechenvorschrift. Runde auf vier Nachkommastellen, wenn nötig.`,
- html:`<div class="karte">${[['a',F.qua.ml,2],['b',row(p3,o('−'),X,o('−'),n(4)),2],['c',row(n(10),o('−'),p3),2]].map(([q,ml,s])=>`<div class="aufg"><h2 style="font-size:18px;line-height:26px;margin-bottom:8px">Aufgabe ${q}</h2><p style="margin-bottom:12px">${M(f_(X)+o('=')+ml)} mit dem Startwert ${M(x0+o('=')+n(s))}</p>
+ html:`<div class="karte erk">${[['a',F.qua.ml,2],['b',row(p3,o('−'),X,o('−'),n(4)),2],['c',row(n(10),o('−'),p3),2]].map(([q,ml,s])=>`<div class="aufg"><h2 style="font-size:18px;line-height:26px;margin-bottom:8px">Aufgabe ${q}</h2><p style="margin-bottom:12px">${M(f_(X)+o('=')+ml)} mit dem Startwert ${M(x0+o('=')+n(s))}</p>
    <div class="zeile"><label for="u${q}">${M(x1+o('='))}</label><input type="text" id="u${q}" inputmode="decimal"><button class="btn pri" data-u="${q}">Antwort prüfen</button></div><div class="fb" id="fbu${q}" role="status" hidden></div></div>`).join('')}</div>`,
  hilfe:['Welche drei Werte brauchst du, um die Vorschrift auszufüllen?',
    `Bilde zuerst die Ableitung. Berechne dann ${M(f_(n(2)))} und ${M(fs_(n(2)))} getrennt, bevor du alles einsetzt.`,
@@ -804,7 +825,7 @@ const S4=[
  next:'Hier hat das Verfahren immer funktioniert. In Station 5 untersuchst du, wann es scheitert. Wenn du magst, gibt es vorher drei Vertiefungen: ein Wettrennen, das Berechnen von Wurzeln und ein Verfahren ohne Ableitung.',btn:'Weiter: Station 5, Scheitern',btn2:['Vertiefung: Wettrennen','4/7']},
 {v:true,titel:'Wettrennen gegen die Intervallhalbierung',
  auftrag:`Beide Verfahren suchen die Nullstelle von ${KUB}. Welches ist schneller?`,tu:`Schätze zuerst. Starte dann das Rennen.`,
- html:`<div class="karte" style="margin-bottom:20px"><h2 class="ah">Die Regeln</h2><ul class="liste"><li>Newton startet bei 1. Die Intervallhalbierung startet mit dem Intervall von 1 bis 2.</li><li>Im Ziel ist ein Verfahren, wenn es weniger als 0,0000001 von der Nullstelle entfernt ist.</li><li>Bei der Intervallhalbierung zählt nur, was sicher ist.</li><li>Bei Newton vergleichen wir mit der Nullstelle. Sie ist hier schon bekannt.</li></ul></div><div class="karte erk ws">${wh('47a','Newton braucht vier Schritte. Wie oft muss man das Intervall halbieren?',['etwa 5-mal','etwa 10-mal','mehr als 20-mal'],'Schätzung prüfen').replace('<fieldset','<fieldset style="margin:0"')}
+ html:`<div class="karte" style="margin-bottom:24px"><h2 class="ah">Die Regeln</h2><ul class="liste"><li>Newton startet bei 1. Die Intervallhalbierung startet mit dem Intervall von 1 bis 2.</li><li>Im Ziel ist ein Verfahren, wenn es weniger als 0,0000001 von der Nullstelle entfernt ist.</li><li>Bei der Intervallhalbierung zählt nur, was sicher ist.</li><li>Bei Newton vergleichen wir mit der Nullstelle. Sie ist hier schon bekannt.</li></ul></div><div class="karte erk ws">${wh('47a','Newton braucht vier Schritte. Wie oft muss man das Intervall halbieren?',['etwa 5-mal','etwa 10-mal','mehr als 20-mal'],'Schätzung prüfen').replace('<fieldset','<fieldset style="margin:0"')}
   <div class="ws2" style="margin-top:24px"><div><div class="plot" id="p47"></div><p class="zinfo" style="font-size:14px;line-height:20px;color:var(--text2);margin-top:6px">Waagerecht: Schritte. Senkrecht: ungefähre Zahl der richtigen Nachkommastellen.</p></div><div class="steuer"><div class="zeile"><button class="btn" id="r47v">Eine Runde weiter</button><button class="btn" id="r47e">Bis ins Ziel</button><button class="btn" id="r47n">Neu starten</button></div><div class="neben"><table><tbody id="t47"></tbody></table></div></div></div></div>`,
  hilfe:['Wie ändert sich die Genauigkeit bei einer Halbierung? Wie war es bei Newton?',
   'Bei jeder Halbierung wird das Intervall halb so breit. Für eine weitere richtige Nachkommastelle muss es zehnmal so schmal werden.',
@@ -1138,7 +1159,7 @@ const S7=[
   <div id="d74" hidden style="margin-top:16px"><div class="plot" id="p74b"></div><p class="cap2">Blick von oben: Jede Gerade zeigt, wo eine der beiden Ebenen die Höhe 0 hat. Der Schnittpunkt ist die nächste Näherung.</p></div>
   ${wh('74c','c) Bei einer Unbekannten suchst du f(x) = 0. Was entspricht dem bei der EIT?',['Berechnete und gemessene Spannungen stimmen überein.','Alle gemessenen Spannungen sind null.','Alle Felder leiten gleich gut.'])}</div>`,
  hilfe:['Wie unterscheiden sich Graph und Tangente noch, wenn man das Bild am Berührpunkt stark vergrößert?',
-  'Für a: Drück mehrmals auf „Näher heran“ und vergleiche die blaue Fläche mit der grünen. Für b: Stell dir ein schräges Dach vor, das ins Wasser ragt. Wie sieht die Linie aus, an der es das Wasser berührt? Für c: Denk an die Funktion aus Schritt 2 dieser Station.',
+  'Für a: Drück mehrmals auf „Näher heran“ und vergleiche das blaue Netz mit der gestrichelten grünen Ebene. Für b: Stell dir ein schräges Dach vor, das ins Wasser ragt. Wie sieht die Linie aus, an der es das Wasser berührt? Für c: Denk an die Funktion aus Schritt 2 dieser Station.',
   'In Schritt 2 war f(r) die berechnete Spannung minus die gemessene Spannung. Für b: Zwei Ebenen, die nicht parallel sind, schneiden sich in einer Geraden.',
   `<p><strong>a)</strong> Aus der Nähe sieht eine Kurve wie ihre Tangente aus. Eine Fläche sieht aus der Nähe wie eine Ebene aus. Sie heißt <strong>Tangentialebene</strong>.</p><p><strong>b)</strong> Eine schräge Ebene schneidet die Höhe 0 entlang einer Geraden. Eine einzige Gleichung legt zwei Unbekannte also nicht fest. Man braucht zwei Gleichungen, also zwei Flächen mit je einer Tangentialebene. Ihre beiden Geraden schneiden sich in der Regel in genau einem Punkt. Das ist die nächste Näherung.</p><p><strong>c)</strong> Gesucht ist das Innere, bei dem berechnete und gemessene Spannungen übereinstimmen. Alle Unterschiede sollen also null sein.</p><p><strong>Ein Schritt im großen Verfahren:</strong></p><ol class="liste"><li>Ein Bild vom Inneren vermuten.</li><li>Dazu die Spannungen berechnen.</li><li>Mit den gemessenen Spannungen vergleichen.</li><li>Das komplizierte Problem in der Nähe der Vermutung durch ein lineares ersetzen. Daraus wird ein lineares Gleichungssystem.</li><li>Das Gleichungssystem lösen und die Vermutung verbessern.</li></ol><p>Oft gibt es weniger unabhängige Messwerte als Unbekannte. Dann reichen die Gleichungen nicht aus, und man braucht Vorwissen, zum Beispiel, dass jedes Gewebe überall ungefähr gleich gut leitet.</p>`],
  mini:[`Zwei Ebenen haben die Höhe 0 entlang der Geraden ${M(X+o('+')+i('y')+o('=')+n(5))} und ${M(X+o('−')+i('y')+o('=')+n(1))}. Welche x-Koordinate hat die nächste Näherung?`,3,'Addiert man beide Gleichungen, erhält man 2x = 6, also x = 3. Dazu gehört y = 2.',null,'Gesucht ist der Schnittpunkt der beiden Geraden. Addiere die beiden Gleichungen, dann fällt y weg.'],
@@ -1257,9 +1278,9 @@ const HSTUFE=['Denkanstoß','Ansatz','Teilschritt','Erklärung'];
 main.innerHTML=`<div class="page" id="start"></div>`+
  KEYS.map(key=>{const st=stp(key),t=Math.floor(key/10),k=key%10;
   return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · ${posName(t,k)}</p><h1 tabindex="-1">${st.titel}</h1>${st.auftrag?`<p class="auftrag">${st.auftrag}</p>`:''}${st.tu?TU(st.tu):''}${st.html}
-  ${st.hilfe?`<div class="hilfe" id="h${key}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
-   ${st.hilfe.map((h,z)=>`<div class="hl lese" id="h${key}-${z}" hidden><h3>${HSTUFE[z]}</h3>${z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`}</div>`).join('')}</div>`:''}
-  <div class="fertigk" id="k${key}" hidden><div><h2>Das hast du herausgefunden</h2><p>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}</div></div>
+  ${st.hilfe?`<div class="hilfe" id="h${key}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','4 Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
+   ${st.hilfe.map((h,z)=>`<div class="hl lese" id="h${key}-${z}" hidden><h3>Hilfe ${z+1}: ${HSTUFE[z]}</h3>${z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`}</div>`).join('')}</div>`:''}
+  <div class="fertigk" id="k${key}" hidden><div><h2>${ICO('✓')}Das hast du herausgefunden</h2><p>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}</div></div>
   <div class="nav"><button class="btn" data-zur="${key}">Zurück</button>${st.auto?'':`<button class="btn text" data-skip="${key}">Schritt überspringen</button>`}</div></section>`}).join('')+
  `<div class="page lese" id="leer" hidden></div><div class="page lese" id="regeln" hidden></div>`+
  `<section class="page" id="test" hidden><p class="pos">Abschluss</p><h1 tabindex="-1">Selbsttest</h1><p class="auftrag">Sieben Aufgaben zeigen dir, was du schon sicher kannst. Sie gehören zu den Stationen 1 bis 6, Station 7 kommt nicht vor. Du brauchst Papier und einen Taschenrechner.</p><p class="auftrag">Zu jeder Antwort bekommst du am Ende einen Tipp oder eine Begründung. Es gibt keine Note.</p>${TU('Löse alle sieben Aufgaben ohne Merkheft. Klicke dann ganz unten auf „Test auswerten“.')}
@@ -1268,7 +1289,7 @@ main.innerHTML=`<div class="page" id="start"></div>`+
   <div class="nav"><button class="btn pri" data-taus>Test auswerten</button><button class="btn text" data-tneu>Test neu starten</button></div><div class="fb hm" id="tleer" role="status" hidden></div>
   <div class="fertigk" id="terg" hidden></div>
   ${eig('99','Erkläre das Newton-Verfahren in etwa fünf Sätzen jemandem, der in der Stunde gefehlt hat.',['Wozu braucht man es?','Startwert','Tangente und ihre Nullstelle','wiederholen und aufhören','Wann klappt es nicht?'],'<p>Das Newton-Verfahren hilft, wenn man eine Nullstelle nicht durch Umformen berechnen kann. Man wählt einen Startwert in der Nähe der Nullstelle, am besten dort, wo die Funktion das Vorzeichen wechselt. An dieser Stelle legt man die Tangente an den Graphen und nimmt ihre Nullstelle als nächste Näherung. Das wiederholt man, bis sich die benötigten Nachkommastellen nicht mehr ändern, und sichert das Ergebnis mit den beiden Rundungsgrenzen. Bei einer fast waagerechten Tangente kann man weit weg landen, deshalb prüft man am Ende, ob die Nullstelle zur Frage passt.</p>',['Hast du gesagt, wozu man das Verfahren braucht?','Kommt vor, dass die Nullstelle der Tangente die nächste Näherung ist?','Hast du erklärt, wann man aufhört?','Hast du gesagt, dass es nicht immer klappt?']).replace('In eigenen Worten','Erkläre es selbst')}
-  <div class="karte" style="margin-top:24px"><h2 class="ah">Zum Mitnehmen</h2><p>Alle Regeln stehen kurz im Merkheft und ausführlich im Regelaufschrieb. Beide kannst du ausdrucken.</p><div class="zeile" style="margin-top:14px"><button class="btn" data-heftauf>Merkheft öffnen</button><button class="btn" data-go="regeln">Regelaufschrieb öffnen</button></div></div></section>`;
+  <div class="karte"><h2 class="ah">Zum Mitnehmen</h2><p>Alle Regeln stehen kurz im Merkheft und ausführlich im Regelaufschrieb. Beide kannst du ausdrucken.</p><div class="zeile" style="margin-top:14px"><button class="btn" data-heftauf>Merkheft öffnen</button><button class="btn" data-go="regeln">Regelaufschrieb öffnen</button></div></div></section>`;
 
 /* ---------- Navigation ---------- */
 const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===9?'Selbsttest':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
@@ -1323,7 +1344,7 @@ function startBauen(){
   <p style="margin-top:12px">In sieben Stationen entdeckst du selbst ein solches Verfahren: das <strong>Newton-Verfahren</strong>. In Station 6 beantwortest du damit die Frage nach der Tablette.</p></section>
   <div class="zwei"><div class="karte"><h3>Am Ende kannst du</h3><ul class="liste"><li>Nullstellen so genau berechnen, wie du willst</li><li>erklären, warum das Verfahren funktioniert</li><li>erkennen, wann es scheitert</li></ul></div>
   <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>allein und in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
-  <div class="zwei" style="margin-top:16px"><div class="karte"><h3>Das brauchst du</h3><ul class="liste"><li>Papier und Stift</li><li>Taschenrechner</li><li>Lineal</li><li>für den Podcast in Station 7: Internet und Kopfhörer</li></ul></div><div class="karte"><h3>Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div></div>
+  <div class="zwei"><div class="karte"><h3>Das brauchst du</h3><ul class="liste"><li>Papier und Stift</li><li>Taschenrechner</li><li>Lineal</li><li>für den Podcast in Station 7: Internet und Kopfhörer</li></ul></div><div class="karte"><h3>Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div></div>
   <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
   <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li></ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich und mit Beispielen. Auch er füllt sich von selbst.</p>
@@ -1344,9 +1365,9 @@ const REGEL=[
   <h3>Exakte Lösung</h3><p>Setzt man eine exakte Lösung ein, stimmt die Gleichung genau. Sie ist nicht gerundet. Beispiel: ${M(sup(i('e'),n(2)+X)+o('=')+n(7))} hat die exakte Lösung ${M(X+o('=')+fr(LN(n(7)),n(2)))}.</p>
   <h3>Näherungslösung</h3><p>Setzt man eine Näherungslösung ein, stimmt die Gleichung nur ungefähr. Sie ist gerundet, abgelesen oder mit einem Näherungsverfahren berechnet. Beispiel: x ≈ 0,973 für dieselbe Gleichung, denn ${M(sup(i('e'),n(2)+o('·')+n('0,973'))+o('≈')+n('7,0006'))}.</p>
   <p>Viele Gleichungen lassen sich mit Schulmitteln nicht nach der Unbekannten auflösen, zum Beispiel ${M(sup(X,n(3))+o('+')+X+o('−')+n(5)+o('=')+n(0))} oder ${M(n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t'))+o('=')+n(5))}. Eine exakte Lösung gibt es trotzdem. Man berechnet dann eine Näherung.</p>
-  <div class="merke2">Zu einer Näherung gehört immer die Angabe, wie genau sie ist. Beispiel: x ≈ 1,516 auf drei Nachkommastellen genau.</div>`,
+  <div class="merke"><h3>Merke</h3>Zu einer Näherung gehört immer die Angabe, wie genau sie ist. Beispiel: x ≈ 1,516 auf drei Nachkommastellen genau.</div>`,
  ()=>`<p>Die Tangente an den Graphen von f im Punkt P(a | f(a)) geht durch P und hat dort dieselbe Steigung wie der Graph, also f′(a).</p>
-  <div class="merke2">Tangentengleichung:<span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span></div>
+  <div class="merke"><h3>Merke</h3>Tangentengleichung:<span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span></div>
   <h3>Beispiel</h3><p>${KUB}, Berührstelle a = 1.</p>
   <ol class="liste"><li>Funktionswert: f(1) = 1 + 1 − 5 = −3</li><li>Ableitung: f′(x) = 3x² + 1, also f′(1) = 4</li><li>Einsetzen: y = 4 · (x − 1) + (−3) = 4x − 7</li></ol>`,
  ()=>`<p>Nahe am Berührpunkt verläuft die Tangente fast genauso wie der Graph. Deshalb liegt ihre Nullstelle meist näher an der gesuchten Nullstelle als der Startwert. Die Nullstelle einer Geraden ist leicht zu berechnen.</p>
@@ -1356,25 +1377,25 @@ const REGEL=[
   <span class="fblock">${M(n(0)+o('=')+fs_(xs(n(0)))+o('·')+kl(xs(n(1))+o('−')+xs(n(0)))+o('+')+f_(xs(n(0))))}</span>
   <p>Man subtrahiert f(x₀), teilt durch f′(x₀) und addiert x₀:</p>
   <span class="fblock">${M(xs(n(1))+o('=')+xs(n(0))+o('−')+fr(f_(xs(n(0))),fs_(xs(n(0)))))}</span>
-  <div class="merke2"><strong>Newton-Verfahren.</strong> Ausgehend von einem Startwert x₀ berechnet man nacheinander<span class="fblock">${M(NEWTON)}</span>für n = 0, 1, 2, … Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}.</div>
+  <div class="merke"><h3>Merke</h3><strong>Newton-Verfahren.</strong> Ausgehend von einem Startwert x₀ berechnet man nacheinander<span class="fblock">${M(NEWTON)}</span>für n = 0, 1, 2, … Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}.</div>
   <p>Ein Verfahren, bei dem man dieselbe Rechnung immer wieder mit dem neuen Wert ausführt, heißt <strong>iterativ</strong>.</p>
   <p>Wird der Abstand der Werte zu einer Nullstelle beliebig klein und bleibt es, sagt man: Das Verfahren <strong>konvergiert</strong> gegen diese Nullstelle. Ob das geschieht, hängt von der Funktion und vom Startwert ab.</p>
   <h3>Beispiel</h3><p>${KUB}, f′(x) = 3x² + 1, Startwert x₀ = 1. Gerundet auf vier Nachkommastellen:</p>
   <div class="neben"><table><thead><tr><th>n</th><th>xₙ</th><th>f(xₙ)</th><th>f′(xₙ)</th><th>xₙ₊₁</th></tr></thead><tbody>
   <tr><td>0</td><td>1</td><td>−3</td><td>4</td><td>1,75</td></tr><tr><td>1</td><td>1,75</td><td>2,1094</td><td>10,1875</td><td>1,5429</td></tr><tr><td>2</td><td>1,5429</td><td>0,2158</td><td>8,1416</td><td>1,5164</td></tr><tr><td>3</td><td>1,5164</td><td>0,0033</td><td>7,8984</td><td>1,5160</td></tr></tbody></table></div>
   <p>Die Nullstelle liegt bei x ≈ 1,516. Rechnet man mit allen Stellen weiter statt mit den gerundeten Werten, steht für f(x₂) 0,2162 da. Die gerundeten Näherungen bleiben hier gleich.</p>`,
- ()=>`<div class="merke2"><strong>Abbruch.</strong> Man rechnet, bis sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern.</div>
-  <div class="merke2"><strong>Probe.</strong> Man setzt die beiden Rundungsgrenzen in f ein. Hat f dort verschiedene Vorzeichen und ist f auf dem ganzen Intervall definiert und stetig (der Graph hat keine Lücke und keinen Sprung), liegt dort eine Nullstelle. Das Ergebnis ist gesichert. Zeigt die Probe keinen Vorzeichenwechsel, rechnet man einen Schritt weiter und prüft erneut.</div>
+ ()=>`<div class="merke"><h3>Merke</h3><strong>Abbruch.</strong> Man rechnet, bis sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern.</div>
+  <div class="merke"><h3>Merke</h3><strong>Probe.</strong> Man setzt die beiden Rundungsgrenzen in f ein. Hat f dort verschiedene Vorzeichen und ist f auf dem ganzen Intervall definiert und stetig (der Graph hat keine Lücke und keinen Sprung), liegt dort eine Nullstelle. Das Ergebnis ist gesichert. Zeigt die Probe keinen Vorzeichenwechsel, rechnet man einen Schritt weiter und prüft erneut.</div>
   <p>Die Bedingung ist wichtig: ${M(f_(X)+o('=')+fr(n(1),X))} hat bei −1 und bei 1 verschiedene Vorzeichen, aber dazwischen keine Nullstelle. Der Grund: Bei 0 ist f nicht definiert, der Graph hat dort eine Lücke.</p>
   <h3>Beispiel</h3><p>${KUB}, Startwert 1, gesucht sind drei Nachkommastellen.</p>
   <ol class="liste"><li>Näherungen: 1; 1,75; 1,5429; 1,5164; 1,5160. Die letzten beiden ergeben gerundet 1,516. Man hört auf.</li><li>Rundungsgrenzen zu 1,516: 1,5155 und 1,5165</li><li>Probe: f(1,5155) ≈ −0,0038 und f(1,5165) ≈ 0,0041. Die Vorzeichen sind verschieden, also x ≈ 1,516.</li></ol>
   <h3>Warum eine Nullstelle?</h3><p>Ändern sich die Werte nicht mehr, ist ${M(xn1+o('=')+xn)}. Dann muss der Bruch ${M(fr(f_(xn),fs_(xn)))} null sein, also ${M(f_(xn)+o('=')+n(0))}.</p>
   <h3>Wie schnell?</h3><p>Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt, sofern ${M(fs_(X)+o('≠')+n(0))} an der Nullstelle gilt.</p>`,
- ()=>`<div class="merke2"><ol class="liste"><li>Skizze oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen und in ihrer Nähe starten.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li><li>Am Ende prüfen, ob die gefundene Nullstelle zur Frage passt.</li></ol></div>
+ ()=>`<div class="merke"><h3>Merke</h3><ol class="liste"><li>Skizze oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen und in ihrer Nähe starten.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li><li>Am Ende prüfen, ob die gefundene Nullstelle zur Frage passt.</li></ol></div>
   <h3>Beispiel</h3><p>${DM} hat zwischen 1 und 2 eine Nullstelle, denn f(1) = −1 und f(2) = 3. Bei 1 liegt aber ein Tiefpunkt. Deshalb startet man bei 2: 2 → 1,6667 → 1,5486 → 1,5324 → 1,5321.</p><h3>Worauf man sich verlassen kann</h3><p>Startet man nahe genug an einer Nullstelle, an der die Ableitung nicht null ist, konvergiert das Verfahren gegen diese Nullstelle. Dafür muss man f zweimal ableiten können, und f″ muss stetig sein. Das gilt für fast alle Funktionen aus der Schule. Wie nahe man starten muss, weiß man vorher meist nicht.</p><p>Gibt es keinen Vorzeichenwechsel, prüfe zuerst, ob die Funktion überhaupt eine Nullstelle hat.</p>`,
  ()=>`<div class="neben"><table><thead><tr><th>Fall</th><th style="text-align:left">Beispiel</th></tr></thead><tbody>${[['Waagerechte Tangente: f′(xₙ) = 0, kein nächster Wert',`${DM}, Startwert 1`],['Kreislauf: Die Werte wiederholen sich',`${KM}, Startwert 1: 1, −1, 1, …`],['Andere Nullstelle als gesucht',`${DM}, Startwert 0,95: landet bei −1,8794, nicht bei 1,5321`],['Abseits: Wert passt nicht zur Aufgabe','Tablette, Startwert 1 Stunde: −0,18 Stunden'],['Keine Nullstelle: Der Graph trifft die x-Achse nicht',`${M(f_(X)+o('=')+p2+o('+')+n(1))}, jeder Startwert`]].map(z=>`<tr><td>${z[0]}</td><td style="text-align:left">${z[1]}</td></tr>`).join('')}</tbody></table></div>
   <p>Hilfe: einen anderen Startwert wählen, weiter weg von Hoch- und Tiefpunkten. Vorher mit einer Skizze oder einem Vorzeichenwechsel prüfen, ob es überhaupt eine Nullstelle gibt.</p>`,
- ()=>`<div class="merke2"><ol class="liste"><li><strong>Gleichung:</strong> Die Frage als Gleichung schreiben und alles auf eine Seite bringen: f(x) = 0.</li><li><strong>Ableitung:</strong> f′ bilden.</li><li><strong>Startwert:</strong> Mit Skizze oder Wertetabelle in der Nähe der gesuchten Nullstelle wählen.</li><li><strong>Rechnen:</strong> Newton-Schritte ausführen, bis die benötigten Stellen feststehen. Mit der Probe sichern.</li><li><strong>Antwort:</strong> Prüfen, ob die Nullstelle zur Frage passt. Einheit angeben und sinnvoll runden.</li></ol></div>
+ ()=>`<div class="merke"><h3>Merke</h3><ol class="liste"><li><strong>Gleichung:</strong> Die Frage als Gleichung schreiben und alles auf eine Seite bringen: f(x) = 0.</li><li><strong>Ableitung:</strong> f′ bilden.</li><li><strong>Startwert:</strong> Mit Skizze oder Wertetabelle in der Nähe der gesuchten Nullstelle wählen.</li><li><strong>Rechnen:</strong> Newton-Schritte ausführen, bis die benötigten Stellen feststehen. Mit der Probe sichern.</li><li><strong>Antwort:</strong> Prüfen, ob die Nullstelle zur Frage passt. Einheit angeben und sinnvoll runden.</li></ol></div>
   <p>Sucht man die Schnittstelle zweier Graphen, ist f die Differenz der beiden Funktionen.</p>
   <h3>Beispiel</h3><p>Wann sinkt die Konzentration ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)} unter 5 mg pro Liter?</p>
   <ol class="liste"><li>${M(f_(T)+o('=')+FTAB)}</li><li>${M(fs_(T)+o('=')+FTABS)}</li><li>Das Maximum liegt bei 2 Stunden, das Ende rechts davon. Startwert: 5</li><li>5 → 6,3029 → 6,5169 → 6,5234 → 6,5234. Probe: f(6,5225) &gt; 0 und f(6,5235) &lt; 0, also t ≈ 6,523.</li><li>0,523 · 60 ≈ 31. Im Modell endet die Wirkung nach etwa 6 Stunden und 31 Minuten.</li></ol>`
@@ -1393,7 +1414,7 @@ function regelnBauen(){
   HEFT.map((e,q)=>frei(q)||Z.alle?`<section class="regel${frei(q)?'':' vorab'}"><h2 tabindex="-1"><span class="nr">${q+1}</span>${e[0]}</h2>${REGEL[q]()}<p class="quelle">${!frei(q)?`Noch nicht erarbeitet, gehört zu Station ${e[1]}`:q===1?'Vorwissen, aufgefrischt in Station 2':`Erarbeitet in Station ${e[1]}`}<button class="btn text" data-link="${e[3]}">In der Station ansehen</button></p></section>`
     :`<section class="regel offen"><h2><span class="nr">${q+1}</span>${e[0]}</h2><p class="spaeter">Kommt in Station ${e[1]} dazu.</p></section>`).join('')+
   (zahl===HEFT.length?'':`<div class="ralle">${Z.alle?'<button class="btn text" data-ralle="aus">Nur erarbeitete Regeln zeigen</button>'
-    :`<button class="btn text" data-ralle="frage" aria-expanded="false" aria-controls="rfrage">Alle Regeln anzeigen</button><div class="hinweis" id="rfrage" tabindex="-1" hidden><p>Hier stehen auch Ergebnisse, die du in den Stationen selbst entdeckst. Zum Wiederholen ist das ideal. Beim ersten Durcharbeiten lohnt es sich zu warten.</p><div class="zeile"><button class="btn" data-ralle="an">Trotzdem anzeigen</button><button class="btn" data-ralle="warten">Lieber warten</button></div></div>`}</div>`);
+    :`<button class="btn text" data-ralle="frage" aria-expanded="false" aria-controls="rfrage">Alle Regeln anzeigen</button><div class="hinweis" id="rfrage" tabindex="-1" hidden><h3>Vorher überlegen</h3><p>Hier stehen auch Ergebnisse, die du in den Stationen selbst entdeckst. Zum Wiederholen ist das ideal. Beim ersten Durcharbeiten lohnt es sich zu warten.</p><div class="zeile"><button class="btn" data-ralle="an">Trotzdem anzeigen</button><button class="btn" data-ralle="warten">Lieber warten</button></div></div>`}</div>`);
   const rp=$('#rp');if(rp)new Plot(rp,[-.2,2.6,-6,8.4],p=>tangBild(p,2),{h:220,alt:'Graph mit Tangente in x0, die die x-Achse bei x1 nahe der Nullstelle schneidet'}).render();
 }
 
@@ -1403,7 +1424,7 @@ const frei=q=>Z.frei.includes(q);
 function heftBauen(){
   heft.innerHTML=`<header><h2 tabindex="-1">Merkheft</h2><button class="btn" data-heftzu>Zurück zur Aufgabe</button></header><div class="body">`+
   HEFT.map((e,q)=>{const da=frei(q),auf=da||offenHeft.has(q);
-   return `<section class="eintrag ${da?'':'offen'}"><h3>${e[0]}</h3>${auf?e[2]+`<button class="btn text" data-link="${e[3]}">Ausführlich in Station ${e[1]}</button>`:`<p class="spaeter">Kommt in Station ${e[1]} dazu.</p><button class="btn text" data-auf="${q}">Trotzdem ansehen</button>`}</section>`}).join('')+
+   return `<section class="eintrag ${da?'':'offen'} ${auf?'merke':''}"><h3>${auf?'Merke: ':''}${e[0]}</h3>${auf?e[2]+`<button class="btn text" data-link="${e[3]}">Ausführlich in Station ${e[1]}</button>`:`<p class="spaeter">Kommt in Station ${e[1]} dazu.</p><button class="btn text" data-auf="${q}">Trotzdem ansehen</button>`}</section>`}).join('')+
   `<div class="zeile" style="margin-top:20px"><button class="btn" data-link="regeln">Ausführlicher Regelaufschrieb</button><button class="btn" data-druck>Merkheft drucken</button></div></div>`;
   if($('#hp'))new Plot($('#hp'),[-.2,2.6,-6,8.4],p=>tangBild(p,2),{h:190,klein:true,alt:'Graph mit Tangente, die die x-Achse nahe der Nullstelle schneidet'}).render();
 }
@@ -1779,7 +1800,7 @@ function Sprung(root,{f,d,view,x0:s0,N=6,wahl=null,v='x',ax=null,nst=[],alt,nach
     for(let q=0;q<j;q++){const a=B[q],y=f(a),z=B[q+1],e=.06*(z-a),m=d(a),op=q===j-1?1:.35;t+=p.line(a,0,a,y,'var(--axis)',`stroke-dasharray="3 4" opacity="${op}" style="stroke-width:1.5"`)+p.line(a-e,y-m*e,z+e,m*e,'var(--tang)',`stroke-dasharray="7 5" opacity="${op}"`)+p.dot(a,y,'var(--axis)',4)}
     t=p.curve(f)+t+p.line(x,0,x,f(x),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
     if(stopp&&k===B.length)t+=p.line(view[0],f(x),view[1],f(x),'var(--tang)','stroke-dasharray="7 5"');
-    nst.forEach(([r,b,c])=>{const rx=p.X(r),ry=p.Y(0);t+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="${c||'var(--text)'}" stroke="#fff" stroke-width="1.5"/>`+(b?p.txt(rx,ry-14,b,c||'var(--text)'):'')});
+    nst.forEach(([r,b])=>{const rx=p.X(r),ry=p.Y(0);t+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`+(b?p.txt(rx,ry-14,b,'var(--text)'):'')});
     B.slice(0,j).forEach(a=>t+=p.dot(a,0,'var(--axis)',4.5));t+=p.dot(x,0,'var(--naeh)')+p.dot(x,f(x),'var(--naeh)');
     const L=[];B.slice(0,j+1).forEach((a,q)=>{if(!L.some(l=>Math.abs(l.x-a)<1e-9))L.push({x:a,k:q,col:q===j?'var(--naeh)':'var(--text2)'});else{const l=L.find(l=>Math.abs(l.x-a)<1e-9);l.k=q;if(q===j)l.col='var(--naeh)'}});
     return t+p.labels(L,f)},{alt:alt||'Graph mit den Tangenten des Newton-Verfahrens. Der aktuelle Schritt steht daneben als Text.',ax,v});
@@ -1790,7 +1811,8 @@ function Sprung(root,{f,d,view,x0:s0,N=6,wahl=null,v='x',ax=null,nst=[],alt,nach
   if(wahl)$(`#${u}s`).addEventListener('change',e=>{const w=zahl(e.target.value);if(w===null||w<wahl[0]||w>wahl[1]){$(`#${u}c`).textContent=`Wähle einen Startwert von ${de(wahl[0])} bis ${de(wahl[1])}.`;return}s=w;k=0;bahn();ui()});
   if(zu)document.addEventListener('click',function auf(e){const b=e.target.closest(`[data-f="${nach}"],[data-w="${nach}"]`);if(!b)return;const i=$('#f'+nach);if(i?zahl(i.value)===null:!$(`input[name=w${nach}]:checked`))return;zu=false;$(`#${u}h`).remove();document.removeEventListener('click',auf);ui()});
   bahn();ui()}
-const ZF=['#2F5DB3','#B0307A','#8A5A2B'],ZN=DF.nst.map((r,q)=>[r,'ABC'[q],ZF[q]]);
+/* Farben der drei Ziele: hell, dunkel, ocker; dazu Muster und Buchstabe */
+const ZF=['#4280D7','#A32966','#A08A1C'],ZN=DF.nst.map((r,q)=>[r,'ABC'[q],ZF[q]]);
 Sprung($('#sp51'),{...DF,view:[-3,3,-5,5],x0:1,wahl:[-2.5,2.5],nst:ZN.map(z=>[z[0]]),nach:'51b'});
 Sprung($('#sp52'),{...KF,view:[-3,3,-8,8],x0:1,N:8,wahl:[-2.5,2.5],nst:[[-Math.sqrt(5)],[0],[Math.sqrt(5)]],nach:'52b'});
 Sprung($('#sp53'),{...DF,view:[-3,3,-7.5,5],x0:.95,nst:ZN,nach:'53a'});
@@ -1805,17 +1827,17 @@ const nahA=x=>DF.nst.map((r,q)=>[Math.abs(r-x),q]).sort((a,b)=>a[0]-b[0])[0][1];
   <div class="zeile"><button class="btn" id="k54z">20 auf einmal</button><button class="btn" id="k54l" aria-pressed="false">Ausschnitt 0,8 bis 1</button><button class="btn" id="k54v" disabled title="Teste zuerst fünf Startwerte.">Ganze Karte</button><button class="btn" id="k54n">Zurücksetzen</button></div></div></div>`;
  const GV=[-2.6,2.6,-6.6,4.6],LV=[.795,1.005,-1.6,.7];
  const p=new Plot($('.plot',root),GV,p=>{const y=p.h-38,bh=26;let t=`<defs><pattern id="k54B" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="${ZF[1]}"/><rect width="2" height="7" fill="#fff" opacity=".55"/></pattern><pattern id="k54C" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="${ZF[2]}"/><circle cx="3.5" cy="3.5" r="1.3" fill="#fff" opacity=".7"/></pattern></defs>`;
-  const fl=['var(--A)','url(#k54B)','url(#k54C)'];fl[0]=ZF[0];
-  t+=p.curve(DF.f,'var(--text)');ZN.forEach(([r,b,c])=>{const rx=p.X(r),ry=p.Y(0);if(rx>0&&rx<p.w)t+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`+p.txt(rx,ry-14,b,c)});
+  const fl=[ZF[0],'url(#k54B)','url(#k54C)'];
+  t+=p.curve(DF.f,'var(--text)');ZN.forEach(([r,b,c])=>{const rx=p.X(r),ry=p.Y(0);if(rx>0&&rx<p.w)t+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="${c}" stroke="#fff" stroke-width="1.5"/>`+p.txt(rx,ry-14,b,'var(--text)')});
   t+=`<rect x="0" y="${y-22}" width="${p.w}" height="${p.h-y+22}" fill="#fff"/><rect x="0" y="${y}" width="${p.w}" height="${bh}" fill="var(--subtle)" stroke="var(--border)"/>`;
-  if(voll){let a=0,c=zielA(p.x(.5));for(let q=1;q<=p.w;q++){const z=q<p.w?zielA(p.x(q+.5)):-9;if(z!==c){if(c>=0){t+=`<rect x="${a}" y="${y}" width="${q-a}" height="${bh}" fill="${fl[c]}"/>`;if(q-a>18)t+=p.txt((a+q)/2,y-6,'ABC'[c],ZF[c])}a=q;c=z}}}
-  else{const L=[...P].filter(([x])=>x>=p.view[0]&&x<=p.view[1]).sort((a,b)=>a[0]-b[0]);let lx=-99;L.forEach(([x,z])=>{const px=p.X(x);if(z<0)t+=`<line x1="${px}" x2="${px}" y1="${y}" y2="${y+bh}" stroke="var(--text)" stroke-width="2"/>`;else{t+=`<rect x="${px-3}" y="${y}" width="6" height="${bh}" fill="${ZF[z]}"/>`;if(px-lx>11){t+=p.txt(px,y-6,'ABC'[z],ZF[z]);lx=px}}})}
-  const px=p.X(s);if(px>=0&&px<=p.w)t+=p.line(s,0,s,DF.f(s),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.dot(s,0,'var(--naeh)');return t},{alt:'Graph mit den Nullstellen A, B und C. Darunter ein Streifen, der zu jedem getesteten Startwert zeigt, bei welcher Nullstelle er landet.'});
+  if(voll){let a=0,c=zielA(p.x(.5));for(let q=1;q<=p.w;q++){const z=q<p.w?zielA(p.x(q+.5)):-9;if(z!==c){if(c>=0){t+=`<rect x="${a}" y="${y}" width="${q-a}" height="${bh}" fill="${fl[c]}"/>`;if(q-a>18)t+=p.txt((a+q)/2,y-6,'ABC'[c],'var(--text)')}a=q;c=z}}}
+  else{const L=[...P].filter(([x])=>x>=p.view[0]&&x<=p.view[1]).sort((a,b)=>a[0]-b[0]);let lx=-99;L.forEach(([x,z])=>{const px=p.X(x);if(z<0)t+=`<line x1="${px}" x2="${px}" y1="${y}" y2="${y+bh}" stroke="var(--text)" stroke-width="2"/>`;else{t+=`<rect x="${px-3}" y="${y}" width="6" height="${bh}" fill="${ZF[z]}"/>`;if(px-lx>11){t+=p.txt(px,y-6,'ABC'[z],'var(--text)');lx=px}}})}
+  const px=p.X(s);if(px>=0&&px<=p.w)t+=p.line(s,0,s,DF.f(s),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.dot(s,0,'var(--text)',7,false);return t},{alt:'Graph mit den Nullstellen A, B und C. Darunter ein Streifen, der zu jedem getesteten Startwert zeigt, bei welcher Nullstelle er landet.'});
  const info=t=>{const w=[...P].filter(([x,z])=>z>=0&&z!==nahA(x)).length;$('#k54i').innerHTML=t+` <span style="color:var(--text2)">Getestet: ${P.size}, davon ${w} nicht bei der nächstgelegenen Nullstelle.</span>`;const v=$('#k54v');v.disabled=P.size<5;if(P.size>=5)v.removeAttribute('title')};
  const set=v=>{s=Math.max(-2.5,Math.min(2.5,Math.round(v*1e3)/1e3));$('#k54s').value=de(s,3);p.render()};
  ziehbar(p,set);
  $('#k54t').addEventListener('click',()=>{const v=zahl($('#k54s').value);if(v===null||v<-2.5||v>2.5){$('#k54i').textContent='Gib einen Startwert von −2,5 bis 2,5 ein.';return}s=v;const z=zielA(v);P.set(v,z);p.render();
-  info(z<0?`Bei ${de(v)} ist die Tangente waagerecht. Hier gibt es kein Ziel.`:`${de(v)} landet bei <strong style="color:${ZF[z]}">${'ABC'[z]}</strong> (${de(DF.nst[z])}).${z===nahA(v)?'':` Näher am Startwert liegt ${'ABC'[nahA(v)]}.`}`)});
+  info(z<0?`Bei ${de(v)} ist die Tangente waagerecht. Hier gibt es kein Ziel.`:`${de(v)} landet bei <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${ZF[z]}" aria-hidden="true"></span> <strong>${'ABC'[z]}</strong> (${de(DF.nst[z])}).${z===nahA(v)?'':` Näher am Startwert liegt ${'ABC'[nahA(v)]}.`}`)});
  $('#k54z').addEventListener('click',()=>{const a=lupe?.8:-2.45,b=lupe?.999:2.45;for(let q=0;q<20;q++){const x=Math.round((a+(b-a)*(q+.5)/20)*1e3)/1e3;P.set(x,zielA(x))}p.render();info(`20 Startwerte zwischen ${de(lupe?.8:-2.5)} und ${de(lupe?1:2.5)} sind eingetragen.`)});
  $('#k54l').addEventListener('click',e=>{lupe=!lupe;p.view=lupe?LV:GV;e.target.textContent=lupe?'Ganzer Bereich':'Ausschnitt 0,8 bis 1';e.target.setAttribute('aria-pressed',lupe);if(lupe&&(s<.8||s>1))set(.9);p.render()});
  $('#k54v').addEventListener('click',e=>{voll=!voll;e.target.textContent=voll?'Nur getestete zeigen':'Ganze Karte';p.render()});
@@ -2001,7 +2023,7 @@ NACH[72]=()=>{$('#d72').hidden=!erl.has('72a')};
   for(const a of K){for(const dir of[0,1]){let d='';K.forEach((b,q)=>{const[u,v]=dir?[a,b]:[b,a];d+=(q?'L':'M')+P(u,v,z(u,v,h))});g+=`<path d="${d}" fill="none" stroke="var(--f)" stroke-width="1.6"/>`}}
   const e=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>P(u,v,gx*u+gy*v)).join('L');
   el.innerHTML=`<svg viewBox="0 0 360 320" role="img" aria-label="Gewölbte Fläche mit ihrer Tangentialebene, ${2**s}-fach vergrößert" style="display:block;width:100%;max-width:440px;margin:0 auto;background:#fff;border-radius:12px">${g}<path d="M${e}Z" fill="var(--tang)" fill-opacity=".16" stroke="var(--tang)" stroke-width="2" stroke-dasharray="7 5"/><circle cx="180" cy="135" r="6" fill="var(--naeh)" stroke="#fff" stroke-width="1.5"/></svg>`;
-  $('#c74').textContent=`Vergrößerung: ${2**s}-fach. Blau ist die Fläche, grün gestrichelt die Ebene, die sie im markierten Punkt berührt.`;$('#n74').disabled=s===H.length-1;$('#w74').disabled=s===0};
+  $('#c74').textContent=`Vergrößerung: ${2**s}-fach. Das blaue Netz ist die Fläche. Die Ebene mit gestricheltem Rand (grün) berührt sie im markierten Punkt.`;$('#n74').disabled=s===H.length-1;$('#w74').disabled=s===0};
  $('#n74').addEventListener('click',()=>{if(s<H.length-1)s++;bild()});$('#w74').addEventListener('click',()=>{if(s)s--;bild()});$('#z74').addEventListener('click',()=>{s=0;bild()});bild()}
 {const p=new Plot($('#p74b'),[-.7,5.4,-1.2,3.2],p=>p.curve(x=>2.6-.45*x,'var(--tang)')+p.curve(x=>-.6+.62*x,'var(--f)')+p.txt(p.X(.35),p.Y(2.44)-12,'Ebene 1','var(--tang)','text-anchor="start"')+p.txt(p.X(4.35),p.Y(2.1)-14,'Ebene 2','var(--f)','text-anchor="end"')+p.dot(3.2/1.07,2.6-.45*3.2/1.07,'var(--naeh)'),{h:240,alt:'Zwei Geraden von oben gesehen, die sich in einem Punkt schneiden'});
  NACH[74]=()=>{$('#d74').hidden=!erl.has('74b');p.render()}}
@@ -2028,7 +2050,7 @@ Object.assign(WAHL,{
  '73c':{r:'a',ok:['Richtig','Die vielen Stellen täuschen eine Genauigkeit vor, die es nicht gibt.'+WARUM('Das Verfahren löst die Gleichung sehr genau. Der Messwert darin ist aber ungenau. Schon die erste Nachkommastelle des Radius ist nicht sicher.')],
   b:['Das kann keine Rechnung','Das Verfahren kennt nur den Messwert, nicht den wahren Wert.','Wie genau ist der Radius nach Aufgabe b überhaupt bekannt?'],c:['Das zeigen sie nicht','Das Verfahren liefert auch zu einem falschen Messwert viele Nachkommastellen.','Wie genau ist der Radius nach Aufgabe b überhaupt bekannt?']},
  '74a':{r:'b',ok:['Richtig','Aus der Nähe sieht die Fläche wie eine Ebene aus.'+WARUM('Die Krümmung fällt umso weniger auf, je näher man herangeht. Genauso war es in Station 3 bei Graph und Tangente. Die Ebene heißt Tangentialebene.')],
-  a:['Schau genauer hin','Eine Kugel ist gekrümmt. Was passiert mit der Krümmung, wenn du näher herangehst?','Drück mehrmals auf „Näher heran“.'],c:['Fast der richtige Gedanke','Bei einer Kurve stimmt das: Sie sieht aus der Nähe wie eine Gerade aus. Hier ist es aber eine Fläche.','Vergleiche die blaue Fläche mit der grünen.']},
+  a:['Schau genauer hin','Eine Kugel ist gekrümmt. Was passiert mit der Krümmung, wenn du näher herangehst?','Drück mehrmals auf „Näher heran“.'],c:['Fast der richtige Gedanke','Bei einer Kurve stimmt das: Sie sieht aus der Nähe wie eine Gerade aus. Hier ist es aber eine Fläche.','Vergleiche das blaue Netz mit der gestrichelten grünen Ebene.']},
  '74b':{r:'b',ok:['Richtig','Die Ebene hat die Höhe 0 entlang einer Geraden.'+WARUM('Eine einzige Gleichung legt zwei Unbekannte also nicht fest, es bleiben unendlich viele Punkte übrig. Mit einer zweiten Gleichung kommt eine zweite Ebene dazu. Die beiden Geraden schneiden sich in der Regel in genau einem Punkt, wie im Bild. So wird aus einem Newton-Schritt ein lineares Gleichungssystem.')],
   a:['Das gilt für eine Gerade','Eine schräge Gerade trifft die x-Achse in genau einem Punkt. Eine Ebene ist aber in zwei Richtungen ausgedehnt.','Stell dir ein schräges Dach vor, das ins Wasser ragt. Wie sieht die Linie aus, an der es das Wasser berührt?'],c:['Nur wenn sie waagerecht liegt','Eine waagerechte Ebene über oder unter der Höhe 0 trifft sie nie. Hier ist die Ebene aber schräg.','Stell dir ein schräges Dach vor, das ins Wasser ragt.']},
  '74c':{r:'a',ok:['Richtig','Alle Unterschiede zwischen Rechnung und Messung sollen null sein.'+WARUM('In Schritt 2 war f die berechnete Spannung minus die gemessene. Bei der EIT gibt es viele Messwerte, also viele solcher Gleichungen gleichzeitig.')],
@@ -2107,6 +2129,9 @@ $$('[data-eig]').forEach(el=>{const id=el.dataset.eig;el.value=Z.text[id]||'';if
  el.addEventListener('input',()=>{Z.text[id]=el.value;sichern();if(el.value.trim().length>=20)eigFrei(id)})});
 
 /* ---------- Start ---------- */
+/* Überschrift jeder Arbeitsfläche: „Üben“ beim Anwenden, sonst „Erkunden“ */
+const UEBEN=[14,22,36,45,46,56,57,64,67,75];
+KEYS.forEach(key=>$$('.karte.erk',$('#s'+key)).forEach(e=>{const p=document.createElement('p');p.className='kopf';p.textContent=e.classList.contains('eig')||UEBEN.includes(key)?'Üben':'Erkunden';e.prepend(p)}));
 heftBauen();if(Z.test.aus)testAus(false);
 KEYS.forEach(key=>{if(Z.fertig.includes(key))fertig(key)});
 addEventListener('hashchange',()=>zeige());
