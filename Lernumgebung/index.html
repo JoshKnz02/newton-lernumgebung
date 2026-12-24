@@ -569,16 +569,19 @@ const S1=[
  fund:'Manche Gleichungen lassen sich mit bekannten Verfahren exakt lösen, andere nicht. Für diese braucht man ein Näherungsverfahren.',
  next:'Halte fest, was eine exakte Lösung von einer Näherungslösung unterscheidet.',btn:'Weiter: Merken'},
 {titel:'Exakte Lösung und Näherung',
- auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Löse danach die kleine Aufgabe darunter.`,
- html:`<div class="merke"><h2>Merke</h2><p>Nicht jede Gleichung lässt sich durch Umformen lösen. Steht die Unbekannte zum Beispiel als Faktor und gleichzeitig im Exponenten, kommt man mit den Funktionen aus der Schule meist nicht ans Ziel. Für andere Gleichungen gibt es zwar eine Formel, sie ist aber sehr kompliziert.</p><p>Dann bestimmt man eine <strong>Näherungslösung</strong> mit einem Näherungsverfahren. Zu einer Näherung gehört immer die Angabe, wie genau sie ist.</p>
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Entscheide danach bei fünf Lösungen: Sind sie exakt oder eine Näherung?`,
+ html:`<div class="merke"><h2>Merke</h2><div class="zwei" style="margin-top:12px"><div><h3>Exakte Lösung</h3><ul class="liste"><li>Setzt man sie ein, stimmt die Gleichung genau.</li><li>Sie ist nicht gerundet. Oft steht dort ein Bruch, eine Wurzel oder ein Logarithmus.</li><li>Man schreibt =.</li></ul></div>
+   <div><h3>Näherungslösung</h3><ul class="liste"><li>Setzt man sie ein, stimmt die Gleichung nur ungefähr.</li><li>Sie ist gerundet, abgelesen oder mit einem Näherungsverfahren berechnet.</li><li>Man schreibt ≈ und gibt an, wie genau sie ist.</li></ul></div></div>
+   <p style="margin-top:16px"><strong>Beispiel:</strong> ${M(sup(i('e'),n(2)+X)+o('=')+n(7))}</p><div class="zwei" style="margin-top:4px"><div><p>Exakt: ${M(X+o('=')+fr(LN(n(7)),n(2)))}</p><p>Einsetzen: ${M(sup(i('e'),n(2)+o('·')+fr(LN(n(7)),n(2)))+o('=')+sup(i('e'),LN(n(7)))+o('=')+n(7))}</p></div><div><p>Näherung: x ≈ 0,973, auf drei Nachkommastellen</p><p>Einsetzen: ${M(sup(i('e'),n(2)+o('·')+n('0,973'))+o('≈')+n('7,0006'))}</p></div></div>
+   <h3 style="margin-top:20px">Wann braucht man eine Näherung?</h3><p>Manchmal gibt es eine exakte Lösung, aber man kann sie nicht durch Umformen finden. Das passiert zum Beispiel oft, wenn die Unbekannte als Faktor und gleichzeitig im Exponenten steht. Manchmal gibt es zwar eine Formel, sie ist aber sehr kompliziert. Dann bestimmt man eine Näherungslösung mit einem <strong>Näherungsverfahren</strong>.</p>
    <div class="neben" style="margin-top:12px"><table><thead><tr><th>Gleichung</th><th>exakte Lösung</th><th>Näherung</th></tr></thead><tbody>
-   <tr><td>${M(sup(i('e'),n(2)+X)+o('=')+n(7))}</td><td>${M(X+o('=')+fr(LN(n(7)),n(2)))}</td><td>x ≈ 0,9730</td></tr>
-   <tr><td>${M(p3+o('+')+X+o('−')+n(5)+o('=')+n(0))}</td><td>Formel vorhanden, aber sehr aufwendig</td><td>x ≈ 1,516</td></tr>
-   <tr><td>${M(GL)}</td><td>mit Schulmitteln nicht angebbar</td><td>t ≈ 6,5 (abgelesen)</td></tr></tbody></table></div></div>
-   <div class="karte"><h2 style="font-size:18px;line-height:26px">Exakt oder Näherung?</h2>${[[M('<msqrt><mn>2</mn></msqrt>'),'ex'],[n('1,4142').replace(/<\/?mn>/g,''),'na'],[M(fr(LN(n(7)),n(2))),'ex'],['6,5 Stunden, am Graphen abgelesen','na']].map((z,q)=>`<div class="sgz"><span class="sgl">${z[0]}</span><select id="xn${q}" aria-label="Angabe ${q+1}"><option value="">wählen …</option><option value="ex">exakt</option><option value="na">Näherung</option></select></div>`).join('')}
+   <tr><td>${M(sup(i('e'),n(2)+X)+o('=')+n(7))}</td><td>${M(X+o('=')+fr(LN(n(7)),n(2)))}</td><td>x ≈ 0,973 (drei Nachkommastellen)</td></tr>
+   <tr><td>${M(p3+o('+')+X+o('−')+n(5)+o('=')+n(0))}</td><td>Formel vorhanden, aber sehr aufwendig</td><td>x ≈ 1,516 (drei Nachkommastellen)</td></tr>
+   <tr><td>${M(GL)}</td><td>vorhanden, aber mit Schulmitteln nicht anzugeben</td><td>t ≈ 6,5 (abgelesen, auf etwa 0,1 genau)</td></tr></tbody></table></div></div>
+   <div class="karte"><h2 style="font-size:18px;line-height:26px">Exakt oder Näherung?</h2>${[M('<msqrt><mn>2</mn></msqrt>')+' als Lösung von '+M(p2+o('=')+n(2)),'1,4142 als Lösung von '+M(p2+o('=')+n(2)),'0,5 als Lösung von '+M(n(4)+X+o('=')+n(2)),M(LN(n(5)))+' als Lösung von '+M(sup(i('e'),X)+o('=')+n(5)),'6,5 Stunden, am Graphen abgelesen'].map((z,q)=>`<div class="sgz"><span class="sgl">${z}</span><select id="xn${q}" aria-label="Angabe ${q+1}"><option value="">wählen …</option><option value="ex">exakt</option><option value="na">Näherung</option></select></div>`).join('')}
    <button class="btn" id="c14" style="margin-top:12px">Prüfen</button><div class="fb" id="fb14" role="status" hidden></div></div>`,
  hilfe:null,auto:true,heft:0,
- fund:'Du weißt, warum man Näherungsverfahren braucht: Viele Gleichungen lassen sich mit den Mitteln aus der Schule nicht exakt lösen. Der Merkkasten liegt jetzt in deinem Merkheft.',
+ fund:'Du kannst eine exakte Lösung von einer Näherung unterscheiden. Du weißt auch, warum man Näherungsverfahren braucht: Viele Gleichungen lassen sich mit den Mitteln aus der Schule nicht exakt lösen. Der Merkkasten liegt jetzt in deinem Merkheft.',
  next:'Die Wirkschwelle ist nicht immer gleich: Bei stärkeren Schmerzen braucht man mehr. In Station 2 suchst du das Ende der Wirkung für andere Patienten, ohne den Graphen zu sehen.',btn:'Weiter: Station 2, Suchen'}
 ];
 
@@ -1156,7 +1159,7 @@ const S7=[
 ];
 
 const HEFT=[
- ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. Lässt sie sich nicht exakt berechnen, bestimmt man eine <strong>Näherung</strong>. Dazu gehört eine Angabe, wie genau sie ist.</p>`,'1/4'],
+ ['Nullstelle und Näherung',1,`<p>Eine Nullstelle von f ist eine Stelle x mit f(x) = 0. </p><p><strong>Exakt:</strong> Beim Einsetzen kommt genau 0 heraus. Nichts ist gerundet. Man schreibt =.</p><p><strong>Näherung:</strong> Beim Einsetzen kommt nur ungefähr 0 heraus. Man schreibt ≈ und gibt an, wie genau sie ist.</p>`,'1/4'],
  ['Tangente aufstellen',2,`<p>Die Tangente an den Graphen von f im Punkt (a | f(a)) hat die Gleichung</p><span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span><p>Beispiel: Für ${KUB} und a = 1 ist f(1) = −3 und f′(1) = 4. Die Tangente ist y = 4 · (x − 1) − 3.</p>`,'2/2'],
  ['Idee des Verfahrens',2,`<p>Nahe am Berührpunkt ist die Tangente ein guter Ersatz für den Graphen. Ihre Nullstelle ist leicht zu berechnen und dient als nächste Näherung.</p><div class="plot" id="hp"></div>`,'2/4'],
  ['Rechenvorschrift',3,`<span class="fblock">${M(NEWTON)}</span><p>Bedingung: f ist ableitbar und ${M(fs_(xn)+o('≠')+n(0))}. Man braucht einen Startwert ${M(x0)}.</p><p>Das Verfahren ist <strong>iterativ</strong>: Man wiederholt dieselbe Rechnung mit dem neuen Wert. Wird der Abstand zu einer Nullstelle dabei beliebig klein und bleibt es, sagt man: Das Verfahren <strong>konvergiert</strong> gegen sie.</p><p>Beispiel: Für ${KUB} und x₀ = 1 ist ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.</p>`,'3/4'],
@@ -1338,7 +1341,9 @@ function retBauen(){const r=$('#ret');r.hidden=!zurueck;if(zurueck)r.innerHTML=`
 /* ---------- Regelaufschrieb: dieselben Einträge wie im Merkheft, ausführlich wie ein Heftaufschrieb ---------- */
 const REGEL=[
  ()=>`<p>Eine <strong>Nullstelle</strong> einer Funktion f ist eine Stelle x, an der f(x) = 0 gilt. Am Graphen ist das eine Stelle, an der er die x-Achse schneidet oder berührt.</p>
-  <p>Viele Gleichungen lassen sich mit Schulmitteln nicht nach der Unbekannten auflösen, zum Beispiel ${M(sup(X,n(3))+o('+')+X+o('−')+n(5)+o('=')+n(0))} oder ${M(n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t'))+o('=')+n(5))}. Dann berechnet man eine <strong>Näherung</strong>.</p>
+  <h3>Exakte Lösung</h3><p>Setzt man eine exakte Lösung ein, stimmt die Gleichung genau. Sie ist nicht gerundet. Beispiel: ${M(sup(i('e'),n(2)+X)+o('=')+n(7))} hat die exakte Lösung ${M(X+o('=')+fr(LN(n(7)),n(2)))}.</p>
+  <h3>Näherungslösung</h3><p>Setzt man eine Näherungslösung ein, stimmt die Gleichung nur ungefähr. Sie ist gerundet, abgelesen oder mit einem Näherungsverfahren berechnet. Beispiel: x ≈ 0,973 für dieselbe Gleichung, denn ${M(sup(i('e'),n(2)+o('·')+n('0,973'))+o('≈')+n('7,0006'))}.</p>
+  <p>Viele Gleichungen lassen sich mit Schulmitteln nicht nach der Unbekannten auflösen, zum Beispiel ${M(sup(X,n(3))+o('+')+X+o('−')+n(5)+o('=')+n(0))} oder ${M(n(20)+i('t')+o('·')+sup(i('e'),o('−')+n('0,5')+i('t'))+o('=')+n(5))}. Eine exakte Lösung gibt es trotzdem. Man berechnet dann eine Näherung.</p>
   <div class="merke2">Zu einer Näherung gehört immer die Angabe, wie genau sie ist. Beispiel: x ≈ 1,516 auf drei Nachkommastellen genau.</div>`,
  ()=>`<p>Die Tangente an den Graphen von f im Punkt P(a | f(a)) geht durch P und hat dort dieselbe Steigung wie der Graph, also f′(a).</p>
   <div class="merke2">Tangentengleichung:<span class="fblock">${M(i('y')+o('=')+fs_(i('a'))+o('·')+kl(X+o('−')+i('a'))+o('+')+f_(i('a')))}</span></div>
@@ -1491,11 +1496,11 @@ $('#c13').addEventListener('click',()=>{const fb=$('#fb13'),w=SORT.map((z,q)=>$(
  const q=fehl[0],sp={'3aus':'Bei d) enthält die −5 kein x. Deshalb lässt sich x nicht ausklammern.','3abc':'Die Mitternachtsformel gilt nur für quadratische Gleichungen. d) ist vom dritten Grad.','4ln':'Logarithmieren hilft nur, wenn x allein im Exponenten steht. Bei e) steht x auch rechts.','1abc':'In b) steht x im Exponenten. Die Mitternachtsformel hilft da nicht.','2abc':'c) ist vom dritten Grad. Schau, ob jeder Summand ein x enthält.'}[q+w[q]];
  falsch(13,fb,`${fehl.length===1?'Eine Zuordnung stimmt':`${fehl.length} Zuordnungen stimmen`} noch nicht`,`<ul style="margin:4px 0 0 20px">${fehl.map(k=>`<li>${k===q&&sp?sp:`<strong>${'abcde'[k]})</strong> ${SORT[k][3]}`}</li>`).join('')}</ul>`)});
 /* Schritt 4: Exakt oder Näherung */
-$('#c14').addEventListener('click',()=>{const r=['ex','na','ex','na'],w=r.map((_,q)=>$('#xn'+q).value),fb=$('#fb14');
+$('#c14').addEventListener('click',()=>{const r=['ex','na','ex','ex','na'],w=r.map((_,q)=>$('#xn'+q).value),fb=$('#fb14');
  if(w.some(v=>!v))return FB(fb,'hm','Noch nicht vollständig','Wähle bei jeder Angabe aus.');
  const f=r.map((v,q)=>v===w[q]?0:q+1).filter(Boolean);
- const TX=['Was kommt heraus, wenn du diese Zahl quadrierst?','Rechne 1,4142² nach. Kommt genau 2 heraus?','Steht hier irgendwo eine gerundete Zahl?','Woher stammt der Wert 6,5? Wie genau kann man dort ablesen?'];
- f.length?FB(fb,'no','Noch nicht ganz',`<ul style="margin:4px 0 0 20px">${f.map(q=>`<li><strong>Angabe ${q}:</strong> ${TX[q-1]}</li>`).join('')}</ul>`+TIPP('Eine exakte Lösung ist ein Term ohne Rundung. Eine Näherung ist eine gerundete Dezimalzahl oder ein abgelesener Wert.')):FB(fb,'ok','Richtig',`${M('<msqrt><mn>2</mn></msqrt>')} und ${M(fr(LN(n(7)),n(2)))} sind exakt, 1,4142 und 6,5 Stunden sind Näherungen.`+WARUM(`Die ersten beiden sind Terme, die die Zahl genau beschreiben. 1,4142 ist gerundet: 1,4142² ≈ 1,99996, nicht 2. Die 6,5 Stunden wurden am Graphen abgelesen.`))});
+ const TX=['Was kommt heraus, wenn du diese Zahl quadrierst?','Rechne 1,4142² nach. Kommt genau 2 heraus?','Setze 0,5 in die Gleichung ein. Stimmt sie genau? Nicht jede Dezimalzahl ist gerundet.','Setze ln(5) für x ein. Was ergibt das? Ist hier etwas gerundet?','Woher stammt der Wert 6,5? Wie genau kann man dort ablesen?'];
+ f.length?FB(fb,'no','Noch nicht ganz',`<ul style="margin:4px 0 0 20px">${f.map(q=>`<li><strong>Angabe ${q}:</strong> ${TX[q-1]}</li>`).join('')}</ul>`+TIPP('Setze die Zahl in die Gleichung ein. Stimmt die Gleichung genau, ist die Lösung exakt. Stimmt sie nur ungefähr, ist es eine Näherung.')):FB(fb,'ok','Richtig',`${M('<msqrt><mn>2</mn></msqrt>')}, 0,5 und ${M(LN(n(5)))} sind exakt. 1,4142 und 6,5 Stunden sind Näherungen.`+WARUM(`Setzt man die ersten drei ein, stimmt die Gleichung genau. Auch 0,5 ist exakt, denn 4 · 0,5 = 2. Die Zahl 1,4142 ist gerundet: 1,4142² ≈ 1,99996, nicht 2. Die 6,5 Stunden sind am Graphen abgelesen.`))});
 
 /* ---------- Station 2 ---------- */
 function Suche(root,{tang=false,s=5}={}){

@@ -64,7 +64,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 ### Station 1 – Eine Gleichung, die sich wehrt (ca. 15 min)
 - **Auftrag:** Am Graphen von c schätzen, wann die Wirkung endet, dann eine Umformung versuchen.
 - **Sortieraufgabe:** Welche Gleichung ist mit welchem bekannten Verfahren lösbar, welche mit keinem?
-- **Sicherung:** exakte Lösung und Näherungslösung unterscheiden.
+- **Sicherung:** exakte Lösung und Näherungslösung unterscheiden. Kriterium ist das Einsetzen: Stimmt die Gleichung genau oder nur ungefähr? Gegen die Fehlvorstellung „Dezimalzahl = Näherung“ kommt 0,5 als exakte Lösung vor.
 - **Umsetzung (4 Schritte):** Schätzen (Ende der Wirkung am Graphen ablesen) · Umformen (mehrere wählbare Umformungen, t bleibt immer an zwei Stellen, dann Frage nach dem Grund) · Sortieren (5 Gleichungen, 4 Verfahren) · Merken (Merkkasten exakt/Näherung, kleine Prüfaufgabe).
 
 ### Station 2 – Topfschlagen (ca. 20 min)
