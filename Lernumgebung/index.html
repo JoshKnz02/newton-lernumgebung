@@ -191,7 +191,10 @@ legend{font-weight:600;padding:0;margin-bottom:8px}
 .paul .fblock{flex:1 1 200px;min-width:0;margin:0}
 .tz{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--border)}
 .tz p{flex:1 1 260px}
-#test .auftrag+.auftrag{margin-top:-12px}
+.auftrag:has(+.tu){margin-bottom:14px}
+.auftrag+.auftrag{margin-top:-12px}
+.tu{font-size:18px;line-height:28px;margin:12px 0 24px;max-width:720px;background:var(--primary-soft);border-radius:12px;padding:14px 18px}
+.tu strong{color:var(--primary-h)}
 .tz b{display:block;font-size:14px;line-height:20px;color:var(--warn)}
 .tz b.j{color:var(--ok)}.tz b.u{color:var(--text2)}
 #test .karte,#terg{scroll-margin-top:84px}
@@ -488,12 +491,14 @@ const Q=(a,b)=>fr(n(a),n(b)), MQ=(a,b)=>M(Q(a,b)), FX0=fr(f_(x0),fs_(x0));
 const FB=(el,art,titel,text)=>{el.hidden=false;el.className='fb '+art;el.innerHTML=`<b>${art==='ok'?'✓ ':art==='no'?'✕ ':art==='in'?'':'! '}${titel}</b>${text}`};
 
 /* ---------- Inhalte ---------- */
+/* Hervorgehobene Zeile mit dem Arbeitsauftrag, auf jeder Seite gleich */
+const TU=x=>`<p class="tu"><strong>Dein Auftrag:</strong> ${x}</p>`;
 const STATIONEN=[
  ['Das Problem','Wann genau endet die Wirkung?','ca. 15 min','Eine Konzentrationskurve zeigt, wie lange ein Medikament wirkt. Du versuchst, das Ende der Wirkung zu berechnen, und merkst, warum bekannte Verfahren hier nicht reichen.'],
  ['Suchen','Eine Nullstelle finden, ohne den Graphen zu sehen','ca. 20 min','Wie beim Topfschlagen tippst du Stellen an und bekommst nur wenig Information zurück. Du findest heraus, wie ein Tangentenstück die Suche verbessert.'],
  ['Tangente','Der Tangente folgen und die Formel herleiten','ca. 30 min',''],
  ['Rechnen','Schritt für Schritt wie ein Algorithmus','ca. 30 min','Du führst das Verfahren rechnerisch durch, zuerst mit Hilfe, dann allein, und entscheidest, wann ein Ergebnis genau genug ist.','mit drei Vertiefungen'],
- ['Scheitern','Wann das Verfahren in die Irre führt','ca. 35 min','Du untersuchst Startwerte, bei denen das Verfahren stehen bleibt, im Kreis läuft oder eine unerwartete Nullstelle findet.','mit zwei Vertiefungen'],
+ ['Scheitern','Wann das Verfahren nicht zum Ziel führt','ca. 35 min','Du untersuchst Startwerte, bei denen das Verfahren stehen bleibt, im Kreis läuft oder eine unerwartete Nullstelle findet.','mit zwei Vertiefungen'],
  ['Anwenden','Die Anfangsfrage beantworten','ca. 50 min','Du berechnest, wann das Medikament nicht mehr wirkt, löst eine eigene Sachaufgabe und prüfst eine fremde Rechnung.','mit drei Vertiefungen'],
  ['Forschung','Außen messen, auf das Innere schließen','ca. 30 min','Du erfährst, wie Verfahren vom Newton-Typ in der medizinischen Bildgebung helfen.','Vertiefung']
 ];
@@ -525,7 +530,7 @@ const SORT=[ // Gleichung, richtiges Verfahren, Begründung
 const VERF={abc:'Mitternachtsformel (abc- oder pq-Formel)',ln:'Logarithmieren',aus:'Ausklammern und Satz vom Nullprodukt',kein:'mit keinem dieser Verfahren'};
 const S1=[
 {titel:'Wann wirkt die Tablette nicht mehr?',
- auftrag:`Die Konzentration des Schmerzmittels im Blut beschreibt ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)}, mit t in Stunden und c in mg pro Liter. Es wirkt, solange mindestens 5 mg pro Liter im Blut sind. Lies am Graphen ab, wann die Wirkung endet, und stelle die Markierung dorthin.`,
+ auftrag:`Die Konzentration des Schmerzmittels im Blut ist ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)}. Dabei ist t die Zeit in Stunden und c die Konzentration in mg pro Liter. Das Mittel wirkt, solange mindestens 5 mg pro Liter im Blut sind.`,tu:`Lies am Graphen ab, wann die Wirkung endet. Stelle die Markierung dorthin.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="e1p"></div><div class="steuer">
    <div class="feld"><label for="e1">Ende der Wirkung nach … Stunden</label><div class="zeile"><input type="range" id="e1r" min="0" max="12" step="0.1" value="9" aria-label="Markierung verschieben"><input type="text" id="e1" inputmode="decimal" value="9" style="width:86px"></div></div>
    <p class="werte" style="color:var(--text2)">Du kannst auch direkt in die Zeichnung tippen.</p>
@@ -538,7 +543,7 @@ const S1=[
  fund:'Am Graphen endet die Wirkung nach etwa 6,5 Stunden. Genauer lässt es sich nicht ablesen.',
  next:'Für eine genaue Antwort musst du eine Gleichung lösen. Versuche es.',btn:'Weiter: Gleichung umformen'},
 {titel:'Versuch, die Gleichung zu lösen',
- auftrag:`Für das genaue Ende der Wirkung muss man ${M(GL)} lösen. Probiere verschiedene Umformungen aus und beobachte, wo t danach steht. Dabei ist t > 0, deshalb darfst du durch t teilen und logarithmieren.`,
+ auftrag:`Für das genaue Ende der Wirkung muss man ${M(GL)} lösen. Es ist t > 0. Deshalb darfst du durch t teilen und logarithmieren.`,tu:`Forme die Gleichung um. Versuche, t allein auf eine Seite zu bringen. Danach erscheint eine Frage. Beantworte sie.`,
  html:`<div class="karte erk"><ol class="kette" id="u2k"></ol><p class="werte" id="u2m" aria-live="polite"></p><div class="zeile" id="u2b" style="margin-top:12px"></div></div>
    <fieldset id="q12" hidden><legend>Warum lässt sich die Gleichung nicht nach t auflösen?</legend>
    <label class="opt"><input type="radio" name="q12" value="a"> Ich habe die falschen Umformungen gewählt. Mit anderen klappt es.</label>
@@ -551,9 +556,9 @@ const S1=[
    `<p>In der Gleichung steht t an zwei Stellen: einmal als Faktor vor der e-Funktion, einmal im Exponenten.</p><ul><li>Der Logarithmus holt t aus dem Exponenten. Dafür steht das andere t danach im Logarithmus: ${M(LN(T)+o('−')+n('0,5')+T+o('=')+LN(n('0,25')))}.</li><li>Um ${M(LN(T))} aufzulösen, braucht man wieder die e-Funktion. Dann landet das andere t im Exponenten.</li></ul><p>Jede dieser Umformungen beseitigt nur eines der beiden t. Unsere Versuche allein beweisen noch nicht, dass es keinen anderen Weg gibt. Bewiesen ist aber: Für Gleichungen dieser Art gibt es keine allgemeine Lösungsformel aus den Funktionen, die du aus der Schule kennst. Trotzdem hat die Gleichung Lösungen: Du hast sie am Graphen gesehen.</p>`],
  mini:[`Zum Vergleich ohne den Faktor t: Löse ${M(n(20)+o('·')+EX+o('=')+n(5))}. Runde auf zwei Nachkommastellen.`,2.7726,`Durch 20 teilen: ${M(EX+o('=')+n('0,25'))}. Logarithmieren: ${M(o('−')+n('0,5')+T+o('=')+LN(n('0,25')))}. Durch −0,5 teilen: ${M(T+o('=')+fr(LN(n('0,25')),n('−0,5'))+o('≈')+n('2,77'))}. Das klappt, weil t hier nur an einer Stelle steht.`,.006,'Teile zuerst beide Seiten durch 20. Wende dann auf beiden Seiten ln an und teile zum Schluss durch −0,5.'],
  fund:'Mit den Funktionen aus der Schule lässt sich die Gleichung nicht nach t auflösen. Trotzdem hat sie Lösungen: Man sieht sie am Graphen.',
- next:'Nicht jede Gleichung ist so widerspenstig. Sortiere, welche sich mit bekannten Verfahren lösen lassen.',btn:'Weiter: Gleichungen sortieren'},
+ next:'Nicht jede Gleichung ist so schwer zu lösen. Sortiere, welche sich mit bekannten Verfahren lösen lassen.',btn:'Weiter: Gleichungen sortieren'},
 {titel:'Welches Verfahren passt?',
- auftrag:'Ordne jeder Gleichung das Verfahren zu, mit dem man sie exakt lösen kann. Passt keines, wähle „mit keinem dieser Verfahren“.',
+ auftrag:``,tu:`Ordne jeder Gleichung das Verfahren zu, mit dem man sie exakt lösen kann. Passt keines, wähle „mit keinem dieser Verfahren“.`,
  html:`<div class="karte erk"><div class="sortgl">${SORT.map((z,q)=>`<div class="sgz"><span class="sgl">${'abcde'[q]})&nbsp;${M(z[0])}</span><select id="sg${q}" aria-label="Verfahren für Gleichung ${'abcde'[q]}"><option value="">Verfahren wählen …</option>${Object.entries(VERF).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></div>`).join('')}</div>
    <button class="btn pri" id="c13" style="margin-top:16px">Zuordnung prüfen</button><div class="fb" id="fb13" role="status" hidden></div></div>`,
  hilfe:['Schau bei jeder Gleichung, wo x vorkommt: nur in Potenzen, nur im Exponenten oder an mehreren Stellen?',
@@ -564,8 +569,8 @@ const S1=[
  fund:'Manche Gleichungen lassen sich mit bekannten Verfahren exakt lösen, andere nicht. Für diese braucht man ein Näherungsverfahren.',
  next:'Halte fest, was eine exakte Lösung von einer Näherungslösung unterscheidet.',btn:'Weiter: Merken'},
 {titel:'Exakte Lösung und Näherung',
- auftrag:'Lies den Merkkasten. Er wird automatisch in deinem Merkheft gespeichert. Prüfe dich danach mit der kleinen Aufgabe darunter.',
- html:`<div class="merke"><h2>Merke</h2><p>Nicht jede Gleichung lässt sich durch Umformen lösen. Steht die Unbekannte zum Beispiel als Faktor und gleichzeitig im Exponenten, kommt man mit den Funktionen aus der Schule meist nicht ans Ziel. Für andere Gleichungen gibt es zwar eine Formel, sie ist aber unhandlich.</p><p>Dann bestimmt man eine <strong>Näherungslösung</strong> mit einem Näherungsverfahren. Zu einer Näherung gehört immer die Angabe, wie genau sie ist.</p>
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Löse danach die kleine Aufgabe darunter.`,
+ html:`<div class="merke"><h2>Merke</h2><p>Nicht jede Gleichung lässt sich durch Umformen lösen. Steht die Unbekannte zum Beispiel als Faktor und gleichzeitig im Exponenten, kommt man mit den Funktionen aus der Schule meist nicht ans Ziel. Für andere Gleichungen gibt es zwar eine Formel, sie ist aber sehr kompliziert.</p><p>Dann bestimmt man eine <strong>Näherungslösung</strong> mit einem Näherungsverfahren. Zu einer Näherung gehört immer die Angabe, wie genau sie ist.</p>
    <div class="neben" style="margin-top:12px"><table><thead><tr><th>Gleichung</th><th>exakte Lösung</th><th>Näherung</th></tr></thead><tbody>
    <tr><td>${M(sup(i('e'),n(2)+X)+o('=')+n(7))}</td><td>${M(X+o('=')+fr(LN(n(7)),n(2)))}</td><td>x ≈ 0,9730</td></tr>
    <tr><td>${M(p3+o('+')+X+o('−')+n(5)+o('=')+n(0))}</td><td>Formel vorhanden, aber sehr aufwendig</td><td>x ≈ 1,516</td></tr>
@@ -582,10 +587,10 @@ const SCHRITTE2=['Suchen','Tangenten-Check','Tangente nutzen','Merken'];
 const FT=f_(T).replace(/<mi>f<\/mi>/,'<mi>f</mi>');
 const S2=[
 {titel:'Suchen ohne Graph',
- auftrag:`Bei Frau B. wirkt dasselbe Schmerzmittel schon ab 4 mg pro Liter. Finde heraus, wann die Wirkung bei ihr endet. Der Graph bleibt diesmal verdeckt.`,
- html:`<div class="zwei" style="margin-bottom:20px"><div class="karte"><h2 class="ah">Die Situation</h2><p>Frau B. hat leichtere Schmerzen, deshalb genügt ihr weniger. Wir nehmen an, dass die Konzentration bei allen gleich verläuft. Nach der Einnahme wurden laufend Blutproben genommen und aufbewahrt. Das Labor untersucht nur die Proben, die du auswählst.</p></div>
+ auftrag:`Bei Frau B. wirkt dasselbe Schmerzmittel schon ab 4 mg pro Liter. Wann endet die Wirkung bei ihr? Der Graph bleibt diesmal verdeckt.`,
+ html:`<div class="zwei" style="margin-bottom:20px"><div class="karte"><h2 class="ah">Die Situation</h2><p>Frau B. hat leichtere Schmerzen, deshalb genügt ihr weniger. Wir nehmen an, dass die Konzentration bei allen gleich verläuft. Nach der Einnahme wurden laufend Blutproben genommen und aufbewahrt. Das Labor untersucht nur die Proben, die du auswählst. Zwischen 2 und 12 Stunden endet die Wirkung genau einmal.</p></div>
   <div class="karte"><h2 class="ah">Das Messgerät</h2><p>Zu einer Probe zeigt es ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(4))}.</p><ul class="liste" style="margin-top:8px"><li>Positiv: Das Mittel wirkt noch.</li><li>Negativ: Die Konzentration liegt unter der Schwelle.</li></ul><p style="margin-top:8px">Die Wirkung endet also an einer Nullstelle von f.</p></div></div>
-  <p style="margin-bottom:16px"><strong>Dein Auftrag:</strong> Zwischen 2 und 12 Stunden endet die Wirkung genau einmal. Kreise das Ende auf 0,1 Stunden genau ein. Schaffst du es mit höchstens 8 Proben?</p><div id="su21"></div>`,
+  ${TU('Finde eine Probe mit positivem und eine Probe mit negativem Messwert. Sie dürfen höchstens 0,1 Stunden auseinanderliegen. Schaffst du es mit höchstens 8 Proben?')}<div id="su21"></div>`,
  hilfe:['Was verrät dir eine einzelne Probe? Liegt das Ende der Wirkung davor oder danach?',
    'Merke dir die späteste Probe mit positivem Wert und die früheste mit negativem Wert. Dazwischen liegt das Ende. Wo bringt die nächste Probe am meisten?',
    'Wähle die Probe genau in der Mitte. Am Anfang weißt du nur: Das Ende liegt zwischen 2 und 12 Stunden. Die Mitte ist 7.',
@@ -593,10 +598,10 @@ const S2=[
    ${[[7,'0,228','7 und 12'],[9.5,'−2,356','7 und 9,5'],[8.25,'−1,333','7 und 8,25'],[7.625,'−0,631','7 und 7,625'],[7.3125,'−0,222','7 und 7,3125'],[7.15625,'−0,003','7 und 7,15625'],[7.078125,'0,111','7,078125 und 7,15625']].map((z,q)=>`<tr><td>${q+1}</td><td>${de(z[0],6)}</td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div>
    <p>Nach sieben Proben ist der Bereich schmaler als 0,1 Stunden: Bei Frau B. endet die Wirkung zwischen 7,08 und 7,16 Stunden. Dieses Vorgehen heißt <strong>Intervallhalbierung</strong>. Es führt sicher zum Ziel, wenn f <strong>stetig</strong> ist, der Graph also weder eine Lücke noch einen Sprung hat, und die Werte an den Rändern verschiedene Vorzeichen haben. Dafür ist es langsam: Es nutzt nur das Vorzeichen. Ob ein Wert knapp neben 0 liegt oder weit davon entfernt, spielt keine Rolle.</p>`],
  mini:['Das Ende liegt zwischen 7 und 8 Stunden. Welche Probe lässt du als Nächstes untersuchen? Gib ihre Zeit an.',7.5,`Die Mitte zwischen 7 und 8 ist ${M(fr(n(7)+o('+')+n(8),n(2))+o('=')+n('7,5'))}. Eine Probe in der Mitte halbiert den Bereich, ganz gleich, wie sie ausfällt.`,null,'Gesucht ist die Mitte zwischen 7 und 8: Addiere beide Zahlen und teile durch 2.'],
- fund:'Mit dem Vorzeichen allein kannst du das Ende einkreisen. Halbiert man den Bereich jedes Mal, heißt das Intervallhalbierung. Hier braucht sie sieben Proben.',
+ fund:'Mit dem Vorzeichen allein kannst du das Ende eingrenzen. Halbiert man den Bereich jedes Mal, heißt das Intervallhalbierung. Hier braucht sie sieben Proben.',
  next:'Gleich liefert das Messgerät mehr Information: eine Tangente. Prüfe vorher kurz, ob du Tangenten sicher beherrschst.',btn:'Weiter: Tangenten-Check'},
 {titel:'Kurzer Check: Tangenten',
- auftrag:'Für die nächste Runde brauchst du Tangenten. Löse die drei kurzen Aufgaben. Klappt etwas nicht, bekommst du genau dazu eine kurze Auffrischung. Wenn du dir sicher bist, kannst du den Schritt auch überspringen.',
+ auftrag:`Für die nächste Runde brauchst du Tangenten. Klappt etwas nicht, bekommst du genau dazu eine kurze Auffrischung.`,tu:`Löse die drei kurzen Aufgaben. Wenn du dir sicher bist, kannst du den Schritt überspringen.`,
  html:`<div class="karte">
    <div class="aufg"><h2 class="ah">a) Steigung</h2><p>Welche Steigung hat die Tangente an den Graphen von ${M(f_(X)+o('=')+p2)} an der Stelle x = 3?</p><div class="zeile" style="margin-top:10px"><label for="ta">Steigung</label><input type="text" id="ta" inputmode="decimal"><button class="btn pri" data-tc="a">Prüfen</button></div><div class="fb" id="tafb" role="status" hidden></div></div>
    <div class="aufg"><h2 class="ah">b) Schnitt mit der x-Achse</h2><p>Wo schneidet die Gerade ${M(i('y')+o('=')+n(2)+X+o('−')+n(3))} die x-Achse?</p><div class="zeile" style="margin-top:10px"><label for="tb">x =</label><input type="text" id="tb" inputmode="decimal"><button class="btn pri" data-tc="b">Prüfen</button></div><div class="fb" id="tbfb" role="status" hidden></div></div>
@@ -605,8 +610,8 @@ const S2=[
  fund:'Du beherrschst die Tangente: Steigung über die Ableitung, Gleichung aufstellen, Schnitt mit der x-Achse.',
  next:'Jetzt zeigt das Messgerät an jeder Probe ein Stück der Tangente. Nutze es für die Suche.',btn:'Weiter: Tangente nutzen'},
 {titel:'Das Messgerät zeigt mehr',
- auftrag:`Herr C. hat stärkere Schmerzen: Bei ihm wirkt das Mittel erst ab 8 mg pro Liter. Auch seine Blutproben sind aufbewahrt. Finde das Ende der Wirkung so genau, dass der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben?`,
- html:`<div class="karte" style="margin-bottom:20px"><h2 class="ah">Das ist neu</h2><p>Das Messgerät zeigt ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(8))} und zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente.</p></div><div id="su23"></div><fieldset id="q23" hidden><legend>Wie wählst du die nächste Probe, um schnell ans Ziel zu kommen?</legend>
+ auftrag:`Herr C. hat stärkere Schmerzen. Bei ihm wirkt das Mittel erst ab 8 mg pro Liter. Auch seine Blutproben sind aufbewahrt.`,
+ html:`<div class="karte" style="margin-bottom:20px"><h2 class="ah">Das ist neu</h2><p>Das Messgerät zeigt ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(8))} und zu jeder Probe zusätzlich die Steigung von f. Deshalb siehst du an jeder Probe ein kurzes Stück der Tangente.</p></div>${TU('Finde das Ende der Wirkung. Du bist am Ziel, wenn der Messwert zwischen −0,02 und 0,02 liegt. Schaffst du es mit höchstens 4 Proben? Nach zwei Proben erscheint eine Frage. Beantworte sie auch.')}<div id="su23"></div><fieldset id="q23" hidden><legend>Wie wählst du die nächste Probe, um schnell ans Ziel zu kommen?</legend>
    <label class="opt"><input type="radio" name="q23" value="a"> In der Mitte zwischen zwei Proben</label>
    <label class="opt"><input type="radio" name="q23" value="b"> Dort, wo die verlängerte Tangente die t-Achse schneidet</label>
    <label class="opt"><input type="radio" name="q23" value="c"> Dort, wo das Tangentenstück am steilsten ist</label>
@@ -619,7 +624,7 @@ const S2=[
  fund:'Der Schnittpunkt der Tangente mit der t-Achse ist ein sehr guter nächster Tipp. Beginnt man bei 7 Stunden, reichen vier Proben. Mit Intervallhalbierung bräuchte man bei Herrn C. für dieselbe Genauigkeit acht.',
  next:'Halte die Idee fest. In Station 3 machst du daraus eine Rechenvorschrift.',btn:'Weiter: Idee festhalten'},
 {titel:'Die Idee des Newton-Verfahrens',
- auftrag:'Lies den Merkkasten. Er wird automatisch in deinem Merkheft gespeichert. Die Bildfolge darunter zeigt die Idee noch einmal Schritt für Schritt.',
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Geh danach die Bildfolge Schritt für Schritt durch.`,
  html:`<div class="merke"><h2>Merke</h2><p><strong>Idee des Newton-Verfahrens:</strong> Man ersetzt den Graphen in der Nähe eines bekannten Punkts durch seine Tangente. Die Nullstelle der Tangente lässt sich leicht bestimmen. Sie dient als nächste Näherung. Das wiederholt man, bis die Näherung genau genug ist.</p><p>Im Vergleich: Die Intervallhalbierung nutzt nur das Vorzeichen. Ist f <strong>stetig</strong>, hat der Graph also weder eine Lücke noch einen Sprung, und hat f an den Rändern verschiedene Vorzeichen, führt sie sicher zum Ziel, aber langsam. Das Newton-Verfahren nutzt zusätzlich die Steigung und ist meist viel schneller.</p></div>
    <div class="karte erk ws"><div class="ws2"><div class="plot" id="b24"></div><div class="steuer"><p class="cap" id="b24c" aria-live="polite"></p><div class="ctl"><button class="btn" id="b24z">Schritt zurück</button><button class="btn pri" id="b24v">Schritt vor</button></div></div></div></div>`,
  hilfe:null,auto:true,heft:2,
@@ -639,7 +644,7 @@ const eig=(id,frage,stich,muster,check)=>`<div class="karte eig"><h2 class="ah">
   <div class="hl" id="e${id}m" hidden><h3>So könnte es lauten</h3>${muster}<h3 style="margin-top:16px">Vergleiche mit deinem Text</h3><ul class="liste">${check.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
 const S=[
 {titel:'Wohin führt die Tangente?',
- auftrag:`Aus der Tangentenidee soll eine Formel werden. Dafür wechseln wir von der Tablette zu ${KUB}, denn hier sind die Zahlen einfacher. Zur Tablette kehrst du in Station 6 zurück. Wir starten bei ${M(x0+o('=')+n(1))}. Du siehst ein kurzes Stück der Tangente in ${P0}. Schätze, an welcher Stelle die verlängerte Tangente die x-Achse schneidet.`,
+ auftrag:`Aus der Tangentenidee soll eine Formel werden. Wir nehmen dafür ${KUB}, denn hier sind die Zahlen einfacher. In Station 6 geht es wieder um die Tablette. Der Startwert ist ${M(x0+o('=')+n(1))}. Im Bild siehst du ein kurzes Stück der Tangente in ${P0}.`,tu:`Verlängere das Tangentenstück in Gedanken. Wo schneidet es die x-Achse? Stelle deine Vermutung ein.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p1"></div><div class="steuer">
    <div class="feld"><label for="v1">Deine Vermutung</label><div class="zeile"><input type="range" id="v1r" min="0.2" max="2.5" step="0.01" value="1.2" aria-label="Vermutung verschieben"><input type="text" id="v1" inputmode="decimal" value="1,2" style="width:86px"></div></div>
    <p class="werte" style="color:var(--text2)">Du kannst auch direkt in die Zeichnung tippen.</p>
@@ -652,7 +657,7 @@ const S=[
  fund:`Die Tangente schneidet die x-Achse bei ${M(x1+o('=')+n('1,75'))}. Diese Stelle liegt näher an der Nullstelle des Graphen als der Startwert.`,
  next:'Eine Tangente hat geholfen. Jetzt prüfst du, ob eine zweite noch näher heranführt.',btn:'Weiter: zweite Tangente legen'},
 {titel:'Lege die zweite Tangente an',
- auftrag:`Wir machen mit ${KUB} bei ${M(x1+o('=')+n('1,75'))} weiter. Drehe die Gerade um ${P1}, bis sie dort genauso steil ist wie der Graph.`,
+ auftrag:`Weiter geht es mit ${KUB} bei ${M(x1+o('=')+n('1,75'))}. Die Gerade im Bild geht durch ${P1}.`,tu:`Verändere die Steigung mit dem Regler. Die Gerade soll bei ${P1} genauso steil sein wie der Graph.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p2"></div><div class="steuer">
    <div class="feld"><label for="v2">Steigung der Geraden</label><div class="zeile"><input type="range" id="v2r" min="1" max="20" step="0.1" value="3" aria-label="Steigung verändern"><input type="text" id="v2" inputmode="decimal" value="3" style="width:86px"></div></div>
    <p class="werte" id="w2"></p><button class="btn pri" id="c2">Gerade prüfen</button></div></div><div class="fb" id="fb2" role="status" hidden></div></div>`,
@@ -664,8 +669,8 @@ const S=[
  fund:`Auch die zweite Tangente führt näher an die Nullstelle: ${M(x2)} ≈ 1,543.`,
  next:'Du hast zweimal dasselbe getan. Schau dir nun an, was passiert, wenn man es immer weiter wiederholt.',btn:'Weiter: Wiederholung beobachten'},
 {titel:'Was passiert, wenn man es wiederholt?',
- auftrag:'Der Film beginnt mit deinen beiden Schritten von 1 aus und setzt sie dann fort. Gehe ihn einzeln durch oder spiele ihn ab. Achte in der Tabelle auf den Abstand zwischen alter und neuer Näherung. Ab dem zweiten Schritt zoomt die Ansicht automatisch heran. Mit „Ganze Ansicht“ siehst du wieder den ganzen Graphen.',
- html:`<div id="film3"></div><fieldset id="q3"><legend>Wie verändert sich der Abstand zwischen zwei aufeinanderfolgenden Näherungen?</legend>
+ auftrag:`Der Film beginnt mit deinen beiden Schritten vom Startwert 1 aus. Danach geht es weiter.`,tu:`Spiele den Film ab. Lies in der Tabelle die Abstände zwischen alter und neuer Näherung. Beantworte dann die Frage.`,
+ html:`<div id="film3"></div><p class="cap2">Ab dem zweiten Schritt zoomt die Ansicht automatisch heran. Mit „Ganze Ansicht“ siehst du wieder den ganzen Graphen.</p><fieldset id="q3"><legend>Wie verändert sich der Abstand zwischen zwei aufeinanderfolgenden Näherungen?</legend>
    <label class="opt"><input type="radio" name="q3" value="a"> Er bleibt ungefähr gleich.</label>
    <label class="opt"><input type="radio" name="q3" value="b"> Er halbiert sich in jedem Schritt.</label>
    <label class="opt"><input type="radio" name="q3" value="c"> Er schrumpft jedes Mal auf weniger als die Hälfte, und zwar immer stärker.</label>
@@ -678,7 +683,7 @@ const S=[
  fund:'Wiederholt man den Schritt, rücken die Näherungen hier sehr schnell an die Nullstelle heran.',
  next:'Bisher hast du die neue Stelle abgelesen. Damit man sie genau berechnen kann, brauchst du eine Formel.',btn:'Weiter: Formel herleiten'},
 {titel:'Vom Bild zur Formel',
- auftrag:`Rechne zuerst mit Zahlen. Danach gehst du denselben Weg mit Buchstaben und erhältst eine Formel für ${M(x1)}.`,
+ auftrag:``,tu:`Rechne zuerst mit Zahlen. Geh danach denselben Weg mit Buchstaben. So erhältst du eine Formel für ${M(x1)}.`,
  html:`<div class="karte erk"><h2 class="ah">Zuerst mit Zahlen</h2><p style="margin-bottom:12px">Für ${KUB} und ${M(x0+o('=')+n(1))} ist f(1) = −3 und f′(1) = 4. Die Tangente hat also die Gleichung ${M(i('y')+o('=')+n(4)+o('·')+kl(X+o('−')+n(1))+o('−')+n(3))}. Wo trifft sie die x-Achse? Rechne auf Papier und merke dir deine Schritte.</p>${fh('34a','Schnittstelle mit der x-Achse',M(x1+o('=')))}</div>
   <div class="karte erk ws"><h2 class="ah">Jetzt allgemein</h2><p style="margin-bottom:16px">Die fünf Zeilen führen zu einer Formel für ${M(x1)}. Bringe sie in die richtige Reihenfolge. Beginne mit der Gleichung der Tangente.</p><div class="ws2"><div><ol class="sort" id="sort"></ol><div class="zeile" style="margin-top:14px"><button class="btn pri" id="c4">Reihenfolge prüfen</button></div><div class="fb" id="fb4" role="status" hidden></div></div>
    <div><div class="plot" id="p4"></div><p style="font-size:15px;line-height:23px;margin-top:10px">Die Tangente beginnt über ${M(x0)} in der Höhe ${M(f_(x0))} und trifft die x-Achse bei ${M(x1)}.</p></div></div>
@@ -698,13 +703,13 @@ const S=[
  fund:`Aus der Tangentengleichung folgt ${M(zeilen[4][0])}, falls ${M(fs_(x0)+o('≠')+n(0))}.`,
  next:'Dieselbe Rechnung gilt für jeden weiteren Schritt. Das hältst du jetzt allgemein fest.',btn:'Weiter: Regel festhalten'},
 {titel:'Das Newton-Verfahren',
- auftrag:'Lies den Merkkasten. Er wird automatisch in deinem Merkheft gespeichert. Spiele danach den Film ab und verfolge, wie Bild, Rechnung und Tabelle zusammengehören.',
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Spiele danach den Film ab. Vergleiche in jedem Schritt Bild, Rechnung und Tabelle. Erkläre das Verfahren dann in eigenen Worten.`,
  html:`<div class="merke"><h2>Merke</h2><p>Mit dem <strong>Newton-Verfahren</strong> bestimmt man Nullstellen näherungsweise. Man wählt einen Startwert ${M(x0)} und berechnet Schritt für Schritt</p><span class="fblock">${M(NEWTON)}</span><p>Dafür muss f ableitbar sein, und in jedem Schritt muss ${M(fs_(xn)+o('≠')+n(0))} gelten.</p><p>Weil man dieselbe Rechnung immer wieder mit dem neuen Wert ausführt, nennt man das Verfahren <strong>iterativ</strong>.</p><p>Bei einem passenden Startwert wird der Abstand zu einer Nullstelle beliebig klein und bleibt es. Man sagt: Das Verfahren <strong>konvergiert</strong> gegen diese Nullstelle. Garantiert ist das nicht: Es hängt von der Funktion und vom Startwert ab.</p></div><div id="film5"></div>${eig('35','Jemand hat die letzte Stunde verpasst. Erkläre ohne Formel, wie man von einer Näherung zur nächsten kommt und warum das meistens näher an die Nullstelle führt.',['parallel zur y-Achse zum Graphen','Tangente','Schnittpunkt mit der x-Achse','Der Graph verläuft nahe beim Berührpunkt fast wie …','wiederholen'],'<p>Man geht von der aktuellen Näherung parallel zur y-Achse zum Graphen und legt dort die Tangente an. Wo sie die x-Achse schneidet, liegt die nächste Näherung. Nahe beim Berührpunkt verläuft der Graph fast wie seine Tangente. Deshalb liegt ihre Nullstelle meist näher an der gesuchten Nullstelle, und sie lässt sich leicht bestimmen. An der neuen Stelle beginnt man von vorn.</p>',['Hast du gesagt, wo die Tangente angelegt wird?','Hast du gesagt, welche Stelle die nächste Näherung ist?','Hast du begründet, warum die Tangente den Graphen ersetzen darf?'])}`,
  hilfe:null,auto:true,heft:3,
  fund:'Du kennst jetzt die Rechenvorschrift und weißt, woher sie kommt. Der Merkkasten liegt ab sofort in deinem Merkheft.',
  next:'Wende die Vorschrift an drei neuen Funktionen selbst an.',btn:'Weiter: Üben'},
 {titel:'Jetzt du',
- auftrag:`Berechne jeweils ${M(x1)} mit der Rechenvorschrift. Runde auf vier Nachkommastellen, wenn nötig. Die Vorschrift findest du auch im Merkheft.`,
+ auftrag:`Die Rechenvorschrift findest du auch im Merkheft.`,tu:`Berechne jeweils ${M(x1)} mit der Rechenvorschrift. Runde auf vier Nachkommastellen, wenn nötig.`,
  html:`<div class="karte">${[['a',F.qua.ml,2],['b',row(p3,o('−'),X,o('−'),n(4)),2],['c',row(n(10),o('−'),p3),2]].map(([q,ml,s])=>`<div class="aufg"><h2 style="font-size:18px;line-height:26px;margin-bottom:8px">Aufgabe ${q}</h2><p style="margin-bottom:12px">${M(f_(X)+o('=')+ml)} mit dem Startwert ${M(x0+o('=')+n(s))}</p>
    <div class="zeile"><label for="u${q}">${M(x1+o('='))}</label><input type="text" id="u${q}" inputmode="decimal"><button class="btn pri" data-u="${q}">Antwort prüfen</button></div><div class="fb" id="fbu${q}" role="status" hidden></div></div>`).join('')}</div>`,
  hilfe:['Welche drei Werte brauchst du, um die Vorschrift auszufüllen?',
@@ -723,7 +728,7 @@ const HER=o('=')+fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">
 const F46a=row(p3,o('+'),n(4),X,o('−'),n(8)), F46b=row(p3,o('+'),X,o('−'),n(7));
 const S4=[
 {titel:'Rechne den zweiten Schritt',
- auftrag:`Den ersten Schritt für ${KUB} kennst du schon: Aus ${M(x0+o('=')+n(1))} wurde ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}. Berechne jetzt ${M(x2)}. Die drei Werte darunter führen dich dorthin. Runde auf vier Nachkommastellen, wenn nötig.`,
+ auftrag:`Den ersten Schritt für ${KUB} kennst du schon: Aus ${M(x0+o('=')+n(1))} wurde ${M(x1+o('=')+n(1)+o('−')+Q('−3',4)+o('=')+n('1,75'))}.`,tu:`Berechne jetzt ${M(x2)}. Die drei Werte darunter führen dich dorthin. Runde auf vier Nachkommastellen, wenn nötig.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p41"></div><div class="steuer">
    ${fh('41a',`Funktionswert ${M(f_(n('1,75')))}`)}${fh('41b',`Ableitung ${M(fs_(n('1,75')))}`)}${fh('41c',`Neue Näherung ${M(NN(2,1))}`)}</div></div></div>`,
  hilfe:['Welcher Wert übernimmt jetzt die Rolle, die im ersten Schritt der Startwert hatte?',
@@ -734,7 +739,7 @@ const S4=[
  fund:`Jeder Schritt läuft gleich ab: Funktionswert, Ableitung, einsetzen. Aus 1,75 wird ${M(x2+o('≈')+n('1,5429'))}.`,
  next:'Rechne nun ohne vorgegebene Zwischenschritte weiter.',btn:'Weiter: Weiterrechnen'},
 {titel:'Rechne selbst weiter',
- auftrag:`Für ${KUB} geht es mit ${M(x2+o('≈')+n('1,5429'))} weiter. Berechne ${M(xs(n(3)))} und ${M(xs(n(4)))} auf vier Nachkommastellen. Runde nur, was du aufschreibst. Im Taschenrechner rechnest du am besten mit allen Stellen weiter.`,
+ auftrag:`Für ${KUB} geht es mit ${M(x2+o('≈')+n('1,5429'))} weiter.`,tu:`Berechne ${M(xs(n(3)))} und ${M(xs(n(4)))} auf vier Nachkommastellen. Runde nur, was du aufschreibst. Rechne im Taschenrechner mit allen Stellen weiter.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>${M(f_(xn))}</th><th>${M(fs_(xn))}</th><th>${M(xn1)}</th></tr></thead><tbody id="t42"></tbody></table></div><div class="steuer">
    ${fh('42a',`a) Dritter Schritt: ${M(xs(n(3)))}`)}
    ${fh('42b',`b) Vierter Schritt: ${M(xs(n(4)))}`)}</div></div></div>`,
@@ -746,7 +751,7 @@ const S4=[
  fund:`Die Näherungen lauten 1; 1,75; 1,5429; 1,5164; 1,5160. Die Vorschrift bleibt in jedem Schritt gleich.`,
  next:'Du könntest immer weiterrechnen. Überlege, wann du aufhören darfst.',btn:'Weiter: Genau genug?'},
 {titel:'Wann ist es genau genug?',
- auftrag:`Die Nullstelle von ${KUB} soll auf drei Nachkommastellen genau angegeben werden. Entscheide, wann du aufhörst, und sichere dein Ergebnis mit einer Probe ab.`,
+ auftrag:`Die Nullstelle von ${KUB} soll auf drei Nachkommastellen genau angegeben werden.`,tu:`Bestimme zuerst, bei welcher Näherung du aufhören kannst. Prüfe das Ergebnis dann mit einer Probe.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)} auf sechs Stellen</th></tr></thead><tbody>${['1','1,75','1,542945','1,516391','1,515980','1,515980'].map((v,q)=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')}</tbody></table></div></div>
    <div>${wh('43a','a) Du rechnest Schritt für Schritt und kennst immer nur die bisherigen Werte. Bei welcher Näherung kannst du zum ersten Mal aufhören?',[`bei ${M(x2)}`,`bei ${M(xs(n(3)))}`,`bei ${M(xs(n(4)))}`]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
    <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Probe mit dem Vorzeichen</h3><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Setze diese beiden Grenzen in ${KUB} ein und runde auf vier Nachkommastellen.</p>
@@ -760,7 +765,7 @@ const S4=[
  fund:'Du hörst auf, wenn sich die benötigten Nachkommastellen nicht mehr ändern. Ein Vorzeichenwechsel an den Rundungsgrenzen sichert das Ergebnis.',
  next:'Vier Schritte haben gereicht. Schau dir an, wie schnell die Näherungen genauer werden.',btn:'Weiter: Stellen zählen'},
 {titel:'Wie schnell wird es genauer?',
- auftrag:'Hier stehen die Näherungen mit vielen Nachkommastellen. Vergleiche sie Ziffer für Ziffer mit der Nullstelle: Wie viele Nachkommastellen stimmen von links an überein?',
+ auftrag:`Hier stehen die Näherungen mit vielen Nachkommastellen.`,tu:`Vergleiche jede Näherung Ziffer für Ziffer mit der Nullstelle. Zähle von links, wie viele Nachkommastellen übereinstimmen. Beantworte dann a bis c.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>richtige Stellen</th></tr></thead><tbody id="t44"></tbody></table></div><div class="steuer">
    ${fh('44a',`a) Richtige Nachkommastellen bei ${M(xs(n(3)))}`)}${fh('44b',`b) Richtige Nachkommastellen bei ${M(xs(n(4)))}`)}</div></div>
    ${wh('44c',`c) Wie viele richtige Stellen erwartest du ungefähr bei ${M(xs(n(5)))}?`,['etwa 7','etwa 9','12 oder mehr'])}</div>`,
@@ -772,7 +777,7 @@ const S4=[
  fund:'Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt.',
  next:'Halte fest, wann man aufhört und wie man das Ergebnis absichert.',btn:'Weiter: Merken'},
 {titel:'Abbruch und Probe',heft:4,
- auftrag:'Lies den Merkkasten. Er wird automatisch in deinem Merkheft gespeichert. Beantworte danach die Frage darunter.',
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Beantworte die Frage darunter. Schreibe dann eine Antwort in eigenen Worten.`,
  html:`<div class="merke"><h2>Merke</h2><p><strong>Abbruch:</strong> Man rechnet so lange, bis sich die benötigten Nachkommastellen von einem Schritt zum nächsten nicht mehr ändern.</p><p><strong>Probe:</strong> Man setzt die beiden Rundungsgrenzen in f ein. Hat f dort verschiedene Vorzeichen und ist f dazwischen überall definiert und stetig, also ohne Lücke und ohne Sprung, liegt dort eine Nullstelle. Das Ergebnis ist gesichert. Zeigt die Probe keinen Vorzeichenwechsel, rechnet man einen Schritt weiter und prüft erneut.</p><p>Beispiel: Für x ≈ 1,516 prüft man f(1,5155) &lt; 0 und f(1,5165) &gt; 0.</p></div>
   <div class="karte erk ws">${wh('45a',`Warum landet man gerade bei einer Nullstelle? Stell dir vor, die Werte ändern sich überhaupt nicht mehr, also ${M(xn1+o('=')+xn)}. Was folgt daraus für ${M(xn)}?`,[M(fs_(xn)+o('=')+n(0)),M(f_(xn)+o('=')+n(0)),'Nichts. Das Verfahren ist stecken geblieben.'])}</div>${eig('45','Mia bestimmt eine Nullstelle von '+KUB+'. Sie rechnet, bis zweimal nacheinander gerundet 1,516 dasteht, und sagt: „Fertig, das Ergebnis ist sicher.“ Was entgegnest du ihr?',['gutes Zeichen, aber kein Beweis','Rundungsgrenzen 1,5155 und 1,5165','verschiedene Vorzeichen','stetig'],'<p>Dass sich der gerundete Wert nicht mehr ändert, ist ein gutes Zeichen, aber noch kein Beweis. Die Schritte könnten auch klein werden, bevor man nahe genug an der Nullstelle ist. Sicher ist das Ergebnis erst mit der Probe: f(1,5155) ist negativ und f(1,5165) ist positiv. Weil f stetig ist, liegt dazwischen eine Nullstelle. Alle Zahlen dazwischen ergeben gerundet 1,516.</p>',['Hast du zwischen „ändert sich nicht mehr“ und „ist gesichert“ unterschieden?','Hast du die Probe mit den Rundungsgrenzen genannt?','Hast du gesagt, was aus dem Vorzeichenwechsel folgt?'])}`,
  hilfe:[`Schau dir die Vorschrift ${M(NEWTON)} an. Welcher Teil muss null sein, damit links und rechts dasselbe steht?`,
@@ -783,7 +788,7 @@ const S4=[
  fund:'Du weißt, wann man aufhört, wie man das Ergebnis absichert und warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt.',
  next:'Führe das ganze Verfahren an zwei neuen Gleichungen selbst durch.',btn:'Weiter: Üben'},
 {titel:'Jetzt das ganze Verfahren',
- auftrag:'Bestimme die Lösungen mit dem Newton-Verfahren auf drei Nachkommastellen genau. Rechne so viele Schritte, wie du brauchst. Eine Tabelle wie in Schritt 2 hilft dir, den Überblick zu behalten.',
+ auftrag:`Eine Tabelle wie in Schritt 2 hilft dir, den Überblick zu behalten.`,tu:`Bestimme bei a und b die Lösung mit dem Newton-Verfahren auf drei Nachkommastellen genau. Rechne so viele Schritte, wie du brauchst. Beantworte dann c.`,
  html:`<div class="karte erk ws"><div class="aufg"><h2 class="ah">Aufgabe a</h2><p style="margin-bottom:12px">${M(F46a+o('=')+n(0))} mit dem Startwert ${M(x0+o('=')+n(1))}</p>${fh('46a','Lösung, auf drei Nachkommastellen','x ≈')}</div>
   <div class="aufg"><h2 class="ah">Aufgabe b</h2><p style="margin-bottom:12px">${M(p3+o('=')+n(7)+o('−')+X)} mit dem Startwert ${M(x0+o('=')+n(2))}</p>${fh('46b','Lösung, auf drei Nachkommastellen','x ≈')}</div>
   <div class="aufg"><h2 class="ah">Aufgabe c</h2>${wh('46c','Du willst das Ergebnis x ≈ 1,365 aus Aufgabe a mit einer Probe sichern. An welchen beiden Stellen prüfst du das Vorzeichen?',['bei 1,364 und 1,366','bei 1,3645 und 1,3655','bei 1,365 und 1,366'])}</div></div>`,
@@ -795,8 +800,8 @@ const S4=[
  fund:'Du kannst eine Gleichung mit dem Newton-Verfahren auf eine verlangte Genauigkeit lösen und das Ergebnis absichern.',
  next:'Hier hat das Verfahren immer funktioniert. In Station 5 untersuchst du, wann es scheitert. Wenn du magst, gibt es vorher drei Vertiefungen: ein Wettrennen, das Berechnen von Wurzeln und ein Verfahren ohne Ableitung.',btn:'Weiter: Station 5, Scheitern',btn2:['Vertiefung: Wettrennen','4/7']},
 {v:true,titel:'Wettrennen gegen die Intervallhalbierung',
- auftrag:`Beide Verfahren suchen die Nullstelle von ${KUB}. Newton startet bei 1, die Intervallhalbierung zwischen 1 und 2. Im Ziel ist, wer weniger als 0,0000001 daneben liegt. Bei der Intervallhalbierung zählt, was sicher ist. Bei Newton vergleichen wir mit der Nullstelle, die hier schon bekannt ist. Schätze zuerst, dann lass sie antreten.`,
- html:`<div class="karte erk ws">${wh('47a','Newton braucht vier Schritte. Wie oft muss man das Intervall halbieren?',['etwa 5-mal','etwa 10-mal','mehr als 20-mal'],'Schätzung prüfen').replace('<fieldset','<fieldset style="margin:0"')}
+ auftrag:`Beide Verfahren suchen die Nullstelle von ${KUB}. Welches ist schneller?`,tu:`Schätze zuerst. Starte dann das Rennen.`,
+ html:`<div class="karte" style="margin-bottom:20px"><h2 class="ah">Die Regeln</h2><ul class="liste"><li>Newton startet bei 1. Die Intervallhalbierung startet mit dem Intervall von 1 bis 2.</li><li>Im Ziel ist ein Verfahren, wenn es weniger als 0,0000001 von der Nullstelle entfernt ist.</li><li>Bei der Intervallhalbierung zählt nur, was sicher ist.</li><li>Bei Newton vergleichen wir mit der Nullstelle. Sie ist hier schon bekannt.</li></ul></div><div class="karte erk ws">${wh('47a','Newton braucht vier Schritte. Wie oft muss man das Intervall halbieren?',['etwa 5-mal','etwa 10-mal','mehr als 20-mal'],'Schätzung prüfen').replace('<fieldset','<fieldset style="margin:0"')}
   <div class="ws2" style="margin-top:24px"><div><div class="plot" id="p47"></div><p class="zinfo" style="font-size:14px;line-height:20px;color:var(--text2);margin-top:6px">Waagerecht: Schritte. Senkrecht: ungefähre Zahl der richtigen Nachkommastellen.</p></div><div class="steuer"><div class="zeile"><button class="btn" id="r47v">Eine Runde weiter</button><button class="btn" id="r47e">Bis ins Ziel</button><button class="btn" id="r47n">Neu starten</button></div><div class="neben"><table><tbody id="t47"></tbody></table></div></div></div></div>`,
  hilfe:['Wie ändert sich die Genauigkeit bei einer Halbierung? Wie war es bei Newton?',
   'Bei jeder Halbierung wird das Intervall halb so breit. Für eine weitere richtige Nachkommastelle muss es zehnmal so schmal werden.',
@@ -806,7 +811,7 @@ const S4=[
  fund:'Newton braucht 4 Schritte, die Intervallhalbierung 23. Der Vorsprung wächst, je genauer man es haben will.',
  next:'Mit dem Newton-Verfahren kann man auch Wurzeln berechnen, nur mit Grundrechenarten.',btn:'Weiter: Wurzeln',btn2:['Zurück auf den Hauptweg: Station 5','5']},
 {v:true,titel:'Wurzeln nur mit Grundrechenarten',
- auftrag:`Wie kann ein Rechner ${M('<msqrt><mn>10</mn></msqrt>')} bestimmen, wenn er nur addieren, multiplizieren und dividieren kann? Für a > 0 ist ${M('<msqrt><mi>a</mi></msqrt>')} die positive Nullstelle von ${M(f_(X)+o('=')+p2+o('−')+i('a'))}. Wende das Newton-Verfahren darauf an.`,
+ auftrag:`Stell dir einen Rechner vor, der nur addieren, subtrahieren, multiplizieren und dividieren kann. Wie kann er ${M('<msqrt><mn>10</mn></msqrt>')} bestimmen? Für a > 0 ist ${M('<msqrt><mi>a</mi></msqrt>')} die positive Nullstelle von ${M(f_(X)+o('=')+p2+o('−')+i('a'))}.`,tu:`Wende das Newton-Verfahren auf diese Funktion an. Löse dazu a bis c.`,
  html:`<div class="karte erk ws">${wh('48a',`a) Ein Schritt lautet ${M(X+o('−')+fr(p2+o('−')+i('a'),n(2)+X))}. Zu welchem Term lässt er sich vereinfachen?`,[M(X+o('+')+fr(i('a'),X)),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('+')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('−')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`)]).replace('<fieldset','<fieldset style="margin:0"')}
   <div id="d48" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>${M('<msqrt><mn>10</mn></msqrt>')} mit dem Startwert 2</h3><p style="margin:6px 0 16px">Jedes Rechteck hat den Flächeninhalt 10. Eine Seite ist die Näherung x, die andere ${M(fr(n(10),X))}. Wäre es ein Quadrat, hättest du die Wurzel gefunden. Die nächste Näherung ist der Mittelwert der beiden Seiten.</p><div id="b48" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-bottom:20px"></div>
   <div class="steuer">${fh('48b',`b) Erste Näherung ${M(x1)}`)}${fh('48c',`c) Zweite Näherung ${M(x2)}, auf vier Nachkommastellen`)}</div></div></div>`,
@@ -818,9 +823,9 @@ const S4=[
  fund:'Für x² − a wird aus dem Newton-Verfahren das Heron-Verfahren: Man bildet immer wieder den Mittelwert zweier Rechteckseiten.',
  next:'Für jeden Newton-Schritt brauchst du die Ableitung. Was, wenn du sie nicht kennst?',btn:'Weiter: Ohne Ableitung',btn2:['Zurück auf den Hauptweg: Station 5','5']},
 {v:true,titel:'Wenn man die Ableitung nicht kennt',
- auftrag:`Echte Blutproben liefern nur Messwerte, keine Steigung. Bei Frau D. wirkt das Schmerzmittel ab 6 mg pro Liter. Auch ihre Proben sind aufbewahrt, zwei hat das Labor schon untersucht. Gemessen wird ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(6))}. Ersetze die Tangente durch die Gerade durch die beiden zuletzt gemessenen Punkte.`,
+ auftrag:`Echte Blutproben liefern nur Messwerte, keine Steigung. Bei Frau D. wirkt das Schmerzmittel ab 6 mg pro Liter. Zwei ihrer Proben hat das Labor schon untersucht. Gemessen wird ${M(i('f')+kl(T)+o('=')+i('c')+kl(T)+o('−')+n(6))}.`,tu:`Nimm statt der Tangente die Gerade durch die letzten zwei Messpunkte. Berechne, wo diese Gerade die t-Achse schneidet.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p49"></div><div class="steuer"><div class="neben"><table><thead><tr><th>Probe</th><th>t in h</th><th>${M(i('f')+kl(T))}</th></tr></thead><tbody id="t49"></tbody></table></div>
-  ${fh('49a','a) Wo trifft die Gerade durch Probe 1 und 2 die t-Achse? Runde auf zwei Nachkommastellen.','t ≈')}<div id="d49" hidden>${fh('49b','b) Die Probe von dort ist jetzt auch untersucht, sie ist Probe 3. Wo trifft die Gerade durch Probe 2 und 3 die t-Achse?','t ≈')}</div></div></div></div>`,
+  ${fh('49a','a) Wo trifft die Gerade durch Probe 1 und 2 die t-Achse? Runde auf zwei Nachkommastellen.','t ≈')}<div id="d49" hidden>${fh('49b','b) Die Probe von dort ist jetzt auch untersucht, sie ist Probe 3. Wo trifft die Gerade durch Probe 2 und 3 die t-Achse? Runde auf zwei Nachkommastellen.','t ≈')}</div></div></div></div>`,
  hilfe:['Du kennst zwei Punkte einer Geraden. Wie bekommst du daraus ihre Steigung?',
   'Teile den Unterschied der Messwerte durch den Unterschied der Zeiten. Danach gehst du vor wie bei einer Tangente.',
   `Die Steigung bei a ist ${M(Q('−1,77 − 2,21','7 − 5')+o('=')+n('−1,99'))}. Von Probe 1 aus fehlen 2,21 Einheiten nach unten bis zur t-Achse. Wie weit musst du nach rechts?`,
@@ -838,7 +843,7 @@ const DM=M(f_(X)+o('=')+DF.ml), KM=M(f_(X)+o('=')+KF.ml), W3=a=>`<mroot><mrow>${
 const liste=a=>`<ul class="liste">${a.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 const S5=[
 {titel:'Eine Tangente, die nirgendwo hinführt',
- auftrag:`In Station 3 und 4 hat jeder Startwert funktioniert. In Station 2 konnte es aber schon passieren, dass eine Tangente nicht weiterhilft. Untersuche jetzt ${DM} mit dem Startwert ${M(x0+o('=')+n(1))}. Rechne und sag voraus, was passiert. Überprüfe es danach im Bild.`,
+ auftrag:`In Station 3 und 4 hat jeder Startwert funktioniert. Jetzt geht es um ${DM} mit dem Startwert ${M(x0+o('=')+n(1))}.`,tu:`Berechne bei a die Steigung. Sag bei b voraus, was passiert. Überprüfe es danach im Bild. Löse dann c.`,
  html:`<div class="karte erk ws"><div id="sp51"></div><div class="steuer" style="margin-top:24px">
   ${fh('51a',`a) Steigung der Tangente ${M(fs_(n(1)))}`)}
   ${wh('51b','b) Was passiert im ersten Schritt?',['Die nächste Näherung ist wieder 1.','Es gibt keine nächste Näherung.','Die nächste Näherung ist 0.'])}
@@ -851,7 +856,7 @@ const S5=[
  fund:'Bei einer waagerechten Tangente bricht das Verfahren ab. Knapp daneben ist die Tangente sehr flach, und der nächste Wert liegt weit weg.',
  next:'Hier war sofort Schluss. Es kann auch passieren, dass man immer weiterrechnet und trotzdem nie ankommt.',btn:'Weiter: Kreislauf'},
 {titel:'Immer weiter und doch kein Ende',
- auftrag:`Rechne für ${KM} zwei Schritte mit dem Startwert ${M(x0+o('=')+n(1))}. Was fällt dir auf?`,
+ auftrag:`Jetzt geht es um ${KM} mit dem Startwert ${M(x0+o('=')+n(1))}.`,tu:`Berechne ${M(x1)} und ${M(x2)}. Danach erscheinen c und d. Beantworte sie.`,
  html:`<div class="karte erk ws"><div id="sp52"></div><div class="steuer" style="margin-top:24px">
   ${fh('52a',`a) Erste Näherung ${M(x1)}`)}${fh('52b',`b) Zweite Näherung ${M(x2)}`)}
   <div id="d52" hidden>${wh('52c',`c) Welchen Wert hat ${M(xs(n(100)))}?`,['−1','0','1'])}${wh('52d','d) Du willst trotzdem eine Nullstelle finden. Was hilft?',['Noch mehr Schritte rechnen','Mit einem anderen Startwert beginnen','Mit mehr Nachkommastellen rechnen'])}</div></div></div>`,
@@ -863,7 +868,7 @@ const S5=[
  fund:'Die Werte können zwischen denselben Zahlen hin und her springen. Das Verfahren konvergiert dann nicht. In diesem Fall hilft nur ein anderer Startwert.',
  next:'Manchmal kommt man an einer Nullstelle an, aber an einer anderen als erwartet.',btn:'Weiter: Falsches Ziel'},
 {titel:'Welche Nullstelle findet man?',
- auftrag:`${DM} hat drei Nullstellen: A bei −1,8794, B bei 0,3473 und C bei 1,5321. Du startest bei ${M(x0+o('=')+n('0,95'))}. Sag voraus, wo du landest. Danach kannst du es im Bild verfolgen.`,
+ auftrag:`${DM} hat drei Nullstellen: A bei −1,8794, B bei 0,3473 und C bei 1,5321. Der Startwert ist ${M(x0+o('=')+n('0,95'))}.`,tu:`Sag bei a voraus, bei welcher Nullstelle du landest. Sieh dir danach die Schritte im Bild an. Löse dann b.`,
  html:`<div class="karte erk ws"><div id="sp53"></div><div class="steuer" style="margin-top:24px">
   ${wh('53a','a) Bei welcher Nullstelle landet das Verfahren?',['bei A (−1,8794)','bei B (0,3473)','bei C (1,5321)'],'Vorhersage prüfen')}
   ${fh('53b',`b) Berechne ${M(x1)} auf vier Nachkommastellen.`)}</div></div>`,
@@ -873,9 +878,9 @@ const S5=[
   `<p>Bei 0,95 liegt der Graph unter der x-Achse und fällt ganz leicht. Nach oben zur x-Achse geht es auf der Tangente deshalb nach links, und weil sie so flach ist, sehr weit:</p><span class="fblock">${M(x1+o('=')+n('0,95')+o('−')+Q('−0,9926','−0,2925')+o('≈')+n('−2,4436'))}</span><p>Von dort sind es nur noch wenige Schritte bis A: −2,4436 → −2,0238 → −1,8927 → −1,8795. Am nächsten am Startwert lag C. Der Sprung über B hinweg führt aber zu A.</p>`],
  mini:['Berechne für dieselbe Funktion und den Startwert 0,5 die erste Näherung auf vier Nachkommastellen.',1/3,`f(0,5) = −0,375 und f′(0,5) = −2,25. Also ${M(n('0,5')+o('−')+Q('−0,375','−2,25')+o('≈')+n('0,3333'))}. Hier ist der Graph steil, und man landet gleich nahe bei B.`,null,'Berechne f(0,5) = 0,5³ − 3 · 0,5 + 1 und f′(0,5) = 3 · 0,5² − 3.'],
  fund:'Das Verfahren findet nicht immer die Nullstelle, die dem Startwert am nächsten liegt.',
- next:'Untersuche das genauer: Welcher Startwert führt wohin?',btn:'Weiter: Landkarte'},
+ next:'Sieh dir das genauer an: Welcher Startwert führt wohin?',btn:'Weiter: Landkarte'},
 {titel:'Eine Landkarte der Startwerte',
- auftrag:`Teste verschiedene Startwerte für ${DM}. Jeder wird unten im Bild mit dem Buchstaben der Nullstelle markiert, bei der er landet. So entsteht nach und nach eine Karte.`,
+ auftrag:`Wir bleiben bei ${DM}. Im Bild bekommt jeder Startwert einen Buchstaben: A, B oder C. Der Buchstabe zeigt, bei welcher Nullstelle man landet. So entsteht nach und nach eine Karte.`,tu:`Teste mindestens fünf Startwerte. Trage danach mit „20 auf einmal“ weitere ein. Beantworte dann a bis c.`,
  html:`<div class="karte erk ws"><div id="lk54"></div><div class="steuer" style="margin-top:24px">
   ${fh('54a','a) Finde einen Startwert zwischen 0,8 und 1, der bei A landet.')}
   ${wh('54b','b) Wo wechseln die Buchstaben auf engem Raum?',['nahe bei den Nullstellen','zwischen Hoch- und Tiefpunkt, ein kleines Stück neben ihnen','weit außen'])}
@@ -888,7 +893,7 @@ const S5=[
  fund:'Die Karte hat große, ruhige Bereiche. Bei etwa 0,9 und bei etwa −0,65 entscheidet aber schon eine kleine Änderung des Startwerts über das Ziel.',
  next:'In Anwendungen kommt noch etwas hinzu: Nicht jeder Wert, den das Verfahren liefert, ergibt einen Sinn.',btn:'Weiter: Abseits'},
 {titel:'Ein Ergebnis, das nicht passt',
- auftrag:`Zurück zur Tablette mit der Wirkschwelle 5 mg pro Liter. Gesucht ist das Ende der Wirkung, also eine Nullstelle von ${M(i('f')+kl(T)+o('=')+n(20)+T+o('·')+EX+o('−')+n(5))}. Jemand beginnt bei 1 Stunde. Dort ist f(1) ≈ 7,1306 und f′(1) ≈ 6,0653.`,
+ auftrag:`Jetzt geht es wieder um die Tablette mit der Wirkschwelle 5 mg pro Liter. Gesucht ist das Ende der Wirkung, also eine Nullstelle von ${M(i('f')+kl(T)+o('=')+n(20)+T+o('·')+EX+o('−')+n(5))}. Jemand beginnt bei 1 Stunde. Dort ist f(1) ≈ 7,1306 und f′(1) ≈ 6,0653.`,tu:`Berechne die erste Näherung. Entscheide dann, ob sie zur Frage passt. Löse dazu a bis d.`,
  html:`<div class="karte erk ws"><div id="sp55"></div><div class="steuer" style="margin-top:24px">
   ${fh('55a','a) Erste Näherung auf vier Nachkommastellen')}
   <div id="d55" hidden>${wh('55b','b) Wie ist dieser Wert zu deuten?',['Die Wirkung endet kurz vor der Einnahme.','Er ist ein Zwischenwert der Rechnung und als Zeit hier nicht sinnvoll.','Es muss ein Rechenfehler sein.'])}
@@ -901,8 +906,8 @@ const S5=[
  mini:['Jemand startet bei 9 Stunden. Dort ist f(9) ≈ −3,0004 und f′(9) ≈ −0,7776. Berechne die erste Näherung auf zwei Nachkommastellen.',5.14,`${M(n(9)+o('−')+Q('−3,0004','−0,7776')+o('≈')+n('5,14'))}. Dieser Wert liegt rechts vom Maximum. Von dort findet man das Ende der Wirkung.`,.006,'Minus durch minus ergibt plus. Ziehe den Bruch von 9 ab.'],
  fund:'Auch wenn das Verfahren eine Nullstelle findet, musst du prüfen, ob sie zur Frage passt.',
  next:'Du kennst jetzt die wichtigsten Fälle. Halte fest, wie du sie vermeidest.',btn:'Weiter: Merken'},
-{titel:'Startwert mit Bedacht wählen',heft:[5,6],
- auftrag:'Lies die beiden Merkkästen. Sie werden automatisch in deinem Merkheft gespeichert. Beantworte danach die Frage darunter.',
+{titel:'Einen guten Startwert wählen',heft:[5,6],
+ auftrag:`Die Merkkästen werden automatisch in deinem Merkheft gespeichert.`,tu:`Lies die beiden Merkkästen. Beantworte die Frage darunter. Schreibe dann eine Antwort in eigenen Worten.`,
  html:`<div class="merke"><h2>Merke: Wenn es scheitert</h2>${liste(['<strong>Waagerechte Tangente:</strong> f′(xₙ) = 0, es gibt keinen nächsten Wert.','<strong>Kreislauf:</strong> Die Werte wiederholen sich, das Verfahren konvergiert nicht.','<strong>Anderes Ziel:</strong> Man landet bei einer anderen Nullstelle als gesucht.','<strong>Abseits:</strong> Ein Wert liegt außerhalb des Bereichs, der zur Aufgabe passt.','<strong>Keine Nullstelle:</strong> Der Graph trifft die x-Achse gar nicht. Dann kann das Verfahren gegen keine Nullstelle konvergieren.'])}</div>
   <div class="merke"><h2>Merke: Guter Startwert</h2><ol class="liste"><li>Skizze oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen und in ihrer Nähe starten.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li><li>Am Ende prüfen, ob die gefundene Nullstelle zur Frage passt.</li></ol><p><strong>Darauf kannst du dich verlassen:</strong> Startet man nahe genug an einer Nullstelle, an der die Ableitung nicht null ist, konvergiert das Verfahren gegen diese Nullstelle. Wie nahe das sein muss, weiß man vorher meist nicht. Deshalb helfen die vier Punkte.</p></div>
   <div class="karte erk ws">${wh('56a',`${DM} hat zwischen 1 und 2 eine Nullstelle, denn f(1) = −1 und f(2) = 3. Welcher Startwert ist dafür am besten geeignet?`,['1','0,95','2'])}</div>${eig('56','Tom sagt: „Hauptsache, der Startwert liegt möglichst nahe an der gesuchten Nullstelle. Dann klappt es immer.“ Hat er recht? Begründe mit einem Beispiel.',['Landkarte der Startwerte','Tiefpunkt','flache Tangente, weiter Sprung','Vergleiche zwei Startwerte: einen nahen, der scheitert, und einen weiter entfernten, der ans Ziel führt.'],`<p>Nein, nicht immer. Bei ${DM} ist zum Beispiel C bei 1,5321 gesucht. Der Startwert 0,95 liegt näher an C als der Startwert 3. Trotzdem landet man von 0,95 aus bei A und von 3 aus bei C. Bei 0,95 ist man nämlich dicht am Tiefpunkt bei 1. Dort ist die Tangente fast waagerecht, und man springt weit weg.</p><p>Etwas Richtiges ist an Toms Aussage trotzdem dran: Startet man nahe genug an einer Nullstelle, an der die Tangente nicht waagerecht ist, klappt es. Wie nahe das sein muss, weiß man vorher aber meist nicht.</p>`,['Hast du ein konkretes Gegenbeispiel genannt?','Hast du es mit der flachen Tangente begründet?','Hast du gesagt, worauf man außer der Nähe noch achten muss?'])}`,
@@ -914,9 +919,9 @@ const S5=[
  fund:'Du kennst fünf Arten, wie es schiefgehen kann, und weißt, worauf du beim Startwert achtest.',
  next:'Wende das an drei neuen Aufgaben an.',btn:'Weiter: Üben'},
 {titel:'Vorhersagen, erklären, vermeiden',
- auftrag:'Bearbeite die drei Aufgaben. Jede verlangt etwas anderes: einen schlechten Startwert erkennen, ein Scheitern erklären und einen guten Startwert selbst wählen.',
+ auftrag:`Bei a erkennst du einen schlechten Startwert. Bei b erklärst du, warum das Verfahren scheitert. Bei c wählst du selbst einen guten Startwert.`,tu:`Löse die drei Aufgaben.`,
  html:`<div class="karte erk ws"><div class="aufg"><h2 class="ah">Aufgabe a</h2><p style="margin-bottom:12px">Welchen positiven Startwert darfst du bei ${M(f_(X)+o('=')+p3+o('−')+n(12)+X+o('+')+n(5))} nicht wählen?</p>${fh('57a','Ungeeigneter Startwert',M(x0+o('=')))}</div>
-  <div class="aufg"><h2 class="ah">Aufgabe b</h2><p>Für ${M(f_(X)+o('=')+p2+o('+')+n(1))} und den Startwert 2 liefert das Verfahren:</p><p class="werte" style="margin:8px 0 4px">2; 0,75; −0,2917; 1,5685; 0,4654; −0,8415; 0,1734; −2,7970; …</p>${wh('57b','Warum kommen die Werte nicht zur Ruhe?',['Der Startwert ist schlecht gewählt.','Es wurde zu stark gerundet.','Die Funktion hat gar keine Nullstelle.'])}</div>
+  <div class="aufg"><h2 class="ah">Aufgabe b</h2><p>Für ${M(f_(X)+o('=')+p2+o('+')+n(1))} und den Startwert 2 liefert das Verfahren:</p><p class="werte" style="margin:8px 0 4px">2; 0,75; −0,2917; 1,5685; 0,4654; −0,8415; 0,1734; −2,7970; …</p>${wh('57b','Warum nähern sich die Werte keiner Zahl?',['Der Startwert ist schlecht gewählt.','Es wurde zu stark gerundet.','Die Funktion hat gar keine Nullstelle.'])}</div>
   <div class="aufg"><h2 class="ah">Aufgabe c</h2><p>Gesucht ist die Nullstelle von ${M(f_(X)+o('=')+p3+o('−')+n(4)+X+o('+')+n(1))} zwischen 1 und 2. Wähle selbst einen Startwert.</p><div class="neben" style="margin:8px 0 12px"><table><tbody><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>f(x)</th><td>1</td><td>−2</td><td>1</td><td>16</td></tr></tbody></table></div>${fh('57c','Nullstelle, auf drei Nachkommastellen','x ≈')}</div></div>`,
  hilfe:['Skizziere zu jeder Aufgabe grob den Graphen. Das zeigt dir schon viel.',
   'a) Wo ist die Ableitung null? b) Wo liegt der Scheitelpunkt der Parabel? c) Wo liegt der Tiefpunkt, und welcher Rand ist weiter davon entfernt?',
@@ -926,7 +931,7 @@ const S5=[
  fund:'Du erkennst ungeeignete Startwerte, kannst ein Scheitern erklären und wählst selbst einen guten Startwert.',
  next:'Damit bist du bereit für die Anfangsfrage: Wann genau endet die Wirkung der Tablette? Wenn du magst, gibt es vorher zwei Vertiefungen.',btn:'Weiter: Station 6, Anwenden',btn2:['Vertiefung: Doppelte Nullstelle','5/8']},
 {v:true,titel:'Wenn der Graph die Achse nur berührt',
- auftrag:`${M(f_(X)+o('=')+p3+o('−')+n(3)+X+o('+')+n(2))} hat bei x = 1 eine Nullstelle, an der der Graph die x-Achse nur berührt. Beobachte, wie schnell das Verfahren hier vom Startwert 2 aus vorankommt.`,
+ auftrag:`${M(f_(X)+o('=')+p3+o('−')+n(3)+X+o('+')+n(2))} hat bei x = 1 eine Nullstelle. Dort berührt der Graph die x-Achse nur. Der Startwert ist 2.`,tu:`Klicke mehrmals auf „Schritt vor“. Vergleiche dann in der Tabelle die Abstände. Beantworte a und b.`,
  html:`<div class="karte erk ws"><div id="sp58"></div><div class="neben" style="margin-top:20px"><table><thead><tr><th>n</th><th>${M(xn)}</th><th>Abstand zur Nullstelle 1</th></tr></thead><tbody>${[[2,'2','1'],[0,'1,5556','0,5556'],[0,'1,2979','0,2979'],[0,'1,1554','0,1554'],[0,'1,0796','0,0796'],[0,'1,0403','0,0403'],[0,'1,0203','0,0203']].map((z,q)=>`<tr><td>${q}</td><td>${z[1]}</td><td>${z[2]}</td></tr>`).join('')}</tbody></table></div><div class="steuer" style="margin-top:20px">
   ${fh('58a','a) Durch welche Zahl wird der Abstand in jedem Schritt ungefähr geteilt?')}
   ${wh('58b','b) Woran liegt es, dass es hier so langsam geht?',['Der Startwert 2 ist zu weit weg.','An der Nullstelle ist die Tangente waagerecht.','Die Rundung macht die Werte ungenau.'])}</div></div>`,
@@ -938,7 +943,7 @@ const S5=[
  fund:'Bei einer doppelten Nullstelle halbiert sich der Abstand nur noch ungefähr. Das Verfahren funktioniert, verliert aber seinen Vorsprung.',
  next:'Es geht noch schlimmer: Bei einer Funktion führt jeder Schritt weiter weg.',btn:'Weiter: Immer weiter weg',btn2:['Zurück auf den Hauptweg: Station 6','6']},
 {v:true,titel:'Jeder Schritt führt weiter weg',
- auftrag:`${M(f_(X)+o('=')+W3(X))} hat genau eine Nullstelle, nämlich 0. Sie ist hier auch für negative Zahlen erklärt, zum Beispiel ist ${M(W3(n('−8'))+o('=')+n('−2'))}. Die Ableitung ist ${M(fs_(X)+o('=')+fr(n(1),n(3)+o('·')+W3(p2)))}. Starte bei ${M(x0+o('=')+n(1))}.`,
+ auftrag:`${M(f_(X)+o('=')+W3(X))} hat genau eine Nullstelle, nämlich 0. Die Funktion ist hier auch für negative Zahlen erklärt, zum Beispiel ist ${M(W3(n('−8'))+o('=')+n('−2'))}. Die Ableitung ist ${M(fs_(X)+o('=')+fr(n(1),n(3)+o('·')+W3(p2)))}. Der Startwert ist ${M(x0+o('=')+n(1))}.`,tu:`Berechne ${M(x1)} und ${M(x2)}. Finde dann die Regel.`,
  html:`<div class="karte erk ws"><div id="sp59"></div><div class="steuer" style="margin-top:24px">
   ${fh('59a',`a) Erste Näherung ${M(x1)}`)}${fh('59b',`b) Zweite Näherung ${M(x2)}`)}
   ${wh('59c','c) Welche Regel steckt dahinter?',[M(xn1+o('=')+n('−2')+o('·')+xn),M(xn1+o('=')+n(2)+o('·')+xn),M(xn1+o('=')+n('−')+fr(n(1),n(2))+o('·')+xn)])}</div></div>`,
@@ -960,7 +965,7 @@ const RS24=row(n(900),sup(QV,n(24)),o('−'),n(42),o('·'),kl(sup(QV,n(23))+o('+
 const EV=sup(i('e'),row(n('0,5'),T)), VB=row(n(100),o('·'),EV), VF=row(VB,o('−'),n(300),T,o('−'),n(1000)), VFS=row(n(50),o('·'),EV,o('−'),n(300));
 const S6=[
 {titel:'Wo treffen sich zwei Graphen?',
- auftrag:`In Station 1 blieb die Gleichung ${M(EM(X)+o('=')+n(3)+o('−')+X)} ungelöst. Im Bild siehst du beide Seiten als Graphen. Bestimme die Stelle, an der sie sich schneiden, mit dem Newton-Verfahren.`,
+ auftrag:`In Station 1 blieb die Gleichung ${M(EM(X)+o('=')+n(3)+o('−')+X)} ungelöst. Im Bild siehst du beide Seiten als Graphen.`,tu:`Bestimme mit dem Newton-Verfahren, wo sich die Graphen schneiden. Löse dazu a bis d.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p61"></div><div class="steuer">
   ${wh('61a','a) Das Newton-Verfahren sucht Nullstellen. Von welcher Funktion f ist die gesuchte Stelle eine Nullstelle?',[M(f_(X)+o('=')+EM(X)+o('+')+n(3)+o('−')+X),M(f_(X)+o('=')+EM(X)+o('+')+X+o('−')+n(3)),M(f_(X)+o('=')+EM(X)+o('·')+kl(n(3)+o('−')+X))]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
   <div id="d61" hidden><div class="steuer" style="margin-top:24px"><p>Rechne mit ${M(f_(X)+o('=')+EM(X)+o('+')+X+o('−')+n(3))} weiter.</p>${fh('61b',`b) Startwert ${M(x0+o('=')+n(1))}: Berechne ${M(x1)} auf vier Nachkommastellen.`)}${fh('61c','c) Schnittstelle, auf drei Nachkommastellen','x ≈')}${fh('61d','d) y-Koordinate des Schnittpunkts, auf zwei Nachkommastellen','y ≈')}</div></div></div>`,
@@ -972,7 +977,7 @@ const S6=[
  fund:'Schnittstellen zweier Graphen sind Nullstellen ihrer Differenz. So löst das Newton-Verfahren auch Gleichungen, bei denen auf keiner Seite 0 steht.',
  next:'Auch die Frage nach der Tablette ist so ein Fall: Die Konzentrationskurve schneidet die Wirkschwelle. Jetzt kannst du sie beantworten.',btn:'Weiter: Tablette berechnen'},
 {titel:'Wann genau endet die Wirkung?',
- auftrag:`Zurück zur Anfangsfrage: Die Konzentration ist ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)}, und das Mittel wirkt ab 5 mg pro Liter. Gesucht ist also eine Nullstelle von ${M(f_(T)+o('=')+FTAB)}. Berechne das Ende der Wirkung auf drei Nachkommastellen.`,
+ auftrag:`Jetzt beantwortest du die Anfangsfrage. Die Konzentration ist ${M(i('c')+kl(T)+o('=')+n(20)+T+o('·')+EX)}. Das Mittel wirkt ab 5 mg pro Liter. Gesucht ist also eine Nullstelle von ${M(f_(T)+o('=')+FTAB)}.`,tu:`Berechne das Ende der Wirkung auf drei Nachkommastellen. Löse dazu a bis d.`,
  html:`<div class="karte erk ws"><div id="sp62"></div><div class="steuer" style="margin-top:24px">
   ${wh('62a','a) Welche Ableitung ist richtig?',[M(fs_(T)+o('=')+n(20)+o('·')+EX),M(fs_(T)+o('=')+FTABS),M(fs_(T)+o('=')+n('−10')+o('·')+EX)])}
   ${fh('62b','b) Wähle selbst einen Startwert für das Ende der Wirkung.',M(`<msub class="cx"><mi>t</mi>${n(0)}</msub>`+o('=')))}
@@ -986,7 +991,7 @@ const S6=[
  fund:'Das Ende der Wirkung liegt bei t ≈ 6,523 Stunden. Die Probe mit den Rundungsgrenzen sichert das Ergebnis.',
  next:'6,523 Stunden ist noch keine Antwort, mit der man im Alltag etwas anfangen kann. Mach eine daraus.',btn:'Weiter: Antwort geben'},
 {titel:'Von der Zahl zur Antwort',
- auftrag:'Die Rechnung liefert zwei Nullstellen: 0,289 Stunden (Beginn der Wirkung) und 6,523 Stunden (Ende der Wirkung). Deute sie im Zusammenhang der Aufgabe.',
+ auftrag:`Die Rechnung liefert zwei Nullstellen: 0,289 Stunden (Beginn der Wirkung) und 6,523 Stunden (Ende der Wirkung). Was bedeuten diese Zahlen für die Tablette?`,tu:`Beantworte a bis c. Schreibe dann eine Antwort in eigenen Worten.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p63"></div><div class="steuer">
   ${fh('63a','a) 6,523 Stunden sind 6 Stunden und wie viele Minuten? Runde auf ganze Minuten.')}
   ${fh('63b','b) Wie lange wirkt die Tablette insgesamt? Gib die Dauer in Stunden auf zwei Nachkommastellen an.')}</div></div>
@@ -1000,7 +1005,7 @@ const S6=[
  fund:'Die Anfangsfrage ist beantwortet: Im Modell endet die Wirkung nach etwa 6 Stunden und 31 Minuten, also nach rund sechseinhalb Stunden.',
  next:'Halte fest, wie du von einer Frage zu einer Antwort gekommen bist. Das hilft dir bei jeder neuen Aufgabe.',btn:'Weiter: Merken'},
 {titel:'Mit Newton Aufgaben lösen',heft:7,
- auftrag:'Lies den Merkkasten. Er wird automatisch in deinem Merkheft gespeichert. Danach löst du eine neue Aufgabe ganz allein nach diesem Plan.',
+ auftrag:`Der Merkkasten wird automatisch in deinem Merkheft gespeichert.`,tu:`Lies den Merkkasten. Beantworte Frage a. Löse dann die neue Aufgabe allein nach diesem Plan.`,
  html:`<div class="merke"><h2>Merke: In fünf Schritten zur Antwort</h2><ol class="liste"><li><strong>Gleichung:</strong> Die Frage als Gleichung schreiben und alles auf eine Seite bringen: f(x) = 0.</li><li><strong>Ableitung:</strong> f′ bilden.</li><li><strong>Startwert:</strong> Mit Skizze oder Wertetabelle in der Nähe der gesuchten Nullstelle wählen.</li><li><strong>Rechnen:</strong> Newton-Schritte ausführen, bis die benötigten Stellen feststehen. Mit der Probe sichern.</li><li><strong>Antwort:</strong> Prüfen, ob die Nullstelle zur Frage passt. Einheit angeben und sinnvoll runden.</li></ol></div>
   <div class="karte erk ws">${wh('64a','a) Jemand rechnet bei der Tablette richtig, erhält als Ende der Wirkung aber 0,289 Stunden. Zu welchem Schritt muss man zurück?',['Schritt 1: Gleichung','Schritt 2: Ableitung','Schritt 3: Startwert'])}</div>
   <div class="karte erk ws"><h2>Jetzt du: Wann überholt Video B?</h2><p style="margin-top:8px">Video A hat heute 1000 Aufrufe und bekommt jeden Tag 300 dazu. Video B hat heute erst 100 Aufrufe, wächst aber immer schneller. Nach t Tagen hat es ${M(i('B')+kl(T)+o('=')+VB)} Aufrufe. Die Zahlen sind erfunden.</p><p style="margin-top:8px">Geh die fünf Schritte durch und rechne auf Papier. Wenn du nicht weiterkommst, nutze die Hilfen.</p>
@@ -1013,7 +1018,7 @@ const S6=[
  fund:'Du hast einen Plan für jede Aufgabe und hast ihn allein angewendet: Gleichung, Ableitung, Startwert, Rechnen, Antwort.',
  next:'Zum Schluss prüfst du eine fremde Rechnung. Fehler zu finden ist oft schwerer, als selbst zu rechnen.',btn:'Weiter: Fehler finden'},
 {v:true,titel:'Was kostet ein Ratenkauf?',
- auftrag:'Ein Handy kostet 900 €. Du kannst es sofort bezahlen oder in 24 Monatsraten zu je 42 €. Die erste Rate ist nach einem Monat fällig. Welcher Zinssatz steckt dahinter? Stelle zuerst die Gleichung auf.',
+ auftrag:`Ein Handy kostet 900 €. Du kannst es sofort bezahlen oder in 24 Monatsraten zu je 42 €. Die erste Rate ist nach einem Monat fällig. Welcher Zinssatz steckt dahinter?`,tu:`Löse zuerst a bis c. Danach siehst du, wie aus deiner Rechnung eine Gleichung entsteht. Beantworte dann d.`,
  html:`<div class="karte erk ws"><div class="steuer">
   ${fh('65a','a) Wie viel Euro zahlst du mit Raten insgesamt mehr?')}
   <div><p>Der Händler leiht dir 900 €. Jeden Monat kommen Zinsen dazu, danach zahlst du 42 €. Nimm zum Ausprobieren 1 % Zinsen im Monat an. Die Schulden werden dann jeden Monat mit 1,01 multipliziert.</p></div>
@@ -1028,7 +1033,7 @@ const S6=[
  fund:`Der Ratenkauf führt auf ${M(FQ+o('=')+n(0))}. Die Lösung q = 1 ist beim Umformen dazugekommen und beantwortet die Frage nicht.`,
  next:'Gesucht ist die andere Lösung. Durch Umformen findest du sie nicht, mit dem Newton-Verfahren schon.',btn:'Weiter: Zinssatz',btn2:['Zurück auf den Hauptweg: Station 7','7']},
 {v:true,titel:'Welcher Zinssatz steckt dahinter?',
- auftrag:`Gesucht ist die Nullstelle von ${M(f_(QV)+o('=')+FQ)}, die nicht 1 ist. Die Ableitung ist ${M(fs_(QV)+o('=')+FQS)}.`,
+ auftrag:`Gesucht ist die Nullstelle von ${M(f_(QV)+o('=')+FQ)}, die nicht 1 ist. Die Ableitung ist ${M(fs_(QV)+o('=')+FQS)}.`,tu:`Bestimme diese Nullstelle mit dem Newton-Verfahren. Berechne daraus den Zinssatz. Löse dazu a bis e.`,
  html:`<div class="karte erk ws"><div class="neben"><table><tbody><tr><th>q</th><td>1</td><td>1,002</td><td>1,005</td><td>1,008</td><td>1,01</td></tr><tr><th>${M(f_(QV))}</th><td>0</td><td>−0,1746</td><td>−0,2685</td><td>−0,1339</td><td>0,0988</td></tr></tbody></table></div>
   <div class="steuer" style="margin-top:20px">${wh('66a','a) Welcher Startwert ist am besten geeignet?',['1','1,002','1,01'])}
   ${fh('66b','b) Beginne bei 1,01. Berechne die erste Näherung auf vier Nachkommastellen.',M(`<msub class="cx"><mi>q</mi>${n(1)}</msub>`+o('≈')))}</div>
@@ -1043,7 +1048,7 @@ const S6=[
  fund:'Hinter 24 Raten zu 42 € stecken etwa 0,93 % Zinsen im Monat und 11,7 % im Jahr. Dieser Jahreswert heißt effektiver Jahreszins. Er ist fast doppelt so hoch, wie die Werbung vermuten lässt.',
  next:'Das Newton-Verfahren findet nicht nur Nullstellen von f. Auch Hoch- und Tiefpunkte kannst du damit suchen.',btn:'Weiter: Hoch- oder Tiefpunkt',btn2:['Zurück auf den Hauptweg: Station 7','7']},
 {titel:'Was ist hier schiefgegangen?',
- auftrag:`Lena sucht die Nullstelle von ${M(f_(X)+o('=')+F67)}. Ihre Näherungen werden immer größer. Finde den Fehler und verbessere die Rechnung.`,
+ auftrag:`Lena sucht die Nullstelle von ${M(f_(X)+o('=')+F67)}. Ihre Näherungen werden immer größer.`,tu:`Finde den ersten Fehler in Lenas Rechnung. Verbessere dann die Rechnung.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p67"></div><div><h3>Lenas Rechnung</h3><ol class="kette">
   <li>1) ${M(f_(X)+o('=')+F67)}, Startwert ${M(x0+o('=')+n(2))}</li><li>2) ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(2))}</li><li>3) ${M(f_(n(2))+o('=')+n(4))} und ${M(fs_(n(2))+o('=')+n(14))}</li><li>4) ${M(x1+o('=')+n(2)+o('+')+Q(4,14)+o('≈')+n('2,2857'))}</li><li>5) ${M(x2+o('≈')+n('2,2857')+o('+')+Q('8,5129','17,6733')+o('≈')+n('2,7674'))}</li></ol></div></div>
   ${wh('67a','a) In welcher Zeile steckt der erste Fehler?',['Zeile 1','Zeile 2','Zeile 3','Zeile 4','Zeile 5'])}
@@ -1057,7 +1062,7 @@ const S6=[
  fund:'Du kannst eine fremde Rechnung prüfen. Ein Blick auf den Graphen zeigt oft schon, ob die Richtung stimmt.',
  next:'Du hast das Newton-Verfahren entdeckt, hergeleitet, an seine Grenzen gebracht und angewendet. In Station 7 siehst du, wo ähnliche Verfahren in der Forschung helfen. Wenn du magst, gibt es vorher drei Vertiefungen: Zwei davon berechnen, was ein Ratenkauf wirklich kostet, eine sucht Hoch- und Tiefpunkte.',btn:'Weiter: Station 7, Forschung',btn2:['Vertiefung: Ratenkauf','6/5']},
 {v:true,titel:'Hoch- oder Tiefpunkt?',
- auftrag:`Auch Extremstellen kann man mit dem Newton-Verfahren suchen. Gesucht ist der Tiefpunkt von ${M(gf(X)+o('=')+G68)}, der rechts von der y-Achse liegt.`,
+ auftrag:`Auch Extremstellen kann man mit dem Newton-Verfahren suchen. Gesucht ist der Tiefpunkt von ${M(gf(X)+o('=')+G68)}, der rechts von der y-Achse liegt.`,tu:`Löse a bis d. Am Ende hast du einen Startwert, der zum gesuchten Tiefpunkt führt.`,
  html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p68"></div><div class="steuer">
   ${wh('68a','a) An einer Extremstelle ist die Tangente waagerecht. Auf welche Funktion wendet man das Verfahren an?',[`auf ${M(gf(X))}`,`auf ${M(gf(X,'′'))}`,`auf ${M(gf(X,'″'))}`]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
   <div id="d68" hidden><div class="steuer" style="margin-top:24px"><p>Du suchst also eine Nullstelle von ${M(gf(X,'′')+o('=')+DF.ml)}. Diese Funktion kennst du aus Station 5.</p>
@@ -1079,7 +1084,7 @@ const RV=i('r'), R2=sup(RV,n(2)), UR=fr(n(1)+o('+')+R2,n(1)+o('−')+R2), URV=i(
 const F72=row(UR,o('−'),n('1,5')), FS72=fr(n(4)+RV,sup(kl(n(1)+o('−')+R2),n(2)));
 const S7=[
 {titel:'Was steckt im Inneren?',
- auftrag:'Auf der Intensivstation möchte man sehen, wie sich eine Lunge mit Luft füllt, und zwar ohne Röntgenstrahlen. Dafür legt man Elektroden um den Brustkorb, schickt einen schwachen Strom hindurch und misst außen Spannungen. Das Verfahren heißt elektrische Impedanztomographie, kurz EIT.',
+ auftrag:`Auf der Intensivstation möchte man sehen, wie sich eine Lunge mit Luft füllt. Das soll ohne Röntgenstrahlen gehen. Dafür legt man Elektroden um den Brustkorb. Man schickt einen schwachen Strom hindurch und misst außen Spannungen. Das Verfahren heißt elektrische Impedanztomographie, kurz EIT.`,tu:`Verschiebe den Regler. Beobachte dabei die relative Spannung. Beantworte dann a bis c.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div id="p71"></div><p class="cap2">Querschnitt durch ein vereinfachtes Modell. Der Strom fließt von links nach rechts und muss der Luft ausweichen.</p></div><div class="steuer">
   <p>Luft leitet Strom viel schlechter als Gewebe. Je größer der Bereich mit Luft ist, desto höher ist bei gleichem Strom die Spannung am Rand. Wir vergleichen sie mit der Spannung ohne Luft. Das Verhältnis nennen wir <strong>relative Spannung</strong>.</p>
   <div class="feld"><label for="r71">Radius r des Bereichs mit Luft: <output id="o71" for="r71"></output></label><input type="range" id="r71" min="0" max="0.8" step="0.01" value="0.2" style="width:100%"></div>
@@ -1096,7 +1101,7 @@ const S7=[
  fund:'Bei der EIT misst man außen und schließt auf das Innere. Das ist ein inverses Problem. Durch Probieren hast du r ≈ 0,45 gefunden. Ein Messwert hat gereicht, weil nur der Radius unbekannt war.',
  next:'Probieren klappt bei einer einzigen Unbekannten. Schneller geht es mit einem Verfahren, das du schon kennst.',btn:'Weiter: Newton rechnet zurück'},
 {titel:'Newton rechnet zurück',
- auftrag:`Für das Modell lässt sich die relative Spannung mit einer Formel berechnen: ${M(URV+o('=')+UR)}. Sie gibt an, wievielmal so hoch die Spannung ist wie ohne Luft. Gemessen wurde 1,5. Bestimme r mit dem Newton-Verfahren.`,
+ auftrag:`Für das Modell lässt sich die relative Spannung mit einer Formel berechnen: ${M(URV+o('=')+UR)}. Sie gibt an, wievielmal so hoch die Spannung ist wie ohne Luft. Gemessen wurde 1,5.`,tu:`Bestimme r mit dem Newton-Verfahren. Löse dazu a bis d.`,
  html:`<div class="karte erk ws">${wh('72a','a) Von welcher Funktion suchst du eine Nullstelle?',[M(f_(RV)+o('=')+UR+o('+')+n('1,5')),M(f_(RV)+o('=')+n('1,5')+o('·')+UR),M(f_(RV)+o('=')+UR+o('−')+n('1,5'))]).replace('<fieldset','<fieldset style="margin:0"')}
   <div id="d72" hidden><p style="margin-top:24px">Die Funktion ist ${M(f_(RV)+o('=')+F72)}. Ihre Ableitung geben wir dir: ${M(fs_(RV)+o('=')+FS72)}.</p><p style="margin-top:8px">Diese Gleichung könntest du auch durch Umformen lösen. Das ist Absicht: So kannst du dein Ergebnis nachprüfen. Bei echten Messungen gibt es keine so einfache Formel.</p>
   <div class="steuer" style="margin-top:20px">${fh('72b',`b) Beginne bei ${M(r0v+o('=')+n('0,5'))}. Berechne die erste Näherung auf vier Nachkommastellen.`,M(r1v+o('≈')))}</div>
@@ -1110,7 +1115,7 @@ const S7=[
  fund:'Das Newton-Verfahren schließt vom Messwert auf das Innere: vermuten, berechnen, vergleichen, verbessern. Im Modell ist r ≈ 0,447, das sind 20 % der Fläche.',
  next:'Bisher war der Messwert genau 1,5. Echte Messgeräte sind nie ganz genau. Was macht das mit dem Ergebnis?',btn:'Weiter: Messfehler'},
 {titel:'Wie sicher ist das Ergebnis?',
- auftrag:`Das Messgerät kann um 0,01 danebenliegen. Untersuche, was das für das Ergebnis bedeutet. Die relative Spannung ist wieder ${M(URV+o('=')+UR)}.`,
+ auftrag:`Das Messgerät kann um 0,01 danebenliegen. Wie sicher ist dann das Ergebnis? Die relative Spannung ist wieder ${M(URV+o('=')+UR)}.`,tu:`Lies zuerst das Beispiel mit dem Messwert 1,50. Vergleiche es dann mit dem Messwert 1,01. Beantworte dazu a bis c.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div class="plot" id="p73"></div><p class="cap2">U ist die relative Spannung. Die waagerechte Achse liegt auf der Höhe 1, das ist der Wert ohne Luft.</p></div><div class="steuer"><h3>Messwert 1,50</h3><p>Der wahre Wert der relativen Spannung liegt zwischen 1,49 und 1,51. Dazu gehören Radien zwischen 0,444 und 0,451. Die Luft nimmt also zwischen 19,7 % und 20,3 % der Fläche ein. Das ist ziemlich genau.</p>
   ${fh('73a','a) Welche relative Spannung gehört zu einem kleinen Bereich mit r = 0,1? Gib zwei Nachkommastellen an.','U ≈')}</div></div>
   <div id="d73" hidden>${wh('73b','b) Das Gerät zeigt 1,01. Der wahre Wert liegt also zwischen 1,00 und 1,02. Was weißt du über den Bereich mit Luft?',['Sein Radius liegt zwischen 0,06 und 0,08.','Sein Radius liegt zwischen 0 und etwa 0,1. Vielleicht gibt es gar keine Luft.','Sein Radius ist genau bekannt, denn zu 1,01 gehört nur ein Wert.'])}
@@ -1123,7 +1128,7 @@ const S7=[
  fund:'Ein kleiner Bereich mit Luft verändert die Spannung kaum. Ist das Messgerät zu ungenau, lässt er sich nicht sicher erkennen. Weiterrechnen hilft dagegen nicht.',
  next:'Bei echten Bildern ist das noch schwieriger: Kleine Messfehler können dort das ganze Ergebnis stark verändern. Außerdem hatte dein Modell nur eine Unbekannte, ein echtes Bild hat sehr viele. Was wird dann aus der Tangente?',btn:'Weiter: Viele Unbekannte'},
 {titel:'Was wird aus der Tangente?',
- auftrag:'Ein echtes Bild besteht aus vielen kleinen Feldern. Für jedes Feld ist gesucht, wie gut es den Strom leitet. Bei 32 mal 32 Feldern sind das schon 1024 Unbekannte. Auch dafür gibt es Verfahren vom Newton-Typ. Finde heraus, welche Idee dahintersteckt.',
+ auftrag:`Ein echtes Bild besteht aus vielen kleinen Feldern. Für jedes Feld ist gesucht, wie gut es den Strom leitet. Bei 32 mal 32 Feldern sind das schon 1024 Unbekannte. Auch dafür gibt es Verfahren vom Newton-Typ. Welche Idee steckt dahinter?`,tu:`Klicke mehrmals auf „Näher heran“. Beobachte, wie sich die Fläche verändert. Beantworte dann a bis c.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div id="p74"></div><p class="cap2" id="c74" aria-live="polite"></p></div><div class="steuer"><h3>Zuerst mit zwei Unbekannten</h3><p>Hängt eine Funktion von zwei Größen ab, ist ihr Graph keine Kurve, sondern eine Fläche. Geh näher an den markierten Punkt heran.</p><div class="zeile"><button class="btn" id="n74">Näher heran</button><button class="btn" id="w74">Weiter weg</button><button class="btn" id="z74">Zurücksetzen</button></div></div></div>
   ${wh('74a','a) Wie sieht die Fläche aus der Nähe aus?',['wie eine Kugel','wie eine Ebene','wie eine einzelne Gerade'])}
   ${wh('74b','b) Das Verfahren ersetzt die Fläche durch diese Ebene und sucht, wo sie die Höhe 0 hat. Wo hat eine schräge Ebene die Höhe 0?',['in genau einem Punkt','entlang einer Geraden','an keiner Stelle'])}
@@ -1137,7 +1142,7 @@ const S7=[
  fund:'Auch bei vielen Unbekannten ersetzt man Kompliziertes in der Nähe durch Lineares. An die Stelle der Tangente treten Tangentialebenen, und statt einer Gleichung löst man in jedem Schritt ein lineares Gleichungssystem.',
  next:'Wie Forschende am KIT damit arbeiten, erzählt eine Podcastfolge.',btn:'Weiter: Zum Anhören'},
 {titel:'Das Newton-Verfahren im Podcast',
- auftrag:'Im Podcast „Modellansatz“ des KIT spricht Gudrun Thäter mit Robert Winkler. Er hat daran geforscht, die Bilder der EIT mit Verfahren vom Newton-Typ schneller und genauer zu machen. Hör dir die Folge an und beantworte die Fragen.',
+ auftrag:`Im Podcast „Modellansatz“ des KIT spricht Gudrun Thäter mit Robert Winkler. Er hat an Verfahren vom Newton-Typ geforscht. Sie sollen die Bilder der EIT schneller und genauer machen.`,tu:`Hör dir die Folge an. Beantworte die drei Fragen in eigenen Worten. Beurteile dann die Aussage ganz unten.`,
  html:`<div class="karte ws"><h2>Folge 084: Newton-Verfahren</h2><p style="margin-top:8px"><a href="https://modellansatz.de/newton-verfahren" target="_blank" rel="noopener">Folge auf modellansatz.de öffnen</a> (neuer Tab, Internet nötig)</p>
   <h3 style="margin-top:20px">Achte beim Hören darauf</h3><ol class="liste"><li>Was wird bei der EIT gemessen, und was ist gesucht?</li><li>Warum sind Messfehler dabei so ein großes Problem?</li><li>Welche Stärke und welche Schwäche des Newton-Verfahrens erkennst du aus den Stationen 4 und 5 wieder?</li></ol><p style="margin-top:12px">Einige Begriffe kommen erst im Studium vor. Du musst nicht alles verstehen. Kannst du die Folge gerade nicht hören, beantworte die Fragen mit dem, was du in dieser Station gelernt hast.</p></div>
   ${eig('75','Beantworte die drei Fragen in eigenen Worten. Ein bis zwei Sätze pro Frage reichen.',['Spannung am Rand','Leitfähigkeit im Inneren','kleine Messfehler','Zahl der richtigen Stellen','Startwert'],'<p><strong>1.</strong> Gemessen werden Spannungen an der Oberfläche des Körpers. Gesucht ist, wie gut die einzelnen Bereiche im Inneren den Strom leiten.</p><p><strong>2.</strong> Kleine Fehler bei der Messung können das berechnete Innere stark verändern. Man darf dem Ergebnis deshalb nicht mehr Genauigkeit zutrauen, als die Daten hergeben.</p><p><strong>3.</strong> Stärke: In der Nähe der Nullstelle verdoppelt sich die Zahl der richtigen Stellen ungefähr mit jedem Schritt. Schwäche: Der Startwert muss nahe genug an der Nullstelle liegen.</p>',['Hast du bei Frage 1 Messung und gesuchte Größe unterschieden?','Hast du bei Frage 2 erklärt, was ein kleiner Messfehler bewirkt?','Hast du bei Frage 3 je eine Stärke und eine Schwäche genannt?'])}
@@ -1248,13 +1253,13 @@ const vorK=key=>{const t=Math.floor(key/10),p=WEG[t].indexOf(key%10);return p>0?
 const HSTUFE=['Denkanstoß','Ansatz','Teilschritt','Erklärung'];
 main.innerHTML=`<div class="page" id="start"></div>`+
  KEYS.map(key=>{const st=stp(key),t=Math.floor(key/10),k=key%10;
-  return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · ${posName(t,k)}</p><h1 tabindex="-1">${st.titel}</h1><p class="auftrag">${st.auftrag}</p>${st.html}
+  return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · ${posName(t,k)}</p><h1 tabindex="-1">${st.titel}</h1>${st.auftrag?`<p class="auftrag">${st.auftrag}</p>`:''}${st.tu?TU(st.tu):''}${st.html}
   ${st.hilfe?`<div class="hilfe" id="h${key}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
    ${st.hilfe.map((h,z)=>`<div class="hl lese" id="h${key}-${z}" hidden><h3>${HSTUFE[z]}</h3>${z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`}</div>`).join('')}</div>`:''}
   <div class="fertigk" id="k${key}" hidden><div><h2>Das hast du herausgefunden</h2><p>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}</div></div>
   <div class="nav"><button class="btn" data-zur="${key}">Zurück</button>${st.auto?'':`<button class="btn text" data-skip="${key}">Schritt überspringen</button>`}</div></section>`}).join('')+
  `<div class="page lese" id="leer" hidden></div><div class="page lese" id="regeln" hidden></div>`+
- `<section class="page" id="test" hidden><p class="pos">Abschluss</p><h1 tabindex="-1">Selbsttest</h1><p class="auftrag">Sieben Aufgaben zeigen dir, was du schon sicher kannst. Sie gehören zu den Stationen 1 bis 6, Station 7 kommt nicht vor. Du brauchst Papier und einen Taschenrechner.</p><p class="auftrag">Arbeite zuerst ohne Merkheft und werte dann alles auf einmal aus. Du bekommst zu jeder Antwort einen Tipp oder eine Begründung. Es gibt keine Note.</p>
+ `<section class="page" id="test" hidden><p class="pos">Abschluss</p><h1 tabindex="-1">Selbsttest</h1><p class="auftrag">Sieben Aufgaben zeigen dir, was du schon sicher kannst. Sie gehören zu den Stationen 1 bis 6, Station 7 kommt nicht vor. Du brauchst Papier und einen Taschenrechner.</p><p class="auftrag">Zu jeder Antwort bekommst du am Ende einen Tipp oder eine Begründung. Es gibt keine Note.</p>${TU('Löse alle sieben Aufgaben ohne Merkheft. Klicke dann ganz unten auf „Test auswerten“.')}
   ${TEST.map((t,q)=>`<div class="karte erk ws" id="t${q+1}"><p class="pos">Aufgabe ${q+1} von ${TEST.length}</p><h2 tabindex="-1" style="margin-bottom:10px">${t.titel}</h2>${t.html}
    <div class="tnach" id="tn${q+1}" hidden><div class="zeile"><button class="btn" data-tl="${q+1}" aria-expanded="false" aria-controls="tl${q+1}">Lösungsweg zeigen</button></div><div class="hl lese" id="tl${q+1}" hidden><h3>Lösungsweg</h3>${t.loesung}</div></div></div>`).join('')}
   <div class="nav"><button class="btn pri" data-taus>Test auswerten</button><button class="btn text" data-tneu>Test neu starten</button></div><div class="fb hm" id="tleer" role="status" hidden></div>
@@ -1314,8 +1319,8 @@ function startBauen(){
    <li>Wenn dein Taschenrechner eine solche Gleichung löst, benutzt er meist ein Näherungsverfahren.</li></ul>
   <p style="margin-top:12px">In sieben Stationen entdeckst du selbst ein solches Verfahren: das <strong>Newton-Verfahren</strong>. In Station 6 beantwortest du damit die Frage nach der Tablette.</p></section>
   <div class="zwei"><div class="karte"><h3>Am Ende kannst du</h3><ul class="liste"><li>Nullstellen so genau berechnen, wie du willst</li><li>erklären, warum das Verfahren funktioniert</li><li>erkennen, wann es scheitert</li></ul></div>
-  <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
-  <div class="karte" style="margin-top:16px"><h3 style="margin-bottom:6px">Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div>
+  <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>allein und in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
+  <div class="zwei" style="margin-top:16px"><div class="karte"><h3>Das brauchst du</h3><ul class="liste"><li>Papier und Stift</li><li>Taschenrechner</li><li>Lineal</li><li>für den Podcast in Station 7: Internet und Kopfhörer</li></ul></div><div class="karte"><h3>Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div></div>
   <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
   <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li></ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich und mit Beispielen. Auch er füllt sich von selbst.</p>

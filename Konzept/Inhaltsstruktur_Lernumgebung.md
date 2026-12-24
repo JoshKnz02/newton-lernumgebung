@@ -1,6 +1,6 @@
 # Lernumgebung Newton-Verfahren: Inhaltsstruktur
 
-Entwurf 4 · 23.12.2026 · zur Abstimmung in der Gruppe
+Entwurf 5 · 24.12.2026 · zur Abstimmung in der Gruppe
 
 ## 1. Eckdaten
 
@@ -117,7 +117,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | 2 Weiterrechnen | x₃ und x₄ ohne vorgegebene Zwischenschritte | 1,5164 und 1,5160 |
 | 3 Genau genug? | Abbruch bei drei Nachkommastellen, danach Vorzeichenprobe an den Rundungsgrenzen | f(1,5155) ≈ −0,0038, f(1,5165) ≈ 0,0041 |
 | 4 Stellen zählen | richtige Nachkommastellen vergleichen, nächste vorhersagen | 0, 1, 2, 6, 14 |
-| 5 Merken | Merkkasten Abbruch und Probe; warum das Verfahren nur bei einer Nullstelle zur Ruhe kommt | xₙ₊₁ = xₙ |
+| 5 Merken | Merkkasten Abbruch und Probe; warum das Verfahren nur bei einer Nullstelle stehen bleibt | xₙ₊₁ = xₙ |
 | 6 Üben | zwei Gleichungen vollständig lösen, davon eine zum Umstellen; Grenzen für die Probe wählen | x³ + 4x − 8 = 0 (1,365), x³ = 7 − x (1,739) |
 | V1 Wettrennen | erst schätzen, dann Rennen Runde für Runde, Ziel: Fehler unter 0,0000001 | 4 Schritte gegen 23 Halbierungen |
 | V2 Wurzeln | Heron-Verfahren, Rechtecke mit gleichem Flächeninhalt werden zum Quadrat | √10 ab 2: 3,5; 3,1786; 3,1623 |
@@ -316,6 +316,7 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 - **Begleitheft:** kennzeichnet, was handschriftlich festgehalten wird
 - **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar. Es füllt sich von selbst, niemand muss etwas übertragen.
 - **Regelaufschrieb:** Er füllt sich ebenfalls von selbst. Zum Wiederholen, nach einem Gerätewechsel und für Lehrkräfte lässt er sich vollständig öffnen („Alle Regeln anzeigen“ unter den Regeln). Vorher erscheint ein Hinweis, dass dort Ergebnisse stehen, die man in den Stationen selbst entdeckt. Vorab gezeigte Regeln bleiben als „noch nicht erarbeitet“ markiert und zählen nicht zum Fortschritt.
+- **Arbeitsaufträge:** Jeder Schritt und der Selbsttest haben eine hervorgehobene Zeile „Dein Auftrag“. Davor steht, wo nötig, kurz die Situation. Regeln: kurze Sätze, eine Handlung pro Satz, Reihenfolge wie bei der Bearbeitung, klare Verben (Berechne, Lies ab, Vergleiche), keine bildhaften Wendungen, Rundung und Einheit angeben, Fachwörter beibehalten. Geprüft an den sechs Fragen von Mühlhausen und Wegner (Erfolgreicher unterrichten?!, 2006, S. 131–139, zitiert nach Berner, Fraefel und Zumsteg, 2011): Was? steht in der Auftragszeile. Mit wem? und Womit? stehen auf der Startseite („allein“, „Das brauchst du“). Wie sieht das Ergebnis aus? steht bei den Teilaufgaben. Wie lange? steht nur in der Handreichung. Wer trägt vor? entfällt bei Einzelarbeit.
 - **Rechnungen in einer Zeile:** Ein Rechenausdruck wird nicht umbrochen, solange er in die Zeile passt. Auf schmalen Bildschirmen wird er eher kleiner gesetzt.
 
 - **Antwortreihenfolge:** Bei Auswahlfragen steht die richtige Antwort an wechselnden Stellen. Zahlenfolgen und Schrittlisten behalten ihre natürliche Ordnung.
@@ -364,7 +365,7 @@ Grundlage ist DESIGN.md 1.2. Alle Anpassungen für dieses Projekt stehen in Desi
 | 1 Einleitung | Idee, Ziel, Podcastbezug |
 | 2 Sachanalyse | Herleitung, Konvergenz, Voraussetzungen, Grenzen, Anwendungen |
 | 3 Didaktik | Bildungsplan, Lernziele, **didaktische Reduktion**, entdeckendes Lernen mit gestuften Hilfen, Begründung des digitalen Formats, erwartete Schwierigkeiten |
-| 4 Einsatz im Unterricht | Verlaufsplan mit Zeitangaben, Kurzfassung, Differenzierung über drei Wege, Übersicht aller Hilfen für die Lehrkraft, Technik |
+| 4 Einsatz im Unterricht | Verlaufsplan mit Zeitangaben, Texte aus „In eigenen Worten“ zu zweit vergleichen, Kurzfassung, Differenzierung über drei Wege, Übersicht aller Hilfen für die Lehrkraft, Technik |
 | 5 Reflexion und Ausblick | Grenzen des Selbststudiums, Erprobung |
 | Anhang | Regelaufschrieb als Druckfassung, Begleitheft, Lösungen, Bildschirmfotos, Link und HTML-Datei, Erklärungen |
 
