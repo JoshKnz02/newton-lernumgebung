@@ -87,7 +87,8 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **In eigenen Worten:** Je eine freie Schreibaufgabe in Station 3 (Verfahren erklären), 4 (reicht es, wenn sich der Wert nicht mehr ändert?) und 5 (reicht ein naher Startwert?). Mit Stichworten, Musterlösung und Vergleichsfragen, ohne Bewertung.
 - **Modell:** Startseite und Station 1 weisen darauf hin, dass das Medikamentenmodell vereinfacht und erfunden ist.
 - **Film in Station 3:** beginnt wie die Schritte davor bei x₀ = 1.
-- **Startseite:** verrät weder das Ergebnis noch das Scheitern der Umformungen aus Station 1.
+- **Startseite:** verrät weder das Ergebnis noch das Scheitern der Umformungen aus Station 1. Sie bleibt beim Medikament, der Ratenkauf taucht erst in Station 6 auf.
+- **Vollständige Lösungen:** Bei x² = 2 in Station 1, Schritt 4 stehen √2 und −√2. Wo nur eine Lösung gefragt ist, sagt der Text das („positive Nullstelle“).
 - **Herr C.:** Führt eine Tangente aus dem Zeitraum heraus oder ist sie waagerecht, erklärt die Rückmeldung das (Vorgriff auf Station 5). Vergleich mit gleichem Ziel: Intervallhalbierung acht Proben, Tangente ab 7 Stunden vier.
 - **Voraussetzung:** Merkkasten, Merkheft und Regelaufschrieb nennen, dass f ableitbar sein muss.
 - **Warum die Abstände immer schneller schrumpfen:** nicht „der Graph ist nahe der Nullstelle fast gerade“ (das gilt an jeder Stelle), sondern: Je kürzer der Weg vom Berührpunkt zur Nullstelle, desto kleiner die Abweichung von der Tangente, bei halbem Weg etwa ein Viertel. Gilt nur, wenn die Tangente in der Nullstelle nicht waagerecht ist (Neher, S. 32–33).

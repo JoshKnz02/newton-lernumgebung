@@ -1,6 +1,8 @@
 # Design-Ergänzung: Lernumgebung Newton-Verfahren
 
-Version 0.3 · 24.12.2026 · ergänzt DESIGN.md 1.2
+Version 0.4 · 27.12.2026 · ergänzt DESIGN.md 1.2
+
+Änderungen in 0.4 nach der Rückmeldung aus der Gruppe: automatischer Zoom in allen Bildern, in denen Näherungen zusammenrücken (§7.3), Startseite ohne Ratenkauf (§10).
 
 Änderungen in 0.3 nach dem Vergleich mit anderen Lernseiten: feste Rollen für alle Kästen (§7a), Hinweise grau statt bernstein, neue Farben der Startwert-Landkarte (§7.4), dunklere Formelfarben im Text (§7.1).
 
@@ -138,6 +140,20 @@ Nach zwei bis drei Schritten liegen die Punkte optisch aufeinander. Der Newton-F
 - Zwei Schalter: „Automatisch zoomen“ (Standard) und „Ganze Ansicht“. Der gewählte ist hervorgehoben.
 - Nebenbei wird sichtbar, dass Graph und Tangente im Kleinen kaum zu unterscheiden sind.
 
+Dieselben Schalter gibt es überall, wo Werte zusammenrücken:
+
+| Bild | Ausschnitt |
+|---|---|
+| Station 2, Schritt 1 | der Bereich, in dem das Ende noch liegen kann |
+| Station 2, Schritt 3 | die letzten beiden Proben und der Schnittpunkt der letzten Tangente |
+| Station 2, Schritt 4; Schrittbilder in Station 5 und 6 | alte und neue Näherung und die Nullstelle in der Nähe |
+| Station 3, Schritt 2 | „Nah an P₁“, am Anfang ausgeschaltet |
+| Station 4, Schritt 1 | x₁, x₂ und die Nullstelle, sobald x₂ berechnet ist |
+
+- Liegen die Werte noch weit auseinander, bleibt die ganze Ansicht.
+- Beim Tippen in die vergrößerte Zeichnung wird feiner gerundet (drei statt zwei Nachkommastellen).
+- Das Übersichtsbild steht immer in der Ecke, in der weder Graph noch x-Achse verlaufen.
+
 ### 7.4 Startwert-Landkarte
 
 Ein Farbband unter der x-Achse zeigt, zu welcher Nullstelle ein Startwert führt: A Hellblau `#4280D7`, B Magenta `#A32966`, C Ocker `#A08A1C`, B und C zusätzlich mit Muster, alle mit dunklem Buchstaben. Die drei Farben unterscheiden sich auch in der Helligkeit und bleiben bei Rot-, Grün- und Blauschwäche unterscheidbar (kleinster berechneter Farbabstand ΔE 24,6, vorher 10,5). Der Graph ist hier dunkel statt indigo. Der gewählte Startwert ist ein dunkler Ring statt eines orangen Punkts, damit kein Orange neben Ocker steht.
@@ -214,7 +230,7 @@ Von oben nach unten:
 
 1. Titel und Leitfrage.
 2. **Motivation:** das Medikamentenbeispiel mit Graph, Wirkschwelle und offenem Schnittpunkt („?“), dazu die Gleichung 20t · e^(−0,5t) = 5 und warum keine bekannte Methode sie löst.
-3. „Das ist kein Einzelfall“: Ratenkauf, x³ + x − 5 = 0, Taschenrechner.
+3. „Warum das wichtig ist“: ein kurzer Absatz, der bei solchen Gleichungen und dem Taschenrechner bleibt. Kein zweiter Sachkontext neben der Tablette. Der Ratenkauf kommt erst in Station 6.
 4. Zwei Karten: „Am Ende kannst du“ und „So arbeitest du“.
 5. **Ein** Hauptbutton („Beginnen“ oder „Weiter bei Station 3, Schritt 2“).
 6. Der ganze Lernweg mit Kurztiteln, **ohne Zeitangaben**. Station 7 ist als Vertiefung gekennzeichnet.
