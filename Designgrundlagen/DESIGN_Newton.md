@@ -138,7 +138,8 @@ Nach zwei bis drei Schritten liegen die Punkte optisch aufeinander. Der Newton-F
 - Die Nullstelle ist mit einer schwarzen Raute markiert, damit sichtbar bleibt, wie der Schnittpunkt der Tangente an sie heranrückt. Eine Legende unter dem Graphen erklärt Raute und Punkte.
 - Unter dem Graphen steht der Vergrößerungsfaktor („etwa 329-fach vergrößert“). Ein kleines Übersichtsbild zeigt den Ausschnitt.
 - Zwei Schalter: „Automatisch zoomen“ (Standard) und „Ganze Ansicht“. Der gewählte ist hervorgehoben.
-- **Graph als Band:** Je näher man heranzoomt, desto genauer deckt sich der Graph mit seiner Tangente. Näheres Zoomen kann beide also nicht trennen. Deshalb wird der Graph beim Heranzoomen zu einem hellen Band (`#E3E7FA`, bis 14 px) mit indigoblauem Rand, und die Tangente läuft gestrichelt darin. Der Unterschied liegt in Breite und Strichart, nicht nur in der Farbe.
+- **Graph als Band:** Je näher man heranzoomt, desto genauer deckt sich der Graph mit seiner Tangente. Näheres Zoomen kann beide also nicht trennen. Deshalb hebt beim Heranzoomen ein helles Band (`#DDE3FA`, bis 16 px, ohne Rand) den Graphen hervor. Der Graph selbst bleibt eine dünne Linie (2 px) in der Mitte, die aktuelle Tangente liegt kräftig gestrichelt darüber (6 px, Lücken 11 px). In ihren Lücken bleibt der Graph sichtbar, so sind beide auch dann zu erkennen, wenn sie fast aufeinanderliegen.
+- **Bewusste didaktische Reduktion:** Die Breiten von Band und Tangente haben keine mathematische Bedeutung. Das Band ist kein ε-Schlauch und keine Fehlerschranke. Damit keine Fehlvorstellung entsteht, sagt der Text unter dem Bild, dass der Graph die dünne Linie ist und dass Graph und Tangente nicht gleich sind.
 - Unter dem Film steht, wie weit der Graph an der neuen Stelle noch von der Tangente entfernt ist. Dass beide im Kleinen kaum zu unterscheiden sind, ist der Grund, warum das Verfahren funktioniert, und soll auffallen.
 
 Dieselben Schalter gibt es überall, wo Werte zusammenrücken:
