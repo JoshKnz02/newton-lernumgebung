@@ -153,6 +153,7 @@ th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-alig
 .film .leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;line-height:20px;color:var(--text2);margin-top:8px}
 .film .leg b{font-weight:400;margin-right:4px}
 .zfakt{font-size:14px;line-height:20px;color:var(--text2);margin-top:6px}
+.film .zfakt{min-height:80px}
 .film+.cap2{margin-top:12px}
 .btn[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary-h)}
 .film .rech{min-height:76px;border-top:1px solid var(--border);padding-top:10px;overflow-x:auto;overflow-y:hidden}
@@ -371,6 +372,11 @@ class Plot{
     for(let k=0;k<=N;k++){const x=a+(b-a)*k/N,y=Math.max(c-h,Math.min(d+h,f(x)));s+=(k?'L':'M')+this.X(x).toFixed(1)+' '+this.Y(y).toFixed(1)}
     return `<path d="${s}" fill="none" stroke="${col}" stroke-width="3"/>`;
   }
+  /* Graph als Band: Beim Heranzoomen aus der Ansicht V wird die Linie zu einem hellen Band mit blauem Rand. So bleibt die Tangente sichtbar, auch wenn sie fast auf dem Graphen liegt. */
+  band(f,V){
+    const u=Math.max(0,Math.min(1,Math.log(zfaktor(V,this)/1.5)/Math.log(4))),b=3+11*u,s=this.curve(f);
+    return u?s.replace('stroke-width="3"',`stroke-width="${b.toFixed(1)}"`)+(b>4?s.replace('var(--f)','#E3E7FA').replace('stroke-width="3"',`stroke-width="${(b-4).toFixed(1)}"`):''):s;
+  }
   render(){
     const w=this.el.clientWidth;if(!w)return;
     this.w=w;this.h=this.opt.h||Math.round(Math.max(270,Math.min(430,w*.72)));
@@ -412,6 +418,7 @@ const fenster=(V,xs,ys,max=1)=>{const lo=Math.min(...xs),hi=Math.max(...xs),h=Ma
   const W=[cx-h,cx+h,my-sp/2-pad,my+sp/2+pad];
   return (W[1]-W[0]>=max*(V[1]-V[0])||W[3]-W[2]>=V[3]-V[2])?V:W};
 const zfaktor=(V,p)=>(V[1]-V[0])/(p.view[1]-p.view[0]);
+const BAND=' Der Graph ist jetzt als breites Band gezeichnet. So siehst du die gestrichelte Tangente darin.';
 const zinfo=f=>f<1.05?'Ansicht: ganzer Graph':`Ansicht: etwa ${f<10?de(f,1):Math.round(f).toLocaleString('de-DE')}-fach vergrößert`;
 /* weiche Kamerafahrt zum Ausschnitt Z */
 const fahre=(plot,Z,fertig,sofort)=>{const A=plot.view.slice();cancelAnimationFrame(plot.vraf);
@@ -428,11 +435,11 @@ const uebersicht=(p,V,f,pkt=[],rechts=false)=>{const[a,b,c,d]=V,iw=118,ih=82,unt
   const vw=p.view,rw=Math.max(9,(vw[1]-vw[0])/(b-a)*iw),rh=Math.max(9,(vw[3]-vw[2])/(d-c)*ih),mx=qx((vw[0]+vw[1])/2),my=qy((vw[2]+vw[3])/2);
   return `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#fff" stroke="var(--control)" rx="6"/><line x1="${ix}" x2="${ix+iw}" y1="${qy(0)}" y2="${qy(0)}" stroke="var(--axis)"/>${f?`<path d="${pa}" fill="none" stroke="var(--f)" stroke-width="1.5"/>`:''}${pkt.map(([x,y])=>`<circle cx="${qx(x)}" cy="${qy(y)}" r="2.2" fill="var(--axis)"/>`).join('')}<rect x="${mx-rw/2}" y="${my-rh/2}" width="${rw}" height="${rh}" fill="none" stroke="var(--text)" stroke-width="2"/>`};
 /* Zwei Schalter unter einem Bild. ziel() liefert den passenden Ausschnitt oder V. */
-function Zoom(plot,ziel,{nah='Automatisch zoomen',an=true}={}){
+function Zoom(plot,ziel,{nah='Automatisch zoomen',an=true,band=false}={}){
   const V=plot.view,box=document.createElement('div'),leiste=document.createElement('div');
   plot.el.before(box);box.className='zoomw';box.append(plot.el,leiste);
   leiste.innerHTML=`<div class="zeile" role="group" aria-label="Ansicht" style="margin-top:10px"><button class="btn" data-z="1">${nah}</button><button class="btn" data-z="">Ganze Ansicht</button></div><p class="zfakt"></p>`;
-  const info=()=>{$('.zfakt',leiste).textContent=zinfo(zfaktor(V,plot))};
+  const info=()=>{const z=zfaktor(V,plot);$('.zfakt',leiste).textContent=zinfo(z)+(band&&z>1.5?'.'+(band===true?BAND:band):'')};
   const neu=sofort=>{$$('[data-z]',leiste).forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.z===an));fahre(plot,an?ziel():V,info,sofort)};
   leiste.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;an=!!b.dataset.z;neu()});
   neu(true);return{neu,leiste}}
@@ -443,7 +450,7 @@ function Film(root,{formel=false,start=2}={}){
   root.className='karte erk film ws';
   const u='fi'+(++pid);
   root.innerHTML=`<div class="ws2"><div><div class="plot"></div>
-    <p class="leg" aria-hidden="true"><span><b style="color:var(--text)">◆</b> Nullstelle</span><span><b class="cx">●</b> aktuelle Näherung</span><span><b class="cx">○</b> nächste Näherung</span></p>
+    <p class="leg" aria-hidden="true"><span><b style="display:inline-block;width:22px;height:10px;box-sizing:border-box;border:solid var(--f);border-width:2px 0;background:#E3E7FA;vertical-align:-1px"></b> Graph</span><span><b style="display:inline-block;width:22px;border-top:3px dashed var(--tang);vertical-align:4px"></b> Tangente</span><span><b style="color:var(--text)">◆</b> Nullstelle</span><span><b class="cx">●</b> aktuelle Näherung</span><span><b class="cx">○</b> nächste Näherung</span></p>
     <div class="zeile" role="group" aria-label="Ansicht" style="margin-top:10px"><button class="btn" data-a="auto" aria-pressed="true">Automatisch zoomen</button><button class="btn" data-a="voll" aria-pressed="false">Ganze Ansicht</button></div><p class="zfakt"></p></div>
     <div class="steuer"><p class="cap" aria-live="polite"></p>
     <div class="ctl"><button class="btn" data-a="play">Abspielen</button><button class="btn" data-a="back">Schritt zurück</button><button class="btn" data-a="next">Schritt vor</button><button class="btn" data-a="neu">Neu starten</button></div>
@@ -458,11 +465,13 @@ function Film(root,{formel=false,start=2}={}){
   const ziel=()=>{const g=F[key],V=g.view,nr=Math.floor(k/3);if(!auto||nr===0)return V;
     return fenster(V,[B[nr],B[nr+1],g.nst],[g.f(B[nr])])};
   const faktor=()=>zfaktor(F[key].view,plot);
-  const info=()=>{$('.zfakt',root).textContent=zinfo(faktor())};
+  const info=()=>{const z=faktor(),nr=Math.floor(k/3),g=F[key],ab=Math.abs(g.f(B[nr+1]));
+    /* An der neuen Stelle ist die Tangente null. Der Funktionswert dort ist also genau der Abstand zwischen Graph und Tangente. */
+    $('.zfakt',root).innerHTML=zinfo(z)+(z>1.5?'.'+BAND+(k%3===2&&ab<.05*Math.abs(g.f(B[nr]))?` Beide liegen fast aufeinander: Bei ${M(xs(n(nr+1)))} ist der Graph in y-Richtung ${ab<1e-4?'weniger als 0,0001':'nur etwa '+de(ab)} von der Tangente entfernt.`:''):'')};
   const plot=new Plot($('.plot',root),F[key].view,p=>{
     const g=F[key],nr=Math.floor(k/3),ph=k%3,x=B[nr],y=g.f(x),z=B[nr+1],m=g.d(x),zm=faktor()>1.5;let s='';
     for(let q=0;q<nr;q++){const yq=g.f(B[q]);s+=p.line(B[q],yq,B[q+1],0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')}
-    s+=p.curve(g.f);
+    s+=p.band(g.f,g.view);
     if(!zm)s+=p.txt(p.X(key==='kub'?2.12:2.3)-26,p.Y(key==='kub'?6.6:2.7),'f','var(--f)');
     s+=p.line(x,0,x,ph?y:y*t,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
     if(ph){const e=ph===1?t:1,ue=.12*(z-x);
@@ -721,7 +730,7 @@ const S=[
  hilfe:['Lass den Film bis zum vierten Schritt laufen und lies nur die Spalte „Abstand“ von oben nach unten.',
    'Vergleiche zwei benachbarte Abstände: Teile den oberen Wert durch den unteren. Kommt ungefähr 2 heraus oder mehr?',
    'Die ersten Abstände sind 0,75 und 0,2071. Der zweite ist etwas mehr als ein Viertel des ersten. Vergleiche nun den zweiten mit dem dritten.',
-   `<p>Für ${KUB} und den Startwert 1 erhältst du:</p><ol><li>Abstand 0,75</li><li>Abstand 0,2071, etwas mehr als ein Viertel davon</li><li>Abstand 0,0266, etwa ein Achtel davon</li><li>Abstand 0,0004, nur noch rund ein Fünfundsechzigstel davon</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Je kürzer der Weg vom Berührpunkt bis zur Nullstelle ist, desto weniger entfernt sich der Graph auf diesem Weg von seiner Tangente. Bei halbem Weg ist die Abweichung nur noch etwa ein Viertel so groß. Deshalb wird die Tangente mit jedem Schritt ein besserer Ersatz. Das gilt, wenn der Graph die x-Achse nicht waagerecht trifft. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander.</p>`],
+   `<p>Für ${KUB} und den Startwert 1 erhältst du:</p><ol><li>Abstand 0,75</li><li>Abstand 0,2071, etwas mehr als ein Viertel davon</li><li>Abstand 0,0266, etwa ein Achtel davon</li><li>Abstand 0,0004, nur noch rund ein Fünfundsechzigstel davon</li></ol><p>Die Abstände schrumpfen immer schneller. Der Grund: Je kürzer der Weg vom Berührpunkt bis zur Nullstelle ist, desto weniger entfernt sich der Graph auf diesem Weg von seiner Tangente. Bei halbem Weg ist die Abweichung nur noch etwa ein Viertel so groß. Deshalb wird die Tangente mit jedem Schritt ein besserer Ersatz. Das gilt, wenn der Graph die x-Achse nicht waagerecht trifft. Beim automatischen Heranzoomen siehst du das: Graph und Tangente liegen fast aufeinander. Der Graph ist dann als breites Band gezeichnet, die Tangente läuft gestrichelt darin.</p>`],
  mini:['Die Abstände in einer anderen Rechnung sind 0,5 und 0,05. Durch welche Zahl wurde der Abstand geteilt?',10,`${M(Q('0,5','0,05')+o('=')+n(10))}. Der Abstand ist auf ein Zehntel geschrumpft. Das ist deutlich mehr als eine Halbierung.`,null,`Teile den größeren Abstand durch den kleineren: ${MQ('0,5','0,05')}. Überlege: Wie oft passt 0,05 in 0,5?`],
  fund:'Wiederholt man den Schritt, rücken die Näherungen hier sehr schnell an die Nullstelle heran.',
  next:'Bisher hast du die neue Stelle abgelesen. Damit man sie genau berechnen kann, brauchst du eine Formel.',btn:'Weiter: Formel herleiten'},
@@ -1616,12 +1625,12 @@ Suche($('#su21'),{s:4}).addEventListener('geschafft',()=>fertig(21));
 /* Schritt 4: Bildfolge */
 {let k=0;const g=t=>MED.c(t)-8,B=[7];for(let q=0;q<3;q++)B.push(B[q]-g(B[q])/MED.d(B[q]));
  const CAP=[`Herr C., Schwelle 8 mg pro Liter. Start: Probe bei ${M('<msub class="cx"><mi>t</mi><mn>0</mn></msub>')} = 7 Stunden. Der Graph ist hier eingezeichnet, damit du ihn mit den Tangenten vergleichen kannst.`,`Die Tangente im Punkt über 7 trifft die t-Achse bei ${M(n(7)+o('−')+Q('−3,77','−1,51')+o('≈')+n('4,50'))}. Das ist die nächste Näherung. Sie liegt sogar etwas zu weit links.`,`Von 4,50 aus wiederholt man dasselbe. Die neue Tangente trifft die t-Achse bei ${M(n('4,50')+o('−')+Q('1,48','−2,63')+o('≈')+n('5,06'))}.`,'Die nächste Näherung 5,0852 liegt schon fast genau auf der Nullstelle. Das Ende der Wirkung ist gefunden.'];
- const BV=[4,7.5,-4.6,2.4],p=new Plot($('#b24'),BV,p=>{let s=p.curve(g);
+ const BV=[4,7.5,-4.6,2.4],p=new Plot($('#b24'),BV,p=>{let s=p.band(g,BV);
    for(let q=0;q<Math.min(k,3);q++){const t=B[q],v=g(t),z=B[q+1];s+=p.line(t,0,t,v,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.5"')+p.line(t,v,z,0,'var(--tang)',`stroke-dasharray="7 5" opacity="${q===k-1?1:.4}"`)+p.dot(t,v,'var(--axis)',4.5)+p.dot(t,0,'var(--axis)',4.5)}
    const t=B[Math.min(k,3)];s+=p.dot(t,0,'var(--naeh)')+p.txt(p.X(t),p.Y(0)+22,p.sub('t',Math.min(k,3)),'var(--naeh)');if(k===0)s+=p.dot(t,g(t),'var(--naeh)');
    if(zfaktor(BV,p)>1.5)s+=uebersicht(p,BV,g,[],true);
    return s},{ax:['t in h',''],alt:'Graph von f mit den Tangenten der ersten Newton-Schritte'});
- const zoom=Zoom(p,()=>k<2?BV:fenster(BV,[B[k-1],B[k],5.0852],[g(B[k-1])],.5));
+ const zoom=Zoom(p,()=>k<2?BV:fenster(BV,[B[k-1],B[k],5.0852],[g(B[k-1])],.5),{band:true});
  const ui=()=>{p.render();zoom.neu();$('#b24c').innerHTML=CAP[k];$('#b24z').disabled=k===0;$('#b24v').disabled=k===3};
  $('#b24v').addEventListener('click',()=>{k++;ui()});$('#b24z').addEventListener('click',()=>{k--;ui()});ui();
 }
@@ -1646,11 +1655,11 @@ Suche($('#su21'),{s:4}).addEventListener('geschafft',()=>fertig(21));
 }
 /* Schritt 2 */
 {let m=3;const a=1.75,y=F.kub.f(a),KV=F.kub.view;
- const p=new Plot($('#p2'),KV,p=>p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.curve(F.kub.f)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')
+ const p=new Plot($('#p2'),KV,p=>p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.band(F.kub.f,KV)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')
    +p.line(a-3,y-3*m,a+3,y+3*m,'var(--tang)','stroke-dasharray="7 5"')+p.line(a,0,a,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')
    +p.dot(1,0,'var(--axis)',4.5)+p.dot(a,0,'var(--naeh)')+p.dot(a,y,'var(--naeh)')+p.txt(p.X(a)+20,p.Y(y)+16,p.sub('P',1),'var(--naeh)')
    +p.dot(a-y/m,0,'var(--naeh)',6,false)+p.labels([{x:1,k:0,col:'var(--text2)'},{x:a,k:1,col:'var(--naeh)'}],F.kub.f)+(zfaktor(KV,p)>1.5?uebersicht(p,KV,F.kub.f):''),{alt:'Graph von f mit einer drehbaren Geraden durch P1'});
- Zoom(p,()=>[1.42,2.02,-1.1,4.3],{nah:`Nah an ${P1}`,an:false});
+ Zoom(p,()=>[1.42,2.02,-1.1,4.3],{nah:`Nah an ${P1}`,an:false,band:' Der Graph ist jetzt als breites Band gezeichnet. So siehst du die gestrichelte Gerade darin.'});
  const set=v=>{m=Math.max(1,Math.min(20,Math.round(v*100)/100));$('#v2').value=de(m,2);$('#v2r').value=m;$('#w2').textContent=`Die Gerade schneidet die x-Achse bei ${de(a-y/m,3)}.`;p.render()};
  $('#v2r').addEventListener('input',e=>set(+e.target.value));$('#v2').addEventListener('change',e=>{const v=zahl(e.target.value);if(v!==null)set(v)});set(3);
  $('#c2').addEventListener('click',()=>{const v=zahl($('#v2').value),fb=$('#fb2');if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib eine Zahl ein oder verschiebe den Regler.');set(v);
@@ -1777,11 +1786,11 @@ function pruefWahl(id){const c=WAHL[id],v=$(`input[name=w${id}]:checked`)?.value
   falsch(+id.slice(0,2),fb,c[v][0],c[v][1]+TIPP(c[v][2]))}
 /* Schritt 1: Bild */
 {const g=F.kub,a=1.75,y=g.f(a),m=g.d(a),z=a-y/m;
- const p=new Plot($('#p41'),g.view,p=>{const da=erl.has('41c'),zm=zfaktor(g.view,p)>1.5;let s=p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.curve(g.f)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')+p.line(a,0,a,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
+ const p=new Plot($('#p41'),g.view,p=>{const da=erl.has('41c'),zm=zfaktor(g.view,p)>1.5;let s=p.line(.88,-3.48,1.75,0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')+p.band(g.f,g.view)+p.txt(p.X(2.12)-26,p.Y(6.6),'f','var(--f)')+p.line(a,0,a,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
   if(da)s+=p.line(z-.15,-.15*m,a+.3,y+.3*m,'var(--tang)','stroke-dasharray="7 5"');else s+=p.line(a-.1,y-.1*m,a+.1,y+.1*m,'var(--tang)','style="stroke-width:4"');
   s+=p.dot(1,0,'var(--axis)',4.5)+p.dot(a,0,'var(--naeh)')+p.dot(a,y,'var(--naeh)')+(da?p.dot(z,0,'var(--naeh)',6,false):'');
   return s+p.labels([{x:1,k:0,col:'var(--text2)'},{x:a,k:1,col:'var(--naeh)'},...(da?[{x:z,k:2,col:'var(--naeh)'}]:[])],g.f)+(zm?uebersicht(p,g.view,g.f):'')},{alt:'Graph von f mit dem Punkt bei x1 gleich 1,75 und einem Stück der Tangente'});
- const zoom=Zoom(p,()=>erl.has('41c')?fenster(g.view,[a,z,g.nst],[y]):g.view);
+ const zoom=Zoom(p,()=>erl.has('41c')?fenster(g.view,[a,z,g.nst],[y]):g.view,{band:true});
  NACH[41]=()=>{zoom.leiste.hidden=!erl.has('41c');p.render();zoom.neu()};zoom.leiste.hidden=!erl.has('41c')}
 /* Schritt 2: Tabelle */
 (NACH[42]=()=>{const l='<span style="color:var(--text2)">?</span>',a=erl.has('42a'),b=erl.has('42b');
@@ -1825,7 +1834,7 @@ function Sprung(root,{f,d,view,x0:s0,N=6,wahl=null,v='x',ax=null,nst=[],alt,nach
   const max=()=>stopp?B.length:N;
   const p=new Plot($('.plot',root),view,p=>{const j=Math.min(k,B.length-1),x=B[j];let t='';
     for(let q=0;q<j;q++){const a=B[q],y=f(a),z=B[q+1],e=.06*(z-a),m=d(a),op=q===j-1?1:.35;t+=p.line(a,0,a,y,'var(--axis)',`stroke-dasharray="3 4" opacity="${op}" style="stroke-width:1.5"`)+p.line(a-e,y-m*e,z+e,m*e,'var(--tang)',`stroke-dasharray="7 5" opacity="${op}"`)+p.dot(a,y,'var(--axis)',4)}
-    t=p.curve(f)+t+p.line(x,0,x,f(x),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
+    t=p.band(f,view)+t+p.line(x,0,x,f(x),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
     if(stopp&&k===B.length)t+=p.line(view[0],f(x),view[1],f(x),'var(--tang)','stroke-dasharray="7 5"');
     nst.forEach(([r,b])=>{const rx=p.X(r),ry=p.Y(0);t+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`+(b?p.txt(rx,ry+(f(x)<0&&Math.abs(p.X(x)-rx)<26?37:-14),b,'var(--text)'):'')});
     B.slice(0,j).forEach(a=>t+=p.dot(a,0,'var(--axis)',4.5));t+=p.dot(x,0,'var(--naeh)')+p.dot(x,f(x),'var(--naeh)');
@@ -1834,7 +1843,7 @@ function Sprung(root,{f,d,view,x0:s0,N=6,wahl=null,v='x',ax=null,nst=[],alt,nach
     return t},{alt:alt||'Graph mit den Tangenten des Newton-Verfahrens. Der aktuelle Schritt steht daneben als Text.',ax,v});
   const zoom=Zoom(p,()=>{if(!k||!B||k>=B.length)return view;
     const a=B[k-1],b=B[k],nah=nst.map(z=>z[0]).filter(z=>Math.abs(z-b)<=1.2*Math.abs(b-a));
-    return fenster(view,[a,b,...nah,...(k+1<B.length?[B[k+1]]:[])],[f(a)],.5)});
+    return fenster(view,[a,b,...nah,...(k+1<B.length?[B[k+1]]:[])],[f(a)],.5)},{band:true});
   const ui=()=>{p.render();zoom.neu();const j=Math.min(k,B.length-1),x=B[j],aus=x<view[0]||x>view[1];
     $(`#${u}c`).innerHTML=stopp&&k===B.length?'Die Tangente ist waagerecht. Sie trifft die '+v+'-Achse nicht, also gibt es keine nächste Näherung.':k?`Schritt ${k}: Die Tangente trifft die ${v}-Achse bei ${sx(j)} ${glatt(x)?'=':'≈'} ${de(x)}.${aus?' Das liegt außerhalb des Bildes.':''}`:`Start bei ${sx(0)} = ${de(s)}.`;
     $(`#${u}w`).innerHTML=B.slice(0,j+1).map(a=>de(a)).join(' → ');$(`#${u}v`).disabled=zu||k>=max();$(`#${u}z`).disabled=k===0};

@@ -2,7 +2,7 @@
 
 Version 0.4 · 27.12.2026 · ergänzt DESIGN.md 1.2
 
-Änderungen in 0.4 nach der Rückmeldung aus der Gruppe: automatischer Zoom in allen Bildern, in denen Näherungen zusammenrücken (§7.3), Startseite ohne Ratenkauf (§10).
+Änderungen in 0.4 nach der Rückmeldung aus der Gruppe: automatischer Zoom in allen Bildern, in denen Näherungen zusammenrücken (§7.3), Startseite ohne Ratenkauf (§10), Graph als Band beim Heranzoomen (§7.3).
 
 Änderungen in 0.3 nach dem Vergleich mit anderen Lernseiten: feste Rollen für alle Kästen (§7a), Hinweise grau statt bernstein, neue Farben der Startwert-Landkarte (§7.4), dunklere Formelfarben im Text (§7.1).
 
@@ -138,7 +138,8 @@ Nach zwei bis drei Schritten liegen die Punkte optisch aufeinander. Der Newton-F
 - Die Nullstelle ist mit einer schwarzen Raute markiert, damit sichtbar bleibt, wie der Schnittpunkt der Tangente an sie heranrückt. Eine Legende unter dem Graphen erklärt Raute und Punkte.
 - Unter dem Graphen steht der Vergrößerungsfaktor („etwa 329-fach vergrößert“). Ein kleines Übersichtsbild zeigt den Ausschnitt.
 - Zwei Schalter: „Automatisch zoomen“ (Standard) und „Ganze Ansicht“. Der gewählte ist hervorgehoben.
-- Nebenbei wird sichtbar, dass Graph und Tangente im Kleinen kaum zu unterscheiden sind.
+- **Graph als Band:** Je näher man heranzoomt, desto genauer deckt sich der Graph mit seiner Tangente. Näheres Zoomen kann beide also nicht trennen. Deshalb wird der Graph beim Heranzoomen zu einem hellen Band (`#E3E7FA`, bis 14 px) mit indigoblauem Rand, und die Tangente läuft gestrichelt darin. Der Unterschied liegt in Breite und Strichart, nicht nur in der Farbe.
+- Unter dem Film steht, wie weit der Graph an der neuen Stelle noch von der Tangente entfernt ist. Dass beide im Kleinen kaum zu unterscheiden sind, ist der Grund, warum das Verfahren funktioniert, und soll auffallen.
 
 Dieselben Schalter gibt es überall, wo Werte zusammenrücken:
 
