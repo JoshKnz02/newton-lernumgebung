@@ -109,6 +109,7 @@ Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Öffnen der Erkl
 - **Falsche Antwort:** Die Rückmeldung sagt, was nicht stimmt, und gibt einen konkreten **Tipp** zur gewählten Antwort, der zum richtigen Ergebnis führt. Typische Fehler (Vorzeichen, Zähler und Nenner vertauscht, Funktionswert statt Steigung) werden eigens erkannt. Ein bloßes „Schau noch einmal“ reicht nicht. Der erste Tipp gibt eine Richtung und verrät die Lösung nicht, ein genauerer folgt ab dem zweiten Fehlversuch. Zu grob gerundete Werte werden als Rundungsproblem gemeldet.
 - **Vorhersage oder Schätzung:** Weicht sie ab, ist die Rückmeldung neutral (grau, ohne Kreuz) und zählt nicht als Fehlversuch. Ein Tipp führt weiter.
 - **Richtige Antwort:** Die Rückmeldung nennt das Ergebnis und erklärt unter **„Warum?“**, weshalb es gilt, bei Rechnungen mit dem Rechenweg. Das gilt auch für Auswahlfragen und Zuordnungen.
+- **Teilaufgaben:** Immer mit Klammer: a), b), c). Das gilt auch für Verweise im Satz („Beantworte a) bis c).“), Überschriften („Aufgabe a)“), Hilfen, Rückmeldungen und das Begleitheft.
 - **Brüche:** Jeder Quotient wird als Bruch gesetzt, nie als a/b oder a : b. Das gilt für Aufgaben, Hilfen, Rückmeldungen, Merkheft und Regelaufschrieb. Verbale Anweisungen wie „teile durch 2“ bleiben erlaubt.
 - Die Erklärung bekommt mehr Platz: Bild oder Newton-Film, Rechnung, Begründung, danach eine Aufgabe mit anderen Zahlen.
 
