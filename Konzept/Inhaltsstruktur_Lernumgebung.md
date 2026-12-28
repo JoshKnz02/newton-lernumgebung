@@ -221,6 +221,20 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - Eigene Erklärung in fünf Sätzen: „Erkläre das Verfahren jemandem, der gefehlt hat.“ Mit Musterlösung zum Vergleich.
 - Übersicht der Merkkästen zum Drucken: Verweis auf Merkheft und Regelaufschrieb.
 
+**Übungsaufgaben (eigene Seite `#/ueben`):** Auf Knopfdruck entsteht eine Aufgabe mit neuen Zahlen.
+
+| Art | Aufgabe | Zugang aus |
+|---|---|---|
+| Einen Newton-Schritt rechnen | x₁ zu einem Startwert berechnen | 3/6 |
+| Eine Nullstelle bestimmen | drei Nachkommastellen, Startwert gegeben | 4/6 |
+| Den passenden Startwert wählen | drei Startwerte im Bild, einer an einem Hoch- oder Tiefpunkt, einer mit anderem Ziel | 5/7 |
+| Ein Ergebnis prüfen | Probe mit Rundungsgrenzen, etwa die Hälfte der Ergebnisse ist falsch | 4/3 |
+| Eine Gleichung lösen | selbst umstellen und Startwert wählen | 6/1 |
+
+- „Gemischt“ wechselt die Art bei jeder Aufgabe. Aufgaben mit der e-Funktion lassen sich zuschalten.
+- Jede Aufgabe hat vier Hilfen, Tipps zu typischen Fehlern und nach der Lösung eine Begründung. Wer die Erklärung öffnet, bekommt den Hinweis, es mit einer neuen Aufgabe allein zu versuchen.
+- Der Selbsttest behält feste Aufgaben. Nach der Auswertung führt „Neue Aufgaben dazu“ zur passenden Art, wo es eine gibt.
+
 **Umsetzung (eigene Seite `#/test`, von Anfang an erreichbar):**
 
 | Aufgabe | Lernziel | Inhalt | Lösung |

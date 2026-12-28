@@ -136,7 +136,9 @@ select{min-height:44px;border:1px solid var(--control);border-radius:10px;backgr
 .chip.tipp{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
 .hl{margin-top:16px;background:#fff;border:1px solid var(--erk-b);border-radius:12px;padding:20px 24px}
 .hl.lese{max-width:none}.hl.lese>*{max-width:720px}
-.hl h3{font-size:16px;margin-bottom:4px}
+.hl h2,.hl h3{font-size:16px;line-height:26px;margin-bottom:4px}
+/* zweite Ebene in der Größe der dritten, wenn sie direkt unter dem Seitentitel steht */
+.h2k{font-size:18px;line-height:26px}
 .hl p+p,.hl p+ol,.hl ol+p{margin-top:10px}
 .hl ol{padding-left:22px}
 .mini{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
@@ -570,7 +572,7 @@ const zeilen=[ // richtige Reihenfolge der Herleitung
 const MED={c:t=>20*t*Math.exp(-.5*t),f:t=>20*t*Math.exp(-.5*t)-5,d:t=>20*Math.exp(-.5*t)*(1-.5*t),ende:6.523371369152977,beginn:.28884270627501946};
 const T=i('t'),EX=sup(i('e'),o('−')+n('0,5')+T),LN=a=>`<mi>ln</mi>${kl(a)}`;
 const GL=n(20)+T+o('·')+EX+o('=')+n(5);
-const EINGABE={e1:'#e1c',ta:'[data-tc=a]',tb:'[data-tc=b]',tcm:'[data-tc=c]',tcb:'[data-tc=c]',su21t:'#su21go',su23t:'#su23go'};
+const EINGABE={ubf:'[data-up]',e1:'#e1c',ta:'[data-tc=a]',tb:'[data-tc=b]',tcm:'[data-tc=c]',tcb:'[data-tc=c]',su21t:'#su21go',su23t:'#su23go'};
 
 /* ---------- Station 1: Das Problem ---------- */
 const SCHRITTE1=['Schätzen','Umformen','Sortieren','Merken'];
@@ -810,7 +812,7 @@ const S4=[
  auftrag:`Die Nullstelle von ${KUB} soll auf drei Nachkommastellen genau angegeben werden.`,tu:`Bestimme zuerst, bei welcher Näherung du aufhören kannst. Prüfe das Ergebnis dann mit einer Probe.`,
  html:`<div class="karte erk ws"><div class="ws2"><div><div class="neben"><table><thead><tr><th>n</th><th>${M(xn)} auf sechs Stellen</th></tr></thead><tbody>${['1','1,75','1,542945','1,516391','1,515980','1,515980'].map((v,q)=>`<tr><td>${q}</td><td>${v}</td></tr>`).join('')}</tbody></table></div></div>
    <div>${wh('43a','a) Du rechnest Schritt für Schritt und kennst immer nur die bisherigen Werte. Bei welcher Näherung kannst du zum ersten Mal aufhören?',[`bei ${M(x2)}`,`bei ${M(xs(n(3)))}`,`bei ${M(xs(n(4)))}`]).replace('<fieldset','<fieldset style="margin:0"')}</div></div>
-   <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Probe mit dem Vorzeichen</h3><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Setze diese beiden Grenzen in ${KUB} ein und runde auf vier Nachkommastellen.</p>
+   <div id="p43t" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h2 class="h2k">Probe mit dem Vorzeichen</h2><p style="margin:6px 0 16px">Die Vermutung ist: Die Nullstelle ist gerundet 1,516. Alle Zahlen zwischen 1,5155 und 1,5165 ergeben gerundet 1,516. Setze diese beiden Grenzen in ${KUB} ein und runde auf vier Nachkommastellen.</p>
    <div class="ws2"><div class="plot" id="p43"></div><div class="steuer">${fh('43b',`b) ${M(f_(n('1,5155')))}`)}${fh('43c',`c) ${M(f_(n('1,5165')))}`)}</div></div>
    <div id="d43" hidden>${wh('43d','d) Was folgt aus den beiden Ergebnissen?',['Die Nullstelle ist genau 1,516.','Die Nullstelle liegt zwischen 1,5155 und 1,5165.','Es lässt sich nichts sagen, man muss weiterrechnen.'])}</div></div></div>`,
  hilfe:['Runde die Näherungen der Reihe nach auf drei Nachkommastellen. Was fällt dir auf?',
@@ -869,7 +871,7 @@ const S4=[
 {v:true,titel:'Wurzeln nur mit Grundrechenarten',
  auftrag:`Stell dir einen Rechner vor, der nur addieren, subtrahieren, multiplizieren und dividieren kann. Wie kann er ${M('<msqrt><mn>10</mn></msqrt>')} bestimmen? Für a > 0 ist ${M('<msqrt><mi>a</mi></msqrt>')} die positive Nullstelle von ${M(f_(X)+o('=')+p2+o('−')+i('a'))}.`,tu:`Wende das Newton-Verfahren auf diese Funktion an. Löse dazu a bis c.`,
  html:`<div class="karte erk ws">${wh('48a',`a) Ein Schritt lautet ${M(X+o('−')+fr(p2+o('−')+i('a'),n(2)+X))}. Zu welchem Term lässt er sich vereinfachen?`,[M(X+o('+')+fr(i('a'),X)),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('+')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`),M(fr(n(1),n(2))+o('·')+`<mrow><mo stretchy="true" form="prefix">(</mo>${X}${o('−')}${fr(i('a'),X)}<mo stretchy="true" form="postfix">)</mo></mrow>`)]).replace('<fieldset','<fieldset style="margin:0"')}
-  <div id="d48" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>${M('<msqrt><mn>10</mn></msqrt>')} mit dem Startwert 2</h3><p style="margin:6px 0 16px">Jedes Rechteck hat den Flächeninhalt 10. Eine Seite ist die Näherung x, die andere ${M(fr(n(10),X))}. Wäre es ein Quadrat, hättest du die Wurzel gefunden. Die nächste Näherung ist der Mittelwert der beiden Seiten.</p><div id="b48" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-bottom:20px"></div>
+  <div id="d48" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h2 class="h2k">${M('<msqrt><mn>10</mn></msqrt>')} mit dem Startwert 2</h2><p style="margin:6px 0 16px">Jedes Rechteck hat den Flächeninhalt 10. Eine Seite ist die Näherung x, die andere ${M(fr(n(10),X))}. Wäre es ein Quadrat, hättest du die Wurzel gefunden. Die nächste Näherung ist der Mittelwert der beiden Seiten.</p><div id="b48" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;margin-bottom:20px"></div>
   <div class="steuer">${fh('48b',`b) Erste Näherung ${M(x1)}`)}${fh('48c',`c) Zweite Näherung ${M(x2)}, auf vier Nachkommastellen`)}</div></div></div>`,
  hilfe:['Der Bruch hat zwei Summanden im Zähler. Wie kannst du ihn zerlegen?',
   `${M(fr(p2+o('−')+i('a'),n(2)+X)+o('=')+fr(p2,n(2)+X)+o('−')+fr(i('a'),n(2)+X))}. Kürze den ersten Bruch.`,
@@ -1094,7 +1096,7 @@ const S6=[
   ${fh('65a','a) Wie viel Euro zahlst du mit Raten insgesamt mehr?')}
   <div><p>Der Händler leiht dir 900 €. Jeden Monat kommen Zinsen dazu, danach zahlst du 42 €. Nimm zum Ausprobieren 1 % Zinsen im Monat an. Die Schulden werden dann jeden Monat mit 1,01 multipliziert.</p></div>
   ${fh('65b','b) Wie viel Euro Schulden bleiben nach dem ersten Monat?')}${fh('65c','c) Und nach dem zweiten Monat? Runde auf Cent.')}</div>
-  <div id="d65" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h3>Die Gleichung für 24 Monate</h3><p style="margin-top:6px">Den richtigen Faktor kennst du noch nicht. Er heißt ${M(QV)}. Rechne wie in b und c, nur mit ${M(QV)} statt 1,01. Dann sind die Schulden</p><p style="margin-top:10px">nach dem ersten Monat</p><span class="fblock">${M(n(900)+QV+o('−')+n(42))}</span><p>nach dem zweiten Monat</p><span class="fblock">${M(kl(n(900)+QV+o('−')+n(42))+o('·')+QV+o('−')+n(42)+o('=')+n(900)+sup(QV,n(2))+o('−')+n(42)+QV+o('−')+n(42))}</span><p>und nach 24 Monaten</p><span class="fblock">${M(RS24)}</span><p>Dann sollen sie 0 sein. Die lange Klammer wird man los, indem man beide Seiten mit ${M(kl(QV+o('−')+n(1)))} multipliziert. Zusammengefasst bleibt</p><span class="fblock">${M(FQ+o('=')+n(0))}</span><p>Die einzelnen Schritte stehen unten in der Erklärung.</p>
+  <div id="d65" hidden style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border)"><h2 class="h2k">Die Gleichung für 24 Monate</h2><p style="margin-top:6px">Den richtigen Faktor kennst du noch nicht. Er heißt ${M(QV)}. Rechne wie in b und c, nur mit ${M(QV)} statt 1,01. Dann sind die Schulden</p><p style="margin-top:10px">nach dem ersten Monat</p><span class="fblock">${M(n(900)+QV+o('−')+n(42))}</span><p>nach dem zweiten Monat</p><span class="fblock">${M(kl(n(900)+QV+o('−')+n(42))+o('·')+QV+o('−')+n(42)+o('=')+n(900)+sup(QV,n(2))+o('−')+n(42)+QV+o('−')+n(42))}</span><p>und nach 24 Monaten</p><span class="fblock">${M(RS24)}</span><p>Dann sollen sie 0 sein. Die lange Klammer wird man los, indem man beide Seiten mit ${M(kl(QV+o('−')+n(1)))} multipliziert. Zusammengefasst bleibt</p><span class="fblock">${M(FQ+o('=')+n(0))}</span><p>Die einzelnen Schritte stehen unten in der Erklärung.</p>
   ${wh('65d',`d) Setze ${M(QV+o('=')+n(1))} ein. Was stellst du fest?`,['1 ist keine Lösung der Gleichung.','1 ist eine Lösung und beantwortet die Frage: Es gibt keine Zinsen.','1 ist eine Lösung, passt aber nicht zur Frage.'])}</div></div>`,
  hilfe:['Was passiert in einem Monat mit den Schulden, und in welcher Reihenfolge?',
   'Erst kommen die Zinsen dazu, dann wird die Rate abgezogen. Für den zweiten Monat rechnest du mit dem Ergebnis des ersten weiter.',
@@ -1120,7 +1122,7 @@ const S6=[
  next:'Das Newton-Verfahren findet nicht nur Nullstellen von f. Auch Hoch- und Tiefpunkte kannst du damit suchen.',btn:'Weiter: Hoch- oder Tiefpunkt',btn2:['Zurück auf den Hauptweg: Station 7','7']},
 {titel:'Was ist hier schiefgegangen?',
  auftrag:`Lena sucht die Nullstelle von ${M(f_(X)+o('=')+F67)}. Ihre Näherungen werden immer größer.`,tu:`Finde den ersten Fehler in Lenas Rechnung. Verbessere dann die Rechnung.`,
- html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p67"></div><div><h3>Lenas Rechnung</h3><ol class="kette">
+ html:`<div class="karte erk ws"><div class="ws2"><div class="plot" id="p67"></div><div><h2 class="h2k">Lenas Rechnung</h2><ol class="kette">
   <li>1) ${M(f_(X)+o('=')+F67)}, Startwert ${M(x0+o('=')+n(2))}</li><li>2) ${M(fs_(X)+o('=')+n(3)+p2+o('+')+n(2))}</li><li>3) ${M(f_(n(2))+o('=')+n(4))} und ${M(fs_(n(2))+o('=')+n(14))}</li><li>4) ${M(x1+o('=')+n(2)+o('+')+Q(4,14)+o('≈')+n('2,2857'))}</li><li>5) ${M(x2+o('≈')+n('2,2857')+o('+')+Q('8,5129','17,6733')+o('≈')+n('2,7674'))}</li></ol></div></div>
   ${wh('67a','a) In welcher Zeile steckt der erste Fehler?',['Zeile 1','Zeile 2','Zeile 3','Zeile 4','Zeile 5'])}
   ${wh('67b','b) Woran hätte Lena den Fehler schon bei der ersten Näherung merken können, ohne neu zu rechnen?',['2,2857 ist keine ganze Zahl.','Der Graph liegt bei 2 über der x-Achse und steigt. Die neue Näherung muss also links von 2 liegen.','Die Ableitung bei 2 ist größer als der Funktionswert.'])}
@@ -1187,7 +1189,7 @@ const S7=[
  next:'Bisher war der Messwert genau 1,5. Echte Messgeräte sind nie ganz genau. Was macht das mit dem Ergebnis?',btn:'Weiter: Messfehler'},
 {titel:'Wie sicher ist das Ergebnis?',
  auftrag:`Das Messgerät kann um 0,01 danebenliegen. Wie sicher ist dann das Ergebnis? Die relative Spannung ist wieder ${M(URV+o('=')+UR)}.`,tu:`Lies zuerst das Beispiel mit dem Messwert 1,50. Vergleiche es dann mit dem Messwert 1,01. Beantworte dazu a bis c.`,
- html:`<div class="karte erk ws"><div class="ws2"><div><div class="plot" id="p73"></div><p class="cap2">U ist die relative Spannung. Die waagerechte Achse liegt auf der Höhe 1, das ist der Wert ohne Luft.</p></div><div class="steuer"><h3>Messwert 1,50</h3><p>Der wahre Wert der relativen Spannung liegt zwischen 1,49 und 1,51. Dazu gehören Radien zwischen 0,444 und 0,451. Die Luft nimmt also zwischen 19,7 % und 20,3 % der Fläche ein. Das ist ziemlich genau.</p>
+ html:`<div class="karte erk ws"><div class="ws2"><div><div class="plot" id="p73"></div><p class="cap2">U ist die relative Spannung. Die waagerechte Achse liegt auf der Höhe 1, das ist der Wert ohne Luft.</p></div><div class="steuer"><h2 class="h2k">Messwert 1,50</h2><p>Der wahre Wert der relativen Spannung liegt zwischen 1,49 und 1,51. Dazu gehören Radien zwischen 0,444 und 0,451. Die Luft nimmt also zwischen 19,7 % und 20,3 % der Fläche ein. Das ist ziemlich genau.</p>
   ${fh('73a','a) Welche relative Spannung gehört zu einem kleinen Bereich mit r = 0,1? Gib zwei Nachkommastellen an.','U ≈')}</div></div>
   <div id="d73" hidden>${wh('73b','b) Das Gerät zeigt 1,01. Der wahre Wert liegt also zwischen 1,00 und 1,02. Was weißt du über den Bereich mit Luft?',['Sein Radius liegt zwischen 0,06 und 0,08.','Sein Radius liegt zwischen 0 und etwa 0,1. Vielleicht gibt es gar keine Luft.','Sein Radius ist genau bekannt, denn zu 1,01 gehört nur ein Wert.'])}
   ${wh('73c','c) Das Newton-Verfahren liefert für den Messwert 1,01 den Radius 0,0705346. Was bringen die vielen Nachkommastellen?',['Nichts. Die Messung ist zu ungenau.','Sie gleichen den Messfehler aus.','Sie zeigen, dass das Gerät richtig gemessen hat.'])}</div></div>`,
@@ -1200,7 +1202,7 @@ const S7=[
  next:'Bei echten Bildern ist das noch schwieriger: Kleine Messfehler können dort das ganze Ergebnis stark verändern. Außerdem hatte dein Modell nur eine Unbekannte, ein echtes Bild hat sehr viele. Was wird dann aus der Tangente?',btn:'Weiter: Viele Unbekannte'},
 {titel:'Was wird aus der Tangente?',
  auftrag:`Ein echtes Bild besteht aus vielen kleinen Feldern. Für jedes Feld ist gesucht, wie gut es den Strom leitet. Bei 32 mal 32 Feldern sind das schon 1024 Unbekannte. Auch dafür gibt es Verfahren vom Newton-Typ. Welche Idee steckt dahinter?`,tu:`Klicke mehrmals auf „Näher heran“. Beobachte, wie sich die Fläche verändert. Beantworte dann a bis c.`,
- html:`<div class="karte erk ws"><div class="ws2"><div><div id="p74"></div><p class="cap2" id="c74" aria-live="polite"></p></div><div class="steuer"><h3>Zuerst mit zwei Unbekannten</h3><p>Hängt eine Funktion von zwei Größen ab, ist ihr Graph keine Kurve, sondern eine Fläche. Geh näher an den markierten Punkt heran.</p><div class="zeile"><button class="btn" id="n74">Näher heran</button><button class="btn" id="w74">Weiter weg</button><button class="btn" id="z74">Zurücksetzen</button></div></div></div>
+ html:`<div class="karte erk ws"><div class="ws2"><div><div id="p74"></div><p class="cap2" id="c74" aria-live="polite"></p></div><div class="steuer"><h2 class="h2k">Zuerst mit zwei Unbekannten</h2><p>Hängt eine Funktion von zwei Größen ab, ist ihr Graph keine Kurve, sondern eine Fläche. Geh näher an den markierten Punkt heran.</p><div class="zeile"><button class="btn" id="n74">Näher heran</button><button class="btn" id="w74">Weiter weg</button><button class="btn" id="z74">Zurücksetzen</button></div></div></div>
   ${wh('74a','a) Wie sieht die Fläche aus der Nähe aus?',['wie eine Kugel','wie eine Ebene','wie eine einzelne Gerade'])}
   ${wh('74b','b) Das Verfahren ersetzt die Fläche durch diese Ebene und sucht, wo sie die Höhe 0 hat. Wo hat eine schräge Ebene die Höhe 0?',['in genau einem Punkt','entlang einer Geraden','an keiner Stelle'])}
   <div id="d74" hidden style="margin-top:16px"><div class="plot" id="p74b"></div><p class="cap2">Blick von oben: Jede Gerade zeigt, wo eine der beiden Ebenen die Höhe 0 hat. Der Schnittpunkt ist die nächste Näherung.</p></div>
@@ -1324,15 +1326,27 @@ const KEYS=Object.keys(STEPS).flatMap(t=>STEPS[t].map((_,q)=>KY(t,q+1)));
 const stp=key=>{const[t,k]=TK(key);return STEPS[t][k-1]};
 const nachK=key=>{const[t,k]=TK(key),p=WEG[t].indexOf(k)+1;return p!==KERN(t)&&p<STEPS[t].length?[t,WEG[t][p]]:STEPS[t+1]?[t+1,1]:[9,0]};
 const vorK=key=>{const[t,k]=TK(key),p=WEG[t].indexOf(k);return p>0?[t,WEG[t][p-1]]:STEPS[t-1]?[t-1,WEG[t-1][KERN(t-1)-1]]:[0,0]};
+const UBART=['Gemischt','Einen Newton-Schritt rechnen','Eine Nullstelle bestimmen','Den passenden Startwert wählen','Ein Ergebnis prüfen','Eine Gleichung lösen'];
+const UBZU=['','3/6','4/6','5/6','4/3','6/1'];
+/* Aufgabe im Selbsttest → passende Übungsart; fehlt in Aufgabe 4 nur die Probe, dann „Ein Ergebnis prüfen“ */
+const ubTest=(q,zu)=>q===4?(zu.every(z=>z==='4/3')?4:2):{5:3,7:5}[q];
+/* Schritte, zu denen es neue Übungsaufgaben gibt */
+const UBSCHR={36:1,43:4,46:2,57:3,61:5};
 const HSTUFE=['Denkanstoß','Ansatz','Teilschritt','Erklärung'];
+const chips=key=>`<div class="chips"><strong>Hilfe</strong>${HSTUFE.map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${z+1} ${b}</button>`).join('')}</div>`;
+const hkasten=(key,z,h)=>`<div class="hl lese" id="h${key}-${z}" hidden><h2>Hilfe ${z+1}: ${HSTUFE[z]}</h2>${h}</div>`;
 main.innerHTML=`<div class="page" id="start"></div>`+
  KEYS.map(key=>{const st=stp(key),[t,k]=TK(key);
   return `<section class="page" id="s${key}" hidden><p class="pos">Station ${t}: ${STATIONEN[t-1][0]} · ${posName(t,k)}</p><h1 tabindex="-1">${st.titel}</h1>${st.auftrag?`<p class="auftrag">${st.auftrag}</p>`:''}${st.tu?TU(st.tu):''}${st.html}
-  ${st.hilfe?`<div class="hilfe" id="h${key}"><div class="chips"><strong>Hilfe</strong>${['1 Denkanstoß','2 Ansatz','3 Teilschritt','4 Erklärung'].map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${b}</button>`).join('')}</div>
-   ${st.hilfe.map((h,z)=>`<div class="hl lese" id="h${key}-${z}" hidden><h3>Hilfe ${z+1}: ${HSTUFE[z]}</h3>${z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`}</div>`).join('')}</div>`:''}
-  <div class="fertigk" id="k${key}" hidden><div><h2>${ICO('✓')}<span class="kt">Das hast du herausgefunden</span></h2><p class="mitep" hidden>Du hast die Erklärung geöffnet, bevor der Schritt fertig war. Das ist in Ordnung. Löse unter der Erklärung noch „Kurz selbst probieren“. Dann zählt der Schritt als selbst gelöst.</p><p><span class="mitep" hidden>Darum geht es hier: </span>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}</div></div>
+  ${st.hilfe?`<div class="hilfe" id="h${key}">${chips(key)}
+   ${st.hilfe.map((h,z)=>hkasten(key,z,z<3?`<div>${h}</div>`:`${h}${st.mini?`<div class="mini"><h3>Kurz selbst probieren</h3><p>${st.mini[0]}</p><div class="zeile" style="margin-top:10px"><input type="text" inputmode="decimal" id="m${key}" aria-label="Deine Antwort"><button class="btn" data-m="${key}">Prüfen</button></div><div class="fb" id="fm${key}" role="status" hidden></div></div>`:''}`)).join('')}</div>`:''}
+  <div class="fertigk" id="k${key}" hidden><div><h2>${ICO('✓')}<span class="kt">Das hast du herausgefunden</span></h2><p class="mitep" hidden>Du hast die Erklärung geöffnet, bevor der Schritt fertig war. Das ist in Ordnung. Löse unter der Erklärung noch „Kurz selbst probieren“. Dann zählt der Schritt als selbst gelöst.</p><p><span class="mitep" hidden>Darum geht es hier: </span>${st.fund}</p></div><div><h2>Als Nächstes</h2><p>${st.next}</p></div><div class="zeile"><button class="btn pri" data-weiter="${key}">${st.btn}</button>${st.btn2?`<button class="btn" data-go="${st.btn2[1]}">${st.btn2[0]}</button>`:''}${UBSCHR[key]?`<button class="btn" data-ub="${UBSCHR[key]}">Mehr Aufgaben dazu</button>`:''}</div></div>
   <div class="nav"><button class="btn" data-zur="${key}">Zurück</button>${st.auto?'':`<button class="btn text" data-skip="${key}">Schritt überspringen</button>`}<button class="btn text" data-neus="${key}" hidden>Schritt neu beginnen</button></div></section>`}).join('')+
  `<div class="page lese" id="leer" hidden></div><div class="page lese" id="regeln" hidden></div>`+
+ `<section class="page" id="uebung" hidden><p class="pos">Weiter üben</p><h1 tabindex="-1">Übungsaufgaben</h1><p class="auftrag">Hier bekommst du jedes Mal eine Aufgabe mit neuen Zahlen. So kannst du üben, bis du dich sicher fühlst. Du brauchst Papier und einen Taschenrechner.</p>
+  <div class="karte" style="margin:20px 0 24px"><div class="feld"><label for="ubt">Was möchtest du üben?</label><select id="ubt">${UBART.map((t,q)=>`<option value="${q}">${t}</option>`).join('')}</select></div><label class="opt" id="ubel" style="margin:14px 0 0"><input type="checkbox" id="ube"><span>Auch Aufgaben mit der e-Funktion</span></label></div>
+  <div id="uba"></div>
+  <div class="nav"><button class="btn" data-go="test">Zum Selbsttest</button><button class="btn text" data-un="w">Aufgabe überspringen</button></div></section>`+
  `<section class="page" id="test" hidden><p class="pos">Abschluss</p><h1 tabindex="-1">Selbsttest</h1><p class="auftrag">Sieben Aufgaben zeigen dir, was du schon sicher kannst. Sie gehören zu den Stationen 1 bis 6, Station 7 kommt nicht vor. Du brauchst Papier und einen Taschenrechner.</p><p class="auftrag">Zu jeder Antwort bekommst du am Ende einen Tipp oder eine Begründung. Es gibt keine Note.</p>${TU('Löse alle sieben Aufgaben ohne Merkheft. Klicke dann ganz unten auf „Test auswerten“.')}
   ${TEST.map((t,q)=>`<div class="karte erk ws" id="t${q+1}"><p class="pos">Aufgabe ${q+1} von ${TEST.length}</p><h2 tabindex="-1" style="margin-bottom:10px">${t.titel}</h2>${t.html}
    <div class="tnach" id="tn${q+1}" hidden><div class="zeile"><button class="btn" data-tl="${q+1}" aria-expanded="false" aria-controls="tl${q+1}">Lösungsweg zeigen</button></div><div class="hl lese" id="tl${q+1}" hidden><h3>Lösungsweg</h3>${t.loesung}</div></div></div>`).join('')}
@@ -1342,25 +1356,25 @@ main.innerHTML=`<div class="page" id="start"></div>`+
   <div class="karte"><h2 class="ah">Zum Mitnehmen</h2><p>Alle Regeln stehen kurz im Merkheft und ausführlich im Regelaufschrieb. Beide kannst du ausdrucken.</p><div class="zeile" style="margin-top:14px"><button class="btn" data-heftauf>Merkheft öffnen</button><button class="btn" data-go="regeln">Regelaufschrieb öffnen</button></div></div></section>`;
 
 /* ---------- Navigation ---------- */
-const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===9?'Selbsttest':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
-const hash=o=>o.s===8?'#/regeln':o.s===9?'#/test':o.s?`#/${o.s}${STEPS[o.s]?'/'+o.k:''}`:'#/start';
+const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===9?'Selbsttest':o.s===10?'Übungsaufgaben':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
+const hash=o=>o.s===8?'#/regeln':o.s===9?'#/test':o.s===10?'#/ueben':o.s?`#/${o.s}${STEPS[o.s]?'/'+o.k:''}`:'#/start';
 const geh=(s,k=0)=>{const z=hash({s,k});if(location.hash===z)zeige();else location.hash=z};
-function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};if(/^#\/test/.test(location.hash))return{s:9,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d+))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:STEPS[s]?Math.min(STEPS[s].length,Math.max(1,+(m[2]||1))):0}}
+function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};if(/^#\/test/.test(location.hash))return{s:9,k:0};if(/^#\/ueben/.test(location.hash))return{s:10,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d+))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:STEPS[s]?Math.min(STEPS[s].length,Math.max(1,+(m[2]||1))):0}}
 const roll={};
 function zeige(erst){
   roll[hash(ort)]=scrollY;$$('.film').forEach(f=>f._stopp&&f._stopp());
   const rueck=zurueck&&zurueck._geh;ort=lese();
   if(zurueck&&(rueck||hash(zurueck)===hash(ort)))zurueck=null;
-  $('#start').hidden=ort.s!==0;$('#leer').hidden=ort.s===0||!!STEPS[ort.s]||ort.s>7;$('#regeln').hidden=ort.s!==8;$('#test').hidden=ort.s!==9;document.body.dataset.ansicht=ort.s===8?'regeln':'';
+  $('#start').hidden=ort.s!==0;$('#leer').hidden=ort.s===0||!!STEPS[ort.s]||ort.s>7;$('#regeln').hidden=ort.s!==8;$('#test').hidden=ort.s!==9;$('#uebung').hidden=ort.s!==10;document.body.dataset.ansicht=ort.s===8?'regeln':'';
   const akey=STEPS[ort.s]?KY(ort.s,ort.k):0;KEYS.forEach(key=>$('#s'+key).hidden=key!==akey);
   if(akey){Z.letzte=akey;const st=stp(akey);const hn=[st.heft??[]].flat().filter(q=>!Z.frei.includes(q));if(hn.length){Z.frei.push(...hn);$('#heftneu').hidden=false;$('#live').textContent='Neu im Merkheft: '+hn.map(q=>HEFT[q][0]).join(', ');heftBauen()}if(st.auto)fertig(akey);sichern()}
   if(ort.s===0)startBauen();
   if(ort.s===8)regelnBauen();
   if(ort.s&&!STEPS[ort.s]&&ort.s<8)leerBauen();
   wegBauen();retBauen();wegZu(false);
-  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · ${posName(ort.s,ort.k)}</span><span class="kurz"> · ${posName(ort.s,ort.k).replace(' von ','/')}</span>`:ort.s===8?'Regelaufschrieb':ort.s===9?'Selbsttest':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
+  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · ${posName(ort.s,ort.k)}</span><span class="kurz"> · ${posName(ort.s,ort.k).replace(' von ','/')}</span>`:ort.s===8?'Regelaufschrieb':ort.s===9?'Selbsttest':ort.s===10?'Übungsaufgaben':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
   document.title=(ort.s?ortName(ort)+' – ':'')+'Newton-Verfahren – Lernumgebung';
-  if(!erst){const h=$('h1',ort.s===0?$('#start'):akey?$('#s'+akey):ort.s===8?$('#regeln'):ort.s===9?$('#test'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
+  if(!erst){const h=$('h1',ort.s===0?$('#start'):akey?$('#s'+akey):ort.s===8?$('#regeln'):ort.s===9?$('#test'):ort.s===10?$('#uebung'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
 }
 function fertig(k){
   if(!Z.fertig.includes(k)){Z.fertig.push(k);neuFertig=k;sichern();wegBauen();neuFertig=-1}
@@ -1376,7 +1390,8 @@ function wegBauen(){
   STATIONEN.map((t,q)=>{const s=q+1,a=ort.s===s,f=!!STEPS[s]&&STEPS[s].every((st,z)=>st.v||Z.fertig.includes(KY(s,z+1))),fe=f&&STEPS[s].some((st,z)=>!st.v&&Z.erk.includes(KY(s,z+1)));
    return `<li class="st ${a?'akt':f?'fertig':''}${fe?' mite':''}"><button class="s" data-go="${s}" ${a&&s!==3?'aria-current="page"':''}><span class="dot" aria-hidden="true">${f&&!a?'✓':s}</span><span class="tx">${t[0]}${t[4]?`<span class="vt">${t[4]}</span>`:''}</span></button>`+
    (a&&STEPS[s]?`<ol class="sub">${WEG[s].map(k=>{const z=k-1,n=NAMEN[s][z],d=Z.fertig.includes(KY(s,z+1)),e=d&&Z.erk.includes(KY(s,z+1)),c=ort.k===z+1;return `<li class="${c?'akt ':''}${d?'fertig ':''}${e?'mite ':''}${neuFertig===KY(s,z+1)?'neu':''}"><button class="s" data-go="${s}/${z+1}" ${c?'aria-current="step"':''}><span class="dot" aria-hidden="true">${d?'✓':''}</span><span class="tx">${n}${STEPS[s][z].v||e?`<span class="vt">${[STEPS[s][z].v?'Vertiefung':'',e?'mit Erklärung':''].filter(Boolean).join(', ')}</span>`:''}<span style="position:absolute;clip-path:inset(50%)">${d?' (bearbeitet)':' (offen)'}</span></span></button></li>`}).join('')}</ol>`:'')+`</li>`}).join('')+
-  `<li class="st ${ort.s===9?'akt':testFertig()?'fertig':''}"><button class="s" data-go="test" ${ort.s===9?'aria-current="page"':''}><span class="dot" aria-hidden="true">${ort.s!==9&&testFertig()?'✓':'?'}</span><span class="tx">Selbsttest<span class="vt">Was kannst du schon?</span></span></button></li></ol><div class="nach"><h2>Nachschlagen</h2><ul>
+  `<li class="st ${ort.s===9?'akt':testFertig()?'fertig':''}"><button class="s" data-go="test" ${ort.s===9?'aria-current="page"':''}><span class="dot" aria-hidden="true">${ort.s!==9&&testFertig()?'✓':'?'}</span><span class="tx">Selbsttest<span class="vt">Was kannst du schon?</span></span></button></li>
+  <li class="st ${ort.s===10?'akt':''}"><button class="s" data-go="ueben" ${ort.s===10?'aria-current="page"':''}><span class="dot" aria-hidden="true">+</span><span class="tx">Übungsaufgaben<span class="vt">Immer neue Zahlen</span></span></button></li></ol><div class="nach"><h2>Nachschlagen</h2><ul>
    <li class="st"><button class="s" data-heftauf><span class="dot" aria-hidden="true">${IC.heft}</span><span class="tx">Merkheft<span class="vt">Kurz, neben der Aufgabe</span></span></button></li>
    <li class="st ${ort.s===8?'akt':''}"><button class="s" data-go="regeln" ${ort.s===8?'aria-current="page"':''}><span class="dot" aria-hidden="true">${IC.regel}</span><span class="tx">Regelaufschrieb<span class="vt">Ausführlich, mit Beispielen</span></span></button></li></ul></div>
   <div class="foot">Dein Lernstand wird nur in diesem Browser gespeichert.<br><button class="btn text" data-loesch>Lernstand löschen</button></div>`;
@@ -1396,7 +1411,7 @@ function startBauen(){
   <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>allein und in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
   <div class="zwei"><div class="karte"><h3>Das brauchst du</h3><ul class="liste"><li>Papier und Stift</li><li>Taschenrechner</li><li>Lineal</li><li>für den Podcast in Station 7: Internet und Kopfhörer</li></ul></div><div class="karte"><h3>Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div></div>
   <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
-  <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li></ol>
+  <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li><li><button data-go="ueben"><span class="dot" aria-hidden="true">+</span><span><strong>Übungsaufgaben</strong><small>Weiter üben mit immer neuen Zahlen</small></span><span class="min">jederzeit</span></button></li></ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Häkchen</strong> im Lernweg zeigen, was du bearbeitet hast. Hast du vor der Lösung die Erklärung geöffnet, steht dort „mit Erklärung“. Löse dann „Kurz selbst probieren“, und der Schritt zählt als selbst gelöst. Die Hilfen 1 bis 3 ändern daran nichts.</p><p style="margin-top:8px"><strong>Deine Antworten</strong> bleiben in diesem Browser gespeichert. Mit „Schritt neu beginnen“ ganz unten löschst du die Antworten eines Schritts und kannst ihn noch einmal üben. Deine eigenen Texte bleiben dabei erhalten.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich und mit Beispielen. Auch er füllt sich von selbst.</p>
   <h2 style="margin-top:40px">Quellen</h2><ul class="liste" style="margin-top:8px"><li>G. Walz: Fixpunkte und Nullstellen. Klartext für Nichtmathematiker. Springer, 2021. ${ext('https://doi.org/10.1007/978-3-658-35577-7','Zum Buch')}</li><li>M. Neher: Numerische Mathematik. Eine anschauliche modulare Einführung. Springer, 2024. ${ext('https://doi.org/10.1007/978-3-662-68815-1','Zum Buch')}</li><li>Projekt MmF, Universität Wien: Arbeitsblatt Newtonsches Näherungsverfahren.</li><li>Podcast Modellansatz, Folge 084: Newton-Verfahren. R. Winkler im Gespräch mit G. Thäter, KIT, 2016. ${ext('https://modellansatz.de/newton-verfahren','Zur Folge')}</li><li>G. Scaramuzzo u. a.: Electrical impedance tomography monitoring in adult ICU patients. Critical Care 28, 377, 2024. ${ext('https://doi.org/10.1186/s13054-024-05173-x','Zum Artikel')}</li></ul><p class="cap2" style="margin-top:8px">Aus diesen Quellen stammen Ideen und Belege. Die Aufgaben, Texte und Bilder sind für diese Lernumgebung neu entstanden. Die Links brauchen Internet.</p></div>`;
   const c=t=>20*t*Math.exp(-.5*t);
@@ -1440,9 +1455,9 @@ const REGEL=[
   <h3>Beispiel</h3><p>${KUB}, Startwert 1, gesucht sind drei Nachkommastellen.</p>
   <ol class="liste"><li>Näherungen: 1; 1,75; 1,5429; 1,5164; 1,5160. Die letzten beiden ergeben gerundet 1,516. Man hört auf.</li><li>Rundungsgrenzen zu 1,516: 1,5155 und 1,5165</li><li>Probe: f(1,5155) ≈ −0,0038 und f(1,5165) ≈ 0,0041. Die Vorzeichen sind verschieden, also x ≈ 1,516.</li></ol>
   <h3>Warum eine Nullstelle?</h3><p>Ändern sich die Werte nicht mehr, ist ${M(xn1+o('=')+xn)}. Dann muss der Bruch ${M(fr(f_(xn),fs_(xn)))} null sein, also ${M(f_(xn)+o('=')+n(0))}.</p>
-  <h3>Wie schnell?</h3><p>Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt, sofern ${M(fs_(X)+o('≠')+n(0))} an der Nullstelle gilt.</p>`,
+  <h3>Wie schnell?</h3><p>Nahe der Nullstelle verdoppelt sich die Zahl der richtigen Nachkommastellen ungefähr mit jedem Schritt, sofern ${M(fs_(X)+o('≠')+n(0))} an der Nullstelle gilt und f″ in ihrer Nähe stetig ist.</p>`,
  ()=>`<div class="merke"><h3>Merke</h3><ol class="liste"><li>Skizze oder Wertetabelle anlegen.</li><li>Eine Stelle mit Vorzeichenwechsel suchen und in ihrer Nähe starten.</li><li>Abstand zu Hoch- und Tiefpunkten halten.</li><li>Am Ende prüfen, ob die gefundene Nullstelle zur Frage passt.</li></ol></div>
-  <h3>Beispiel</h3><p>${DM} hat zwischen 1 und 2 eine Nullstelle, denn f(1) = −1 und f(2) = 3. Bei 1 liegt aber ein Tiefpunkt. Deshalb startet man bei 2: 2 → 1,6667 → 1,5486 → 1,5324 → 1,5321.</p><h3>Worauf man sich verlassen kann</h3><p>Startet man nahe genug an einer Nullstelle, an der die Ableitung nicht null ist, konvergiert das Verfahren gegen diese Nullstelle. Dafür muss man f zweimal ableiten können, und f″ muss stetig sein. Das gilt für fast alle Funktionen aus der Schule. Wie nahe man starten muss, weiß man vorher meist nicht.</p><p>Gibt es keinen Vorzeichenwechsel, prüfe zuerst, ob die Funktion überhaupt eine Nullstelle hat.</p>`,
+  <h3>Beispiel</h3><p>${DM} hat zwischen 1 und 2 eine Nullstelle, denn f(1) = −1 und f(2) = 3. Bei 1 liegt aber ein Tiefpunkt. Deshalb startet man bei 2: 2 → 1,6667 → 1,5486 → 1,5324 → 1,5321.</p><h3>Worauf man sich verlassen kann</h3><p>Startet man nahe genug an einer Nullstelle, an der die Ableitung nicht null ist, konvergiert das Verfahren gegen diese Nullstelle. Dafür genügt es, dass f in der Nähe der Nullstelle ableitbar ist und f′ dort stetig ist. Das gilt für fast alle Funktionen aus der Schule. Wie nahe man starten muss, weiß man vorher meist nicht.</p><p>Gibt es keinen Vorzeichenwechsel, prüfe zuerst, ob die Funktion überhaupt eine Nullstelle hat.</p>`,
  ()=>`<div class="neben"><table><thead><tr><th>Fall</th><th style="text-align:left">Beispiel</th></tr></thead><tbody>${[['Waagerechte Tangente: f′(xₙ) = 0, kein nächster Wert',`${DM}, Startwert 1`],['Kreislauf: Die Werte wiederholen sich',`${KM}, Startwert 1: 1, −1, 1, …`],['Andere Nullstelle als gesucht',`${DM}, Startwert 0,95: landet bei −1,8794, nicht bei 1,5321`],['Abseits: Wert passt nicht zur Aufgabe','Tablette, Startwert 1 Stunde: −0,18 Stunden'],['Keine Nullstelle: Der Graph trifft die x-Achse nicht',`${M(f_(X)+o('=')+p2+o('+')+n(1))}, jeder Startwert`]].map(z=>`<tr><td>${z[0]}</td><td style="text-align:left">${z[1]}</td></tr>`).join('')}</tbody></table></div>
   <p>Hilfe: einen anderen Startwert wählen, weiter weg von Hoch- und Tiefpunkten. Vorher mit einer Skizze oder einem Vorzeichenwechsel prüfen, ob es überhaupt eine Nullstelle gibt.</p>`,
  ()=>`<div class="merke"><h3>Merke</h3><ol class="liste"><li><strong>Gleichung:</strong> Die Frage als Gleichung schreiben und alles auf eine Seite bringen: f(x) = 0.</li><li><strong>Ableitung:</strong> f′ bilden.</li><li><strong>Startwert:</strong> Mit Skizze oder Wertetabelle in der Nähe der gesuchten Nullstelle wählen.</li><li><strong>Rechnen:</strong> Newton-Schritte ausführen, bis die benötigten Stellen feststehen. Mit der Probe sichern.</li><li><strong>Antwort:</strong> Prüfen, ob die Nullstelle zur Frage passt. Einheit angeben und sinnvoll runden.</li></ol></div>
@@ -1499,13 +1514,13 @@ document.addEventListener('click',e=>{
   if('link' in d){const von={...ort};heftZu(false);const[s,k]=d.link==='regeln'?[8,0]:d.link.split('/');if(hash({s:+s,k:+k||0})!==hash(ort))zurueck=zurueck||von;return geh(+s,+k||0)}
   if('ret' in d){const z=zurueck;zurueck._geh=true;return geh(z.s,z.k)}
   if('retzu' in d){zurueck=null;return retBauen()}
-  if('go' in d){zurueck=null;if(d.go==='start')return geh(0);if(d.go==='regeln')return geh(8);if(d.go==='test')return geh(9);const[s,k]=d.go.split('/');return geh(+s,+k||(STEPS[+s]?1:0))}
+  if('go' in d){zurueck=null;if(d.go==='start')return geh(0);if(d.go==='regeln')return geh(8);if(d.go==='test')return geh(9);if(d.go==='ueben')return geh(10);const[s,k]=d.go.split('/');return geh(+s,+k||(STEPS[+s]?1:0))}
   if('weiter' in d||'skip' in d){const[t,k]=nachK(+(d.weiter||d.skip));return geh(t,k)}
   if('zur' in d){const[t,k]=vorK(+d.zur);return geh(t,k)}
   if('loesch' in d){if(d.sicher){try{localStorage.removeItem(KEY)}catch(x){}location.hash='#/start';location.reload();return}d.sicher='1';b.textContent='Wirklich löschen? Hier noch einmal tippen.';return}
   if('neus' in d){if(!d.sicher){d.sicher='1';b.textContent='Antworten dieses Schritts löschen? Hier noch einmal tippen.';return}return schrittNeu(+d.neus)}
   if('h' in d){const box=b.closest('.hilfe'),q=+box.id.slice(1),z=+d.h,el=$(`#h${q}-${z}`),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.classList.remove('tipp');
-    if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3){if(!Z.fertig.includes(q)&&stp(q).mini)Z.erk.push(q);fertig(q)}}return}
+    if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3){if(q===900)return ubErk();if(!Z.fertig.includes(q)&&stp(q).mini)Z.erk.push(q);fertig(q)}}return}
   if('m' in d){const key=+d.m,v=zahl($('#m'+key).value),fb=$('#fm'+key),[,w,l,tol,tp]=stp(key).mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return (tol?Math.abs(v-w)<=tol+1e-9:pruefZahl(v,w)==='ok')?FB(fb,'ok','Richtig',l):pruefZahl(v,w)==='fast'?FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich, aber der Wert ist zu grob gerundet.'+TIPP('Rechne mit mehr Nachkommastellen und runde erst am Schluss so, wie es in der Aufgabe steht.')):FB(fb,'no','Noch nicht',TIPP(tp||'Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.'))}
   if('est' in d||'emu' in d){const id=d.est||d.emu,el=$('#e'+id+('est' in d?'s':'m')),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.textContent=b.textContent.replace(auf?'zeigen':'ausblenden',auf?'ausblenden':'zeigen');if('est' in d)eigFrei(id);return}
   if('taus' in d)return testAus(true);
@@ -1513,6 +1528,9 @@ document.addEventListener('click',e=>{
   if('tl' in d){if(b.getAttribute('aria-expanded')==='false'){Object.keys(TA).forEach(id=>{if(id[0]===d.tl&&!TA[id].text&&!Z.test.erst[id])Z.test.erst[id]='no'});sichern()}const el=$('#tl'+d.tl),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.textContent=auf?'Lösungsweg ausblenden':'Lösungsweg zeigen';return}
   if('tz' in d){const k=$('#t'+d.tz);k.scrollIntoView({block:'start',behavior:ruhig()?'auto':'smooth'});$('h2',k).focus({preventScroll:true});return}
   if('tneu' in d){if(!d.sicher){d.sicher='1';b.textContent='Alle Antworten löschen? Hier noch einmal tippen.';return}delete d.sicher;b.textContent='Test neu starten';return testNeu()}
+  if('ub' in d){const von={...ort};ubStart(+d.ub);zurueck=von;return geh(10)}
+  if('un' in d){ubStart(d.un==='w'?Z.ueb.wahl:+d.un);return ubFokus()}
+  if('up' in d)return ubPruef();
   if('u' in d)return ueben(d.u);
   if('f' in d)return pruefFeld(d.f);
   if('w' in d)return pruefWahl(d.w);
@@ -2160,6 +2178,132 @@ Object.assign(WAHL,{
  const neu=w=>{rein(w);$$('.fblock',w).forEach(e=>ro.observe(e));[w,...$$('p,li',w)].forEach(e=>{if(e.matches('.fb p,.fb li,.hl p,.hl li')&&$('math',e))ro.observe(e)})};
  [main,heft].forEach(w=>{neu(w);new MutationObserver(L=>L.forEach(x=>x.addedNodes.forEach(k=>{if(!k.isConnected)return;if(k.nodeType===1){if(!k.closest('svg')&&!k.classList.contains('re'))neu(k)}else if(k.nodeType===3&&k.parentElement&&/ [·=≈−+<>≠:] /.test(k.data)&&!k.parentElement.closest(AUS))rein(k.parentElement)}))).observe(w,{childList:true,subtree:true})})}
 
+/* ---------- Übungsaufgaben: immer neue Zahlen ----------
+   Jede Aufgabe entsteht aus einer Startzahl (seed). Gespeichert wird nur diese Zahl, dieselbe Zahl ergibt immer dieselbe Aufgabe.
+   ubNeu würfelt so lange, bis die Aufgabe gut lösbar ist: wenige Schritte, eine eindeutige Nullstelle, sicheres Runden. */
+const wuerfel=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* Summe setzen: [Faktor, Baustein], bei eingesetzten Zahlen mit Malpunkt */
+const ubSum=(L,num)=>L.filter(t=>t[0]).map(([c,b],q)=>(c<0?o('−'):q?o('+'):'')+(b?(Math.abs(c)===1?'':n(de(Math.abs(c)))+(num?o('·'):''))+b:n(de(Math.abs(c))))).join('')||n(0);
+/* f(x) = x³ + bx² + cx + d oder f(x) = e^(kx) + bx² + cx + d */
+function ubFkt(k,b,c,d0){
+  const E=x=>Math.exp(k*x),T=v=>{const num=v!==undefined,g=num?(v<0?kl(n(de(v))):n(de(v))):X;
+    return{num,g,h:k?sup(i('e'),k===1?(num?n(de(v)):X):k===-1&&!num?o('−')+X:n(de(k))+(num?o('·'):'')+g):sup(g,n(3))}};
+  return{k,b,c,d0,f:x=>(k?E(x):x**3)+b*x*x+c*x+d0,d:x=>(k?k*E(x):3*x*x)+2*b*x+c,
+    ml:v=>{const t=T(v);return ubSum([[1,t.h],[b,sup(t.g,n(2))],[c,t.g],[d0,'']],t.num)},
+    dml:v=>{const t=T(v);return ubSum([k?[k,t.h]:[3,sup(t.g,n(2))],[2*b,t.g],[c,'']],t.num)}}}
+const r3=v=>+v.toFixed(3), eqo=v=>o(glatt(v)?'=':'≈'), blk=s=>`<span class="fblock">${M(s)}</span>`;
+const ubBahn=(F,s)=>{const B=[s];while(B.length<13){const x=B[B.length-1],m=F.d(x);if(Math.abs(m)<1e-9)break;const z=x-F.f(x)/m;B.push(z);if(Math.abs(z)>40)break;if(r3(z)===r3(x))break}return B};
+const ubNst=F=>{const L=[];for(let m=-9;m<9;m++){let a=m,b=m+1;if(F.f(a)*F.f(b)>=0)continue;for(let q=0;q<60;q++){const c=(a+b)/2;if(F.f(a)*F.f(c)<=0)b=c;else a=c}L.push({m,w:(a+b)/2})}return L};
+const ubKette=B=>B.map(v=>de(v)).join(' → ');
+function ubNeu(typ,e,seed){
+  const z=wuerfel(seed),g=(a,b)=>a+Math.floor(z()*(b-a+1)),aus=L=>L[g(0,L.length-1)],nn=(a,b)=>{let v;do v=g(a,b);while(!v);return v};
+  const fkt=ohneQ=>e&&z()<.6?ubFkt(aus([1,1,.5,-.5,2,-1]),0,nn(-5,5),nn(-12,12)):ubFkt(0,ohneQ||z()<.6?0:nn(-3,3),nn(-9,9),nn(-20,20));
+  for(let v=0;v<5000;v++){
+    if(typ===1){const F=fkt(),s=F.k?g(-1,2):nn(-3,3),y=F.f(s),m=F.d(s),q=y/m,w=s-q;
+      if(Math.abs(m)<2||Math.abs(m)>45||Math.abs(q)<.05||Math.abs(q)>1.5||Math.abs(w)<.02)continue;
+      const L=[[s+q,'Achte auf das Vorzeichen','Das kommt heraus, wenn man den Bruch addiert.','In der Vorschrift steht vor dem Bruch ein Minus. Ist der Bruch selbst negativ, wird daraus ein Plus.'],[s-m/y,'Zähler und Nenner sind vertauscht','Du hast f′ durch f geteilt.','Im Zähler steht der Funktionswert, im Nenner die Ableitung.'],[q,'Der Startwert fehlt noch','Das ist nur der Bruch.',`Ziehe ihn vom Startwert ${de(s)} ab.`],[-q,'Der Startwert fehlt noch','Das ist nur der Bruch.',`Ziehe ihn vom Startwert ${de(s)} ab.`],[y,'Das ist erst der Funktionswert','Du hast den Startwert in f eingesetzt.','Teile diesen Wert durch die Ableitung und ziehe das Ergebnis vom Startwert ab.'],[m,'Das ist die Steigung','Du hast den Startwert in f′ eingesetzt.','Sie gehört in den Nenner des Bruchs.']];
+      if(F.k&&F.k!==1)L.unshift([s-y/(Math.exp(F.k*s)+2*F.b*s+F.c),'Die innere Ableitung fehlt','Im Exponenten steht nicht nur x.',`Leite mit der Kettenregel ab. Der Faktor ${de(F.k)} kommt nach vorn.`]);
+      return{typ,F,s,y,m,w,fehler:L.filter(t=>Math.abs(t[0]-w)>.02)}}
+    if(typ===3){const[b,c,E]=aus([[0,-3,[-1,1]],[0,-12,[-2,2]],[0,-27,[-3,3]],[3,0,[-2,0]],[-3,0,[0,2]],[-6,0,[0,4]],[6,0,[-4,0]]]),F=ubFkt(0,b,c,nn(-50,50)),N=ubNst(F);
+      if(N.length!==3||F.f(E[0])*F.f(E[1])>=0)continue;
+      const Z0=aus(N),ziel=s=>{const B=ubBahn(F,s),l=B[B.length-1];return B.length<=8&&B.every(x=>Math.abs(x)<12)?{s,B,w:N.find(t=>Math.abs(t.w-l)<2e-3)?.w}:{}};
+      const gut=[Z0.m,Z0.m+1].filter(s=>!E.includes(s)).map(ziel).filter(t=>t.w===Z0.w&&t.B.length<=6&&Math.abs(t.s-Z0.w)>.15);if(!gut.length)continue;
+      const G=aus(gut),S=[...E].sort((p,q)=>Math.abs(p-Z0.w)-Math.abs(q-Z0.w))[0];
+      const A=[];for(let s=-7;s<=7;s++)if(!E.includes(s)&&s!==G.s&&Math.abs(s-Z0.w)<5){const t=ziel(s);if(t.w!==undefined&&t.w!==Z0.w)A.push(t)}
+      if(!A.length)continue;A.sort((p,q)=>Math.abs(p.s-Z0.w)-Math.abs(q.s-Z0.w));const H=A[g(0,Math.min(1,A.length-1))];
+      const W=[['g',G],['s',{s:S}],['a',H]].sort((p,q)=>p[1].s-q[1].s);const r='abc'[W.findIndex(t=>t[0]==='g')];/* sonst läge die Lösung fast nie in der Mitte */if(r!=='b'&&z()<.8)continue;return{typ,F,N,z:Z0,G,S,H,W,E,r}}
+    /* 2, 4, 5: eine Nullstelle zwischen m und m + 1 */
+    const F=fkt(typ===5),N=ubNst(F).filter(t=>t.m>-4&&t.m<4);if(!N.length)continue;const{m,w}=aus(N),wr=r3(w);
+    let eins=true;for(let q=0;q<=40;q++)if(F.d(m+q/40)*F.d(w)<=.05)eins=false;
+    if(!eins||Math.round(wr*1000)%10===0||Math.abs(Math.abs(w-wr)-.0005)<.00015)continue;
+    const B=[m,m+1].map(s=>ubBahn(F,s)).filter(B=>B.length>=4&&B.length<=7&&Math.abs(F.d(B[0]))>=1&&r3(B[B.length-1])===wr&&B.slice(-2).every(x=>r3(+x.toFixed(4))===wr)&&B.every(x=>x>m-1&&x<m+2)).sort((p,q)=>p.length-q.length)[0];
+    if(!B)continue;
+    const lo=+(wr-.0005).toFixed(4),hi=+(wr+.0005).toFixed(4),A={typ,F,m,w,wr,B,s:B[0],lo,hi,steigt:F.d(w)>0,andere:ubNst(F).filter(t=>t.w!==w).map(t=>t.w)};
+    if(Math.min(Math.abs(F.f(lo)),Math.abs(F.f(hi)))<.0005)continue;
+    if(typ===4){const u=aus([0,0,-1,1]);A.c=+(wr+u*.001).toFixed(3);A.lo=+(A.c-.0005).toFixed(4);A.hi=+(A.c+.0005).toFixed(4);if(Math.min(Math.abs(F.f(A.lo)),Math.abs(F.f(A.hi)))<.0005)continue;A.r=u===0?'a':u>0?'b':'c'}
+    if(typ===5){A.form=g(0,1);A.vz=(A.form?[[F.c,-F.d0]]:[[-F.c,-F.d0],[F.c,-F.d0],[-F.c,F.d0]]).flatMap(t=>ubNst(ubFkt(F.k,0,...t)).map(x=>x.w)).filter(x=>Math.abs(x-w)>.02)}
+    return A}
+}
+/* Rechnung eines Schritts in einer Zeile */
+const ubSchritt=(F,s,k=1)=>{const y=F.f(s),m=F.d(s),w=s-y/m;return xs(n(k))+o('=')+n(de(s))+o('−')+Q(de(y),de(m))+eqo(w)+n(de(w))};
+const ubWert=(F,s)=>f_(n(de(s)))+o('=')+F.ml(s)+eqo(F.f(s))+n(de(F.f(s))), ubAbl=(F,s)=>fs_(n(de(s)))+o('=')+F.dml(s)+eqo(F.d(s))+n(de(F.d(s)));
+const ubFx=F=>M(f_(X)+o('=')+F.ml()), ubDx=F=>M(fs_(X)+o('=')+F.dml());
+const ubVz=v=>v<0?'negativ':'positiv';
+const ubProbe=A=>`f(${de(A.lo)}) ≈ ${de(A.F.f(A.lo))} und f(${de(A.hi)}) ≈ ${de(A.F.f(A.hi))}`;
+const ubGl=A=>{const F=A.F,h=F.k?sup(i('e'),F.k===1?X:F.k===-1?o('−')+X:n(de(F.k))+X):p3;return A.form?ubSum([[1,h],[F.c,X]])+o('=')+ubSum([[-F.d0,'']]):h+o('=')+ubSum(F.d0<0?[[-F.d0,''],[-F.c,X]]:[[-F.c,X],[-F.d0,'']])};
+const ubRechnung=A=>`<p><strong>Ableitung:</strong></p>${blk(fs_(X)+o('=')+A.F.dml())}<p><strong>Erster Schritt</strong> mit dem Startwert ${de(A.s)}:</p>${blk(ubSchritt(A.F,A.s))}<p><strong>Alle Näherungen:</strong> ${ubKette(A.B)}. Gerundet steht zweimal ${de(A.wr,3)} da, also x ≈ ${de(A.wr,3)}.</p><p><strong>Probe:</strong> ${ubProbe(A)}. Die Vorzeichen sind verschieden und f ist stetig. Das Ergebnis ist gesichert.</p>`;
+/* Text je Aufgabenart: tu = Auftrag, html = Aufgabe, hilfe = vier Stufen */
+function ubText(A){const F=A.F,zw=`zwischen ${de(A.m??0)} und ${de((A.m??0)+1)}`,feld=(l,v)=>`<div class="feld" style="margin-top:16px"><label for="ubf">${l}</label><div class="zeile"><span>${v}</span><input type="text" id="ubf" inputmode="decimal"><button class="btn" data-up>Prüfen</button></div></div>`;
+  const wahl=(f,L)=>`<fieldset><legend>${f}</legend>${L.map((t,q)=>`<label class="opt"><input type="radio" name="ubw" value="${'abc'[q]}"><span>${t}</span></label>`).join('')}<button class="btn pri" data-up style="margin-top:6px">Antwort prüfen</button></fieldset>`;
+  if(A.typ===1)return{tu:`Berechne die erste Näherung ${M(x1)}. Runde auf vier Nachkommastellen, wenn nötig.`,html:`<p>${ubFx(F)} mit dem Startwert ${M(x0+o('=')+n(de(A.s)))}</p>`+feld('Erste Näherung',M(x1+o('='))),
+    hilfe:['Für einen Schritt brauchst du drei Zahlen: den Startwert, den Funktionswert dort und die Steigung dort.','Leite f zuerst ab. Setze dann den Startwert in f und in f′ ein. Die Rechenvorschrift steht im Merkheft.',`Die Ableitung ist ${ubDx(F)}. Der Funktionswert ist f(${de(A.s)}) ${glatt(A.y)?'=':'≈'} ${de(A.y)}. Berechne jetzt die Steigung und setze alles in die Vorschrift ein.`,
+     `<p><strong>Funktionswert:</strong></p>${blk(ubWert(F,A.s))}<p><strong>Steigung:</strong></p>${blk(fs_(X)+o('=')+F.dml())}${blk(ubAbl(F,A.s))}<p><strong>Newton-Schritt:</strong></p>${blk(ubSchritt(F,A.s))}`]};
+  if(A.typ===2)return{tu:'Bestimme die Nullstelle mit dem Newton-Verfahren auf drei Nachkommastellen genau.',html:`<p>${ubFx(F)} hat genau eine Nullstelle ${zw}. Beginne mit dem Startwert ${M(x0+o('=')+n(de(A.s)))}.</p>`+feld('Nullstelle, auf drei Nachkommastellen','x ≈'),
+    hilfe:['Du wiederholst immer denselben Schritt. Woran erkennst du, dass du aufhören kannst?','Leite f ab und lege eine Tabelle an. Rechne so lange, bis sich die ersten drei Nachkommastellen nicht mehr ändern.',`Die Ableitung ist ${ubDx(F)}. Der erste Schritt führt zu ${de(A.B[1])}. Rechne von dort aus weiter.`,ubRechnung(A)]};
+  if(A.typ===3)return{tu:'Wähle den Startwert, der zur markierten Nullstelle führt.',html:`<div class="ws2"><div><div class="plot" id="ubp"></div><p class="cap2">◆ gesuchte Nullstelle, etwa ${de(A.z.w,3)}. Die drei Punkte sind mögliche Startwerte.</p></div><div><p>${ubFx(F)}</p>${wahl('Welcher Startwert passt?',A.W.map(t=>M(x0+o('=')+n(de(t[1].s)))))}</div></div>`,
+    hilfe:['Stell dir an jeder der drei Stellen die Tangente vor. Wo trifft sie die x-Achse?','An einem Hoch- oder Tiefpunkt ist die Tangente waagerecht. Kann sie die x-Achse dann treffen? Prüfe auch, zu welcher Nullstelle die anderen Tangenten zeigen.',`Die Ableitung ist ${ubDx(F)}. Damit ist ${A.W.map(t=>`f′(${de(t[1].s)}) = ${de(F.d(t[1].s))}`).join(', ')}. Berechne für die beiden Stellen mit einer Steigung ungleich null den ersten Schritt.`,
+     A.W.map(([k,t])=>`<p><strong>Startwert ${de(t.s)}:</strong> ${k==='s'?`f′(${de(t.s)}) = 0. Die Tangente ist waagerecht und trifft die x-Achse nicht. Es gibt keine nächste Näherung.`:`${ubKette(t.B)}. ${k==='g'?'Das ist die gesuchte Nullstelle.':'Das ist eine andere Nullstelle.'}`}</p>`).join('')]};
+  if(A.typ===4)return{tu:'Prüfe mit den beiden Rundungsgrenzen, ob alle drei Nachkommastellen stimmen.',html:`<p>${ubFx(F)} hat genau eine Nullstelle ${zw}. Mia hat x ≈ ${de(A.c,3)} berechnet.</p>`+wahl('Stimmt Mias Ergebnis?',['Ja, das Ergebnis ist gesichert.','Nein, die Nullstelle ist kleiner.','Nein, die Nullstelle ist größer.']),
+    hilfe:[`Welche Zahlen ergeben gerundet ${de(A.c,3)}? Sie liegen zwischen zwei Grenzen.`,'Setze beide Rundungsgrenzen in f ein und vergleiche die Vorzeichen. Bei gleichen Vorzeichen hilft dir die Frage, ob der Graph dort steigt oder fällt.',`Die Rundungsgrenzen sind ${de(A.lo)} und ${de(A.hi)}. Es ist f(${de(A.lo)}) ≈ ${de(F.f(A.lo))}. Berechne noch f(${de(A.hi)}).`,
+     `<p><strong>Rundungsgrenzen:</strong> ${de(A.lo)} und ${de(A.hi)}</p><p><strong>Einsetzen:</strong> ${ubProbe(A)}</p><p>${ubUrteil(A)}</p>`]};
+  return{tu:'Löse die Gleichung mit dem Newton-Verfahren auf drei Nachkommastellen genau. Wähle selbst einen Startwert.',html:`<p>${M(ubGl(A))} hat genau eine Lösung ${zw}.</p>`+feld('Lösung, auf drei Nachkommastellen','x ≈'),
+    hilfe:['Das Newton-Verfahren findet Nullstellen. Wie machst du aus der Gleichung eine Aufgabe, bei der eine Nullstelle gesucht ist?','Bringe alles auf eine Seite, sodass auf der anderen 0 steht. Leite diese Funktion ab. Beginne bei einer der beiden ganzen Zahlen.',`Die Funktion ist ${ubFx(F)}, die Ableitung ${ubDx(F)}. Mit dem Startwert ${de(A.s)} ist die erste Näherung ${de(A.B[1])}. Rechne von dort aus weiter.`,
+     `<p><strong>Alles auf eine Seite:</strong></p>${blk(f_(X)+o('=')+F.ml()+o('=')+n(0))}${ubRechnung(A)}`]};
+}
+const ubUrteil=A=>A.r==='a'?`Die Vorzeichen sind verschieden und f ist stetig. Die Nullstelle liegt also zwischen den Grenzen, und x ≈ ${de(A.c,3)} ist gesichert.`:`Beide Werte sind ${ubVz(A.F.f(A.lo))}, der Graph liegt hier also ${A.F.f(A.lo)<0?'unter':'über'} der x-Achse. Zwischen ${de(A.m)} und ${de(A.m+1)} ${A.steigt?'steigt':'fällt'} er durchgehend. Deshalb liegt die Nullstelle weiter ${A.r==='b'?'links, sie ist kleiner':'rechts, sie ist größer'}. Richtig ist x ≈ ${de(A.wr,3)}.`;
+/* prüft die Antwort und liefert [Art, Titel, Text, zweiter Tipp] */
+function ubPruefen(A,v,roh){const F=A.F;
+  if(A.typ===3){const[k,t]=A.W['abc'.indexOf(v)];
+    return k==='g'?['ok','Richtig',`Von ${de(t.s)} aus erreichst du die gesuchte Nullstelle.`+WARUM(`Der Startwert liegt neben der Nullstelle, und die Tangente ist dort nicht waagerecht: f′(${de(t.s)}) = ${de(F.d(t.s))}. Die Näherungen sind ${ubKette(t.B)}.`)]
+      :k==='s'?['no','Hier geht es nicht weiter',`An der Stelle ${de(t.s)} hat der Graph einen Hoch- oder Tiefpunkt.`+TIPP('Zeichne dort in Gedanken die Tangente ein. Trifft sie die x-Achse?')]
+      :['no','Das führt zu einer anderen Nullstelle',`Von ${de(t.s)} aus landest du bei etwa ${de(t.w,3)}.`+TIPP(`Berechne den ersten Schritt ab ${de(t.s)}. In welche Richtung geht es?`)]}
+  if(A.typ===4)return v===A.r?['ok','Richtig',(v==='a'?'Mias Ergebnis ist gesichert.':'Mias Ergebnis stimmt nicht.')+WARUM(`Es ist ${ubProbe(A)}. ${ubUrteil(A)}`)]
+    :A.r==='a'?['no','Doch, es stimmt','Die Nullstelle liegt zwischen den Rundungsgrenzen.'+TIPP(`Setze ${de(A.lo)} und ${de(A.hi)} in f ein. Rechne dabei mit allen Nachkommastellen.`)]
+    :v==='a'?['no','Noch nicht gesichert','An beiden Rundungsgrenzen hat f dasselbe Vorzeichen.'+TIPP(`Berechne f(${de(A.lo)}) und f(${de(A.hi)}). Auf welcher Seite der x-Achse liegt der Graph dort?`)]
+    :['no','Andere Richtung','Mias Ergebnis stimmt tatsächlich nicht.'+TIPP(`Der Graph ${A.steigt?'steigt':'fällt'} hier. Liegt er bei ${de(A.c,3)} über oder unter der x-Achse? Wo ist dann der Schnittpunkt?`)];
+  const z=zahl(v);if(z===null)return['hm','Noch keine Zahl','Gib dein Ergebnis als Zahl ein.'];
+  const st=(String(v).split(/[.,]/)[1]||'').length;
+  if(A.typ===1){const w=A.w;
+    if(Math.abs(z-w)<=(F.k?2.1e-4:6e-5)||pruefZahl(z,w)==='ok')return['ok','Richtig',`${M(x1)} ${glatt(w)?'=':'≈'} ${de(w)}`+WARUM('Vom Startwert ziehst du den Bruch aus Funktionswert und Steigung ab:')+blk(ubSchritt(F,A.s))];
+    if(pruefZahl(z,w)==='fast'||Math.abs(z-w)<.004)return['hm','Fast richtig','Dein Rechenweg stimmt vermutlich.'+TIPP('Rechne mit mehr Nachkommastellen und runde erst am Schluss auf vier.')];
+    const t=A.fehler.find(t=>Math.abs(z-t[0])<.006);
+    return t?['no',t[1],t[2]+TIPP(t[3])]:['no','Noch nicht',TIPP('Schreibe dir f und f′ mit eingesetztem Startwert auf und rechne beide Werte noch einmal nach.'),`Es ist f(${de(A.s)}) ${glatt(A.y)?'=':'≈'} ${de(A.y)}. Stimmt das mit deinem Wert überein?`]}
+  if(st>=3&&r3(z)===A.wr)return['ok','Richtig',`x ≈ ${de(A.wr,3)}`+WARUM(`${A.typ===5?`Gesucht ist die Nullstelle von ${ubFx(F)}. `:''}Mit dem Startwert ${de(A.s)} erhält man ${ubKette(A.B)}. Die ersten drei Nachkommastellen ändern sich am Ende nicht mehr. Die Probe sichert das Ergebnis: ${ubProbe(A)}.`)];
+  if(st>0&&st<3&&Math.abs(z-+A.w.toFixed(st))<1e-9)return['hm','So weit richtig','Verlangt sind aber drei Nachkommastellen.'+TIPP('Rechne weiter, bis sich drei Nachkommastellen nicht mehr ändern.')];
+  if(A.B.slice(1,-2).some(b=>Math.abs(z-b)<.0006&&Math.abs(b-A.w)>.0008))return['no','Zu früh aufgehört','Das ist erst eine Zwischennäherung.'+TIPP('Höre erst auf, wenn zwei Näherungen nacheinander in drei Nachkommastellen übereinstimmen.')];
+  if(Math.abs(z-A.w)<.004)return['hm','Fast richtig','Du bist sehr nahe dran.'+TIPP('Rechne mit mehr Nachkommastellen, mache noch einen Schritt und runde erst am Schluss.')];
+  if((A.vz||[]).some(x=>Math.abs(x-z)<.003))return['no','Vorzeichen beim Umstellen','Diese Zahl löst eine ähnliche, aber andere Gleichung.'+TIPP('Alles, was du auf die andere Seite bringst, wechselt das Vorzeichen.')];
+  const wo=`zwischen ${de(A.m)} und ${de(A.m+1)}`;
+  if(A.andere.some(x=>Math.abs(x-z)<.003))return['no','Das ist eine andere Nullstelle',`Gesucht ist die Nullstelle ${wo}.`+TIPP(`Starte bei ${de(A.s)}.`)];
+  return['no',z<A.m||z>A.m+1?`Der Wert liegt nicht ${wo}`:'Noch nicht',TIPP(A.typ===5?'Prüfe zuerst deine Funktion: Setze deine Zahl in beide Seiten der Gleichung ein. Wie weit liegen sie auseinander?':'Prüfe zuerst die Ableitung. Rechne dann den ersten Schritt noch einmal nach.'),`Mit dem Startwert ${de(A.s)} ist die erste Näherung ${de(A.B[1])}.`]}
+let UB=null;
+const ubSeed=()=>Math.floor(Math.random()*1e9);
+/* wahl: gewählte Art, typ: Art der aktuellen Aufgabe, st: '' offen, 's' selbst gelöst, 'e' mit Erklärung */
+function ubStart(wahl){const alt=Z.ueb?.typ,L=[1,2,3,4,5].filter(t=>t!==alt);Z.ueb={wahl,e:!!Z.ueb?.e,n:Z.ueb?.n||0,typ:wahl||L[Math.floor(Math.random()*L.length)],seed:ubSeed(),v:'',st:''};sichern();ubBauen()}
+function ubBauen(){const U=Z.ueb,A=UB=ubNeu(U.typ,U.e,U.seed),t=ubText(A);vers[900]=0;
+  $('#ubt').value=U.wahl;$('#ube').checked=U.e;$('#ubel').hidden=U.wahl===3;
+  $('#uba').innerHTML=`${TU(t.tu)}<div class="karte erk ws"><p class="kopf">Üben</p><h2 class="h2k" tabindex="-1" id="ubh" style="margin-bottom:8px">${UBART[U.typ]}</h2>${t.html}<div class="fb" id="ubfb" role="status" hidden></div></div>
+  <div class="hilfe" id="h900">${chips(900)}${t.hilfe.map((h,z)=>hkasten(900,z,z<3?`<div>${h}</div>`:h)).join('')}</div>
+  <div class="fertigk" id="ubk" hidden></div>`;
+  if(A.typ===3){const F=A.F,xL=[...A.W.map(t=>t[1].s),...A.N.map(t=>t.w)],a=Math.min(...xL)-.8,b=Math.max(...xL)+.8,yL=[...A.E,...A.W.map(t=>t[1].s)].map(F.f),h=Math.max(...yL)-Math.min(...yL);
+    new Plot($('#ubp'),[a,b,Math.min(0,...yL)-.16*h,Math.max(0,...yL)+.16*h],p=>{const rx=p.X(A.z.w),ry=p.Y(0);
+      return p.curve(F.f)+A.W.map(([,t])=>p.line(t.s,0,t.s,F.f(t.s),'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')+p.dot(t.s,F.f(t.s),'var(--naeh)')+p.dot(t.s,0,'var(--axis)',5)+p.txt(p.X(t.s),ry+(F.f(t.s)<0?-14:26),de(t.s),'var(--text)')).join('')+`<path d="M${rx} ${ry-8}l8 8l-8 8l-8-8z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`},
+      {klein:true,h:300,alt:`Graph von f mit den Nullstellen ${A.N.map(t=>de(t.w,3)).join(', ')}. Markiert sind die Startwerte ${A.W.map(t=>de(t[1].s)).join(', ')}.`}).render()}
+  if(U.v){if(A.r)$(`input[name=ubw][value=${U.v}]`).checked=true;else $('#ubf').value=U.v}
+  if(U.st==='s')FB($('#ubfb'),...ubPruefen(A,U.v));ubKasten()}
+function ubKasten(){const U=Z.ueb,k=$('#ubk'),e=U.st==='e';k.hidden=!U.st;if(!U.st)return;k.classList.toggle('mite',e);
+  k.innerHTML=`<div><h2>${ICO('✓')}${e?'Mit Erklärung bearbeitet':'Selbst gelöst'}</h2><p>${e?'Das ist in Ordnung. Löse jetzt eine neue Aufgabe dieser Art. So merkst du, ob du es allein kannst.':U.n===1?'Das ist deine erste selbst gelöste Übungsaufgabe.':`Du hast schon ${U.n} Übungsaufgaben selbst gelöst.`}</p></div><div class="zeile"><button class="btn pri" data-un="${U.typ}">Neue Aufgabe dieser Art</button><button class="btn" data-un="0">Andere Aufgabe</button><button class="btn text" data-link="${UBZU[U.typ]}">Nachlesen in Station ${UBZU[U.typ][0]}</button></div>`}
+function ubPruef(){const U=Z.ueb,v=UB.r?$('input[name=ubw]:checked')?.value:$('#ubf').value.trim(),fb=$('#ubfb');
+  if(!v)return FB(fb,'hm',UB.r?'Noch nichts ausgewählt':'Noch keine Zahl',UB.r?'Wähle eine Antwort aus.':'Gib dein Ergebnis als Zahl ein.');
+  U.v=v;const[art,t,x,t2]=ubPruefen(UB,v);if(art==='no')falsch(900,fb,t,x,t2);else FB(fb,art,t,x);
+  if(art==='ok'&&!U.st){U.st='s';U.n++;ubKasten()}sichern()}
+function ubErk(){if(!Z.ueb.st){Z.ueb.st='e';sichern();ubKasten()}}
+const ubFokus=()=>{const h=$('#ubh');h.focus({preventScroll:true});$('#uba').scrollIntoView({block:'start',behavior:ruhig()?'auto':'smooth'})};
+$('#ubt').addEventListener('change',e=>ubStart(+e.target.value));
+$('#ube').addEventListener('change',e=>{Z.ueb.e=e.target.checked;ubStart(Z.ueb.wahl)});
+$('#uebung').addEventListener('input',e=>{if(e.target.id==='ubf'||e.target.name==='ubw'){Z.ueb.v=e.target.value;$('#ubfb').hidden=true;sichern()}});
+if(Z.ueb)ubBauen();else ubStart(0);
+
 /* ---------- Selbsttest auswerten ---------- */
 const tPlot2=new Plot($('#pt2'),[-.7,7.1,-2.4,9.8],p=>{const f=x=>x*x/4-1,aus=Z.test.aus;
   return p.curve(f)+(aus?p.line(3.1,-.7,6.5,9.5,'var(--tang)','stroke-dasharray="7 5"')+p.txt(p.X(4.75)+10,p.Y(4.25)+18,'Tangente','var(--tang)','text-anchor="start"'):'')+p.line(6,0,6,8,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')+p.dot(6,8,'var(--naeh)')+p.txt(p.X(6)-16,p.Y(8)-6,'P','var(--naeh)')+
@@ -2200,7 +2344,7 @@ function testAus(springen){const ids=Object.keys(TA),leer=$('#tleer');
   const A=E.filter(e=>e.erst).length,g=E.filter(e=>e.alle).length,el=$('#terg');el.hidden=false;
   const stand=e=>e.erst?'✓ Im ersten Versuch sicher':e.alle?'✓ Nach Überarbeitung richtig':e.offen?'Noch offen':e.selbst?'Vergleiche noch deinen Text':`${e.n} von ${e.von} richtig`;
   el.innerHTML=`<div><h2 tabindex="-1">${A===TEST.length?'Alle Ziele im ersten Versuch sicher':A?`${A} von ${TEST.length} Zielen im ersten Versuch sicher`:g?`${g} von ${TEST.length} Zielen nach Überarbeitung richtig`:'Hier lohnt sich Wiederholen'}</h2><p>${A===TEST.length?'Du kannst das Newton-Verfahren erklären, anwenden und seine Grenzen benennen.':g===TEST.length?'Alles ist jetzt richtig, einiges aber erst nach der Überarbeitung. Starte den Test in ein paar Tagen neu und prüfe, ob es dann auf Anhieb klappt.':'Lies zuerst den Tipp bei der Aufgabe. Reicht er nicht, wiederhole den passenden Schritt. Der Lösungsweg hilft dir zum Schluss. Danach kannst du deine Antworten ändern und erneut auswerten.'}</p></div>
-   <div>${E.map(e=>`<div class="tz"><p><b class="${e.erst?'j':e.alle?'u':''}">${stand(e)}</b>Ich kann ${e.t.ziel}.</p>${e.alle?'':`<div class="zeile"><button class="btn" data-tz="${e.q}">Aufgabe ${e.q}</button>${e.zu.map(z=>`<button class="btn" data-link="${z}">Station ${z[0]}, Schritt ${z[2]}</button>`).join('')}</div>`}</div>`).join('')}</div>`;
+   <div>${E.map(e=>`<div class="tz"><p><b class="${e.erst?'j':e.alle?'u':''}">${stand(e)}</b>Ich kann ${e.t.ziel}.</p>${e.alle?'':`<div class="zeile"><button class="btn" data-tz="${e.q}">Aufgabe ${e.q}</button>${e.zu.map(z=>`<button class="btn" data-link="${z}">Station ${z[0]}, Schritt ${z[2]}</button>`).join('')}${ubTest(e.q,e.zu)?`<button class="btn" data-ub="${ubTest(e.q,e.zu)}">Neue Aufgaben dazu</button>`:''}</div>`}</div>`).join('')}</div>`;
   wegBauen();if(springen){const h=$('h2',el);h.focus({preventScroll:true});el.scrollIntoView({block:'start',behavior:ruhig()?'auto':'smooth'})}}
 function testNeu(){Z.test=TLEER();sichern();
   Object.keys(TA).forEach(id=>{if(TA[id].r)$$(`input[name=q${id}]`).forEach(x=>x.checked=false);else $('#q'+id).value='';$('#fq'+id).hidden=true});
