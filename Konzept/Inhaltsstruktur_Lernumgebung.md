@@ -8,7 +8,7 @@ Entwurf 6 · 28.12.2026 · zur Abstimmung in der Gruppe
 |---|---|
 | Zielgruppe | Leistungsfach Mathematik, Klasse 11/12, Selbststudium |
 | Voraussetzungen | Ableitung als Tangentensteigung, Tangentengleichung, Nullstellen; für den Leitkontext e-Funktion und Produktregel |
-| Umfang | Kernweg etwa 2 Doppelstunden, mit Vertiefung etwa 3 (Schätzwerte, vor Abgabe erproben) |
+| Umfang | Kernweg 4 Doppelstunden (Plan in Abschnitt 9). Vertiefungen, Station 7, Übungsaufgaben und „Eigene Funktion“ sind freiwillig. Schätzwerte, vor Abgabe erproben |
 | Form | eine HTML-Datei, offline nutzbar, ohne Konto und ohne Datenübertragung; dazu ein druckbares Begleitheft |
 | Leitfrage | Wie findet man eine Nullstelle, die man nicht ausrechnen kann, und wann darf man dem Ergebnis trauen? |
 
@@ -338,7 +338,12 @@ Niemand wird einem Weg zugeordnet. Man kann bei jeder Aufgabe wechseln. Ziel und
 
 - **Ablauf:** Vermuten → Ausprobieren → Erklären → Merken → Üben
 - **Rückmeldung:** benennt den nächsten Denkschritt, nicht nur richtig oder falsch
-- **Begleitheft:** kennzeichnet, was handschriftlich festgehalten wird
+- **Begleitheft:** fünf Seiten A4, eine Übersicht und vier Arbeitsseiten. Die Arbeitsseiten enthalten nur Schritte aus den Stationen, in denen man zeichnet oder schriftlich rechnet, und keine zusätzlichen Aufgaben. Ablesen, Umformen, Ordnen und eigene Texte bleiben am Bildschirm, Regeln stehen im Merkheft.
+  - **Seiten:** 1 Übersicht mit Arbeitsweise, „Mein Stand“ und Platz für Fragen, 2 Tangenten zeichnen und Schnittstelle herleiten (Station 3), 3 mit der Rechenvorschrift rechnen (Stationen 3 und 4), 4 Startwerte prüfen (Station 5), 5 Anwenden (Station 6)
+  - **Verweise:** An 17 Schritten steht „Ins Begleitheft, Seite …“ mit einem Satz, was aufzuschreiben ist. So geht es auch mit dem eigenen Heft. In acht Schritten der Vertiefungen und der Station 7 steht stattdessen „In dein eigenes Heft“.
+  - **Kein Vorgriff:** Das Heft nennt nur, was am Bildschirm schon in der Aufgabe steht. Ansätze wie die gesuchte Funktion oder die waagerechte Tangente finden die Lernenden selbst.
+  - **Zahlen:** Zwischenwerte stehen im Heft und am Bildschirm so, wie man sie mit allen Stellen erhält, gerundet auf vier Nachkommastellen.
+  - **Lösungsfassung:** eigene PDF-Datei für die Lehrkraft, gehört in den Anhang der Handreichung
 - **Merkheft:** sammelt die Merkkästen digital und ist von jeder Aufgabe aus erreichbar. Es füllt sich von selbst, niemand muss etwas übertragen.
 - **Regelaufschrieb:** Er füllt sich ebenfalls von selbst. Zum Wiederholen, nach einem Gerätewechsel und für Lehrkräfte lässt er sich vollständig öffnen („Alle Regeln anzeigen“ unter den Regeln). Vorher erscheint ein Hinweis, dass dort Ergebnisse stehen, die man in den Stationen selbst entdeckt. Vorab gezeigte Regeln bleiben als „noch nicht erarbeitet“ markiert und zählen nicht zum Fortschritt.
 - **Arbeitsaufträge:** Jeder Schritt und der Selbsttest haben eine hervorgehobene Zeile „Dein Auftrag“. Davor steht, wo nötig, kurz die Situation. Regeln: kurze Sätze, eine Handlung pro Satz, Reihenfolge wie bei der Bearbeitung, klare Verben (Berechne, Lies ab, Vergleiche), keine bildhaften Wendungen, Rundung und Einheit angeben, Fachwörter beibehalten. Geprüft an den sechs Fragen von Mühlhausen und Wegner (Erfolgreicher unterrichten?!, 2006, S. 131–139, zitiert nach Berner, Fraefel und Zumsteg, 2011): Was? steht in der Auftragszeile. Mit wem? und Womit? stehen auf der Startseite („allein“, „Das brauchst du“). Wie sieht das Ergebnis aus? steht bei den Teilaufgaben. Wie lange? steht nur in der Handreichung. Wer trägt vor? entfällt bei Einzelarbeit.
@@ -393,6 +398,21 @@ Grundlage ist DESIGN.md 1.2. Alle Anpassungen für dieses Projekt stehen in Desi
 | 4 Einsatz im Unterricht | Verlaufsplan mit Zeitangaben, Texte aus „In eigenen Worten“ zu zweit vergleichen, Kurzfassung, Differenzierung über drei Wege, Übersicht aller Hilfen für die Lehrkraft, Technik |
 | 5 Reflexion und Ausblick | Grenzen des Selbststudiums, Erprobung |
 | Anhang | Regelaufschrieb als Druckfassung, Begleitheft, Lösungen, Bildschirmfotos, Link und HTML-Datei, Erklärungen |
+
+### Zeitplan: 4 Doppelstunden
+
+Die Summe der Zeiten an den Stationen 1 bis 6 beträgt etwa 3 Stunden. Vier Doppelstunden sind 6 Stunden. Die übrige Zeit ist für das Begleitheft, die Gespräche und den Puffer. Alle Zeiten sind geschätzt und noch nicht erprobt.
+
+| Doppelstunde | Inhalt | Begleitheft | Gespräch am Ende |
+|---|---|---|---|
+| 1 | Stationen 1 und 2 | Seite 1 | Warum hilft die Tangente bei der Suche? |
+| 2 | Station 3, Station 4 Schritte 1 bis 3 | Seiten 2 und 3 | Herleitung zu zweit ohne Vorlage erklären |
+| 3 | Station 4 Schritte 4 bis 6, Station 5 | Seiten 3 und 4 | Texte zu schlechten Startwerten vergleichen |
+| 4 | Station 6, Selbsttest | Seite 5 | Wie genau darf die Antwort zur Tablette sein? |
+
+- **Wer mehr Zeit braucht:** Station 4 Schritt 4 und Station 5 Schritt 4 (Landkarte) dürfen entfallen. Der Selbsttest wird Hausaufgabe. Alle Lernziele bleiben erreichbar.
+- **Wer schneller ist:** Vertiefungen der jeweiligen Station, danach Station 7, Übungsaufgaben oder „Eigene Funktion“.
+- **Alles für alle:** Dafür wären etwa 6 Doppelstunden nötig.
 
 Reduktion in der Lernumgebung: kein Konvergenzbeweis, „Folge“ und „Konvergenz“ nur anschaulich, nur eine Variable.
 

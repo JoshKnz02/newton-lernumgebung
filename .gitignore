@@ -2,6 +2,10 @@
 Vorherige Projekte/
 Literatur/
 
+# Nur lokal: enthalten die Lösungen des Begleithefts
+Begleitheft/Begleitheft.html
+Begleitheft/Begleitheft_Loesungen.pdf
+
 # System- und Editordateien
 .DS_Store
 .claude/

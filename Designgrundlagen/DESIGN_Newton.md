@@ -127,6 +127,10 @@ Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Öffnen der Erkl
 
 Dieselben Farben gelten in Formel, Tabelle und Text: f(xₙ) indigo, f′(xₙ) petrol, xₙ orange. Formeln im Text nutzen die dunkleren Töne Petrol `#066A62` und Orange `#974607`, damit sie auch auf dem Auftragskasten mindestens 5,5 : 1 erreichen. In Rückmeldungen sind Formeln einfarbig dunkel, damit kein Orange auf Rot steht. Kontrast auf Weiß mindestens 5,0 : 1, auf der Erkunden-Tönung mindestens 4,5 : 1 (für Graph, Tangente und Näherung berechnet).
 
+Kurze Formeln im Fließtext wie f(1) = −3 oder x₀ setzt die Seite selbst in die Formelschrift. Im Quelltext darf man sie als normalen Text schreiben. Reine Zahlenrechnungen bleiben in der Textschrift.
+
+Achsenzahlen weichen aus: Läuft der Graph oder eine Hilfslinie durch eine Zahl, rückt sie auf die nächste freie Stelle. Schräge Tangenten zählen nicht, sonst würden die Zahlen beim Ziehen springen.
+
 ### 7.2 Verknüpfte Darstellungen
 
 Graph, Rechnung und Wertetabelle zeigen immer denselben Schritt. Wer eine Tabellenzeile antippt, sieht die zugehörige Tangente. Das verbindet Bild und Formel.
@@ -169,6 +173,7 @@ Jede Rolle hat genau ein Aussehen, auf jeder Seite, im Merkheft und im Regelaufs
 | Rolle | Aussehen | Klasse |
 |---|---|---|
 | Dein Auftrag | hellblau `#EEF0FF`, blauer Rahmen, Stift-Symbol, Wort „Dein Auftrag:“ | `.tu` |
+| Ins Begleitheft | ohne Füllung, gestrichelter Rahmen, Heft-Symbol, Worte „Ins Begleitheft, Seite …“, direkt unter dem Auftrag | `.bh` |
 | Merke | weiß, dunkler Balken links (6 px), Überschrift „Merke“ oder „Merke: Thema“ | `.merke` |
 | Arbeitsfläche | hellgrau `#F1F4FA`, Überschrift „Erkunden“ oder „Üben“ (im Selbsttest „Aufgabe 1 von 7“) | `.karte.erk` |
 | Information | weiß, dünner grauer Rahmen, Überschrift | `.karte` |
@@ -250,6 +255,10 @@ Der Vorwissen-Check ist der erste Schritt nach „Beginnen“.
 - „Schritt neu beginnen“ löscht nach einer Rückfrage die Antworten und den Haken eines Schritts. Eigene Texte bleiben erhalten.
 - Übungsaufgaben entstehen aus einer Startzahl, nur sie wird gespeichert. Eine Aufgabe erscheint erst, wenn sie gut lösbar ist: höchstens sechs Schritte, eindeutige Nullstelle im genannten Bereich, sicheres Runden, eindeutige Probe.
 - **Eigene Funktion:** Die Eingabe wird zerlegt und nie als Programmcode ausgeführt. Die Seite zeigt immer als Formel, wie sie die Eingabe versteht. f′ wird mit den Ableitungsregeln berechnet, nicht angenähert. Der Film zeigt höchstens zehn Schritte, gerechnet werden bis zu 80. Liegt eine Näherung außerhalb des Bildes, wird der Ausschnitt größer.
+- **Begleitheft:** Quelle ist `Begleitheft/Begleitheft.html`, mit `?loesung` erscheint die Lösungsfassung. Alle Zahlen der Lösungen werden berechnet, nicht eingetippt. `python3 Begleitheft/bauen.py` erzeugt beide PDF-Dateien und setzt das Heft in die Lernumgebung ein, damit sie eine einzige Datei bleibt. Das Heft ist schwarz-weiß lesbar. Titel und Aufgabenbuchstaben sind dieselben wie am Bildschirm.
+  - **Aussehen:** folgt den Gestaltungsregeln für Arbeitsblätter: Ränder 1,25 und 1,65 cm, Kopfbereich auf jeder Seite, Calibri 11 pt, Formeln in Cambria Math, Seitentitel 14 pt, Aufgaben 12 pt, Tabellenzeilen zum Ausfüllen 8,5 bis 10,5 mm hoch.
+  - **Angepasst:** Statt „ca. X Min.“ steht rechts die Station mit dem Schritt, statt „Arbeitsblatt ___“ die Station, statt „Klasse:“ steht „Name:“. Merkkästen gibt es nicht, denn die Regeln sammelt das digitale Merkheft. Die Anrede ist „du“ wie in der Lernumgebung.
+  - **Schriften:** `bauen.py` liest sie aus Microsoft Word auf dem Mac. Sie liegen nicht im Projekt.
 - **Überschriften:** Seitentitel h1, darunter immer h2, dann h3. Keine Ebene überspringen. `.h2k` ist eine h2 in der Größe einer h3.
 - **Zu prüfen:** Auf dem iPad öffnet sich eine lokale HTML-Datei möglicherweise nur in einer Vorschau ohne volle Funktion. Für Schüler ist deshalb der Weblink der Hauptzugang, die Datei dient der Abgabe und Desktop-Nutzung.
 
