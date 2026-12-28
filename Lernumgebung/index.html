@@ -138,7 +138,12 @@ select{min-height:44px;border:1px solid var(--control);border-radius:10px;backgr
 .hl.lese{max-width:none}.hl.lese>*{max-width:720px}
 .hl h2,.hl h3{font-size:16px;line-height:26px;margin-bottom:4px}
 /* zweite Ebene in der Größe der dritten, wenn sie direkt unter dem Seitentitel steht */
-.h2k{font-size:18px;line-height:26px}
+.h2k{font-size:18px;line-height:26px}.h2k:focus{outline:none}
+.egt{flex:1 1 220px;max-width:460px}
+/* die Rechenzeile braucht hier mehr Platz, sie soll in einer Zeile stehen */
+@container (min-width:740px){#egfilm .ws2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.egtasten{margin-top:10px;gap:8px}.egtasten .btn{padding-inline:12px;min-width:44px}
+#egab .btn[aria-pressed=true]{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary);color:var(--primary-h)}
 .hl p+p,.hl p+ol,.hl ol+p{margin-top:10px}
 .hl ol{padding-left:22px}
 .mini{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
@@ -373,7 +378,8 @@ class Plot{
   sub(b,k){return `${b}<tspan dy="4" font-size="11">${k}</tspan>`}
   curve(f,col='var(--f)'){
     const[a,b,c,d]=this.view,N=160;let s='';const h=d-c;
-    for(let k=0;k<=N;k++){const x=a+(b-a)*k/N,y=Math.max(c-h,Math.min(d+h,f(x)));s+=(k?'L':'M')+this.X(x).toFixed(1)+' '+this.Y(y).toFixed(1)}
+    if(this.opt.pol){/* eigene Funktionen: Lücken und Polstellen unterbrechen die Linie */let v=null;for(let k=0;k<=600;k++){const x=a+(b-a)*k/600,r=f(x);if(!isFinite(r)){v=null;continue}const y=Math.max(c-h,Math.min(d+h,r));if(v!==null&&(v<c&&r>d||v>d&&r<c))v=null;s+=(v===null?'M':'L')+this.X(x).toFixed(1)+' '+this.Y(y).toFixed(1);v=r}}
+    else for(let k=0;k<=N;k++){const x=a+(b-a)*k/N,y=Math.max(c-h,Math.min(d+h,f(x)));s+=(k?'L':'M')+this.X(x).toFixed(1)+' '+this.Y(y).toFixed(1)}
     return `<path d="${s}" fill="none" stroke="${col}" stroke-width="3"/>`;
   }
   /* Graph mit Band: Der Graph bleibt eine dünne Linie. Beim Heranzoomen aus der Ansicht V hebt ihn ein helles Band hervor, wie ein Textmarker. Die aktuelle Tangente wird dabei kräftiger gestrichelt (siehe render), in ihren Lücken bleibt der Graph sichtbar. Die Breiten haben keine mathematische Bedeutung. */
@@ -425,7 +431,7 @@ const fenster=(V,xs,ys,max=1)=>{const lo=Math.min(...xs),hi=Math.max(...xs),h=Ma
   return (W[1]-W[0]>=max*(V[1]-V[0])||W[3]-W[2]>=V[3]-V[2])?V:W};
 const zfaktor=(V,p)=>(V[1]-V[0])/(p.view[1]-p.view[0]);
 const BAND=(t='Tangente')=>` Der Graph ist die dünne Linie, das helle Band hebt ihn nur hervor. Die ${t} ist dick gestrichelt.`;
-const zinfo=f=>f<1.05?'Ansicht: ganzer Graph':`Ansicht: etwa ${f<10?de(f,1):Math.round(f).toLocaleString('de-DE')}-fach vergrößert`;
+const zinfo=f=>f<.95?'Ansicht: größerer Ausschnitt, weil eine Näherung außerhalb liegt':f<1.05?'Ansicht: ganzer Graph':`Ansicht: etwa ${f<10?de(f,1):Math.round(f).toLocaleString('de-DE')}-fach vergrößert`;
 /* weiche Kamerafahrt zum Ausschnitt Z */
 const fahre=(plot,Z,fertig,sofort)=>{const A=plot.view.slice();cancelAnimationFrame(plot.vraf);
   if(A.every((v,q)=>Math.abs(v-Z[q])<1e-12*Math.max(1,Math.abs(v)))){fertig();return}
@@ -437,7 +443,7 @@ const fahre=(plot,Z,fertig,sofort)=>{const A=plot.view.slice();cancelAnimationFr
   plot.vraf=requestAnimationFrame(st)};
 /* kleines Übersichtsbild in der freien Ecke: links bei steigendem, rechts bei fallendem Verlauf. Liegt die x-Achse weit oben, kommt es in die Ecke schräg gegenüber. */
 const uebersicht=(p,V,f,pkt=[],rechts=false)=>{const[a,b,c,d]=V,iw=118,ih=82,unten=p.Y(0)<p.h*.35,ix=rechts!==unten?p.w-iw-8:8,iy=unten?p.h-ih-8:8,qx=v=>ix+(v-a)/(b-a)*iw,qy=v=>Math.max(iy,Math.min(iy+ih,iy+ih-(v-c)/(d-c)*ih));let pa='';
-  if(f)for(let q=0;q<=40;q++){const v=a+(b-a)*q/40;pa+=(q?'L':'M')+qx(v)+' '+qy(f(v))}
+  if(f)for(let q=0,l=1;q<=40;q++){const v=a+(b-a)*q/40,y=f(v);if(!isFinite(y)){l=1;continue}pa+=(l?'M':'L')+qx(v)+' '+qy(y);l=0}
   const vw=p.view,rw=Math.max(9,(vw[1]-vw[0])/(b-a)*iw),rh=Math.max(9,(vw[3]-vw[2])/(d-c)*ih),mx=qx((vw[0]+vw[1])/2),my=qy((vw[2]+vw[3])/2);
   return `<rect x="${ix}" y="${iy}" width="${iw}" height="${ih}" fill="#fff" stroke="var(--control)" rx="6"/><line x1="${ix}" x2="${ix+iw}" y1="${qy(0)}" y2="${qy(0)}" stroke="var(--axis)"/>${f?`<path d="${pa}" fill="none" stroke="var(--f)" stroke-width="1.5"/>`:''}${pkt.map(([x,y])=>`<circle cx="${qx(x)}" cy="${qy(y)}" r="2.2" fill="var(--axis)"/>`).join('')}<rect x="${mx-rw/2}" y="${my-rh/2}" width="${rw}" height="${rh}" fill="none" stroke="var(--text)" stroke-width="2"/>`};
 /* Zwei Schalter unter einem Bild. ziel() liefert den passenden Ausschnitt oder V. */
@@ -451,24 +457,31 @@ function Zoom(plot,ziel,{nah='Automatisch zoomen',an=true,band=false}={}){
   neu(true);return{neu,leiste}}
 
 /* ---------- Newton-Film ---------- */
-function Film(root,{formel=false,start=2}={}){
-  const N=4;let key='kub',x_0=start,k=0,t=1,auto=true,spiel=false,raf=0,timer=0;
+/* eigen: Funktion, die am Ende des Films aufgerufen wird. Der Film zeigt dann F.eig mit den fertigen Näherungen F.eig.B. */
+function Film(root,{formel=false,start=2,eigen=null}={}){
+  let N=eigen?F.eig.B.length-1:4,key=eigen?'eig':'kub',x_0=start,k=0,t=1,auto=true,spiel=false,raf=0,timer=0,etimer=0;
   root.className='karte erk film ws';
   const u='fi'+(++pid);
   root.innerHTML=`<div class="ws2"><div><div class="plot"></div>
     <p class="leg" aria-hidden="true"><span><b style="display:inline-block;width:22px;height:10px;background:linear-gradient(#DDE3FA 4px,var(--f) 4px 6px,#DDE3FA 6px);vertical-align:-1px"></b> Graph</span><span><b style="display:inline-block;width:22px;border-top:4px dashed var(--tang);vertical-align:3px"></b> Tangente</span><span><b style="color:var(--text)">◆</b> Nullstelle</span><span><b class="cx">●</b> aktuelle Näherung</span><span><b class="cx">○</b> nächste Näherung</span></p>
     <div class="zeile" role="group" aria-label="Ansicht" style="margin-top:10px"><button class="btn" data-a="auto" aria-pressed="true">Automatisch zoomen</button><button class="btn" data-a="voll" aria-pressed="false">Ganze Ansicht</button></div><p class="zfakt"></p></div>
     <div class="steuer"><p class="cap" aria-live="polite"></p>
-    <div class="ctl"><button class="btn" data-a="play">Abspielen</button><button class="btn" data-a="back">Schritt zurück</button><button class="btn" data-a="next">Schritt vor</button><button class="btn" data-a="neu">Neu starten</button></div>
+    <div class="ctl"><button class="btn" data-a="play">Abspielen</button><button class="btn" data-a="back">Schritt zurück</button><button class="btn" data-a="next">Schritt vor</button><button class="btn" data-a="neu">Neu starten</button>${eigen?'<button class="btn" data-a="ende">Ans Ende</button>':''}</div>
     ${formel?'<div class="rech"></div>':''}
     <div class="neben"><table><thead></thead><tbody></tbody></table></div>
-    <div class="zeile"><div class="feld"><label for="${u}f">Funktion</label><select id="${u}f"><option value="kub">x³ + x − 5</option><option value="qua">x² − 3</option></select></div>
+    ${eigen?'':`<div class="zeile"><div class="feld"><label for="${u}f">Funktion</label><select id="${u}f"><option value="kub">x³ + x − 5</option><option value="qua">x² − 3</option></select></div>
     <div class="feld"><label for="${u}s">Startwert (1 bis 2,2)</label><input type="text" id="${u}s" inputmode="decimal" value="${de(start)}" style="width:90px"></div></div>
-    <p class="smsg" role="status" hidden></p></div></div>`;
-  const bahn=()=>{const g=F[key],r=[x_0];for(let q=0;q<N;q++)r.push(r[q]-g.f(r[q])/g.d(r[q]));return r};
+    <p class="smsg" role="status" hidden></p>`}</div></div>`;
+  /* letzte Teilbewegung; bei einer waagerechten Tangente endet der Film, ohne dass sie die x-Achse trifft */
+  const kmax=()=>3*N-1+(F[key].st==='flach'?2:0),steht=()=>F[key].st==='flach'&&Math.floor(k/3)===N;
+  const bahn=()=>{const g=F[key],r=[x_0];if(g.B)return g.B;for(let q=0;q<N;q++)r.push(r[q]-g.f(r[q])/g.d(r[q]));return r};
   let B=bahn();
   /* Ausschnitt: im ersten Schritt der ganze Graph, danach so nah, dass alte Näherung, neue Näherung und Nullstelle gerade hineinpassen */
-  const ziel=()=>{const g=F[key],V=g.view,nr=Math.floor(k/3);if(!auto||nr===0)return V;
+  const ziel=()=>{const g=F[key],V=g.view,nr=Math.floor(k/3);
+    if(g.B){const P=[B[nr],B[nr+1]].filter(v=>v!==undefined),y=g.f(B[nr]);
+      if(P.some(v=>v<V[0]||v>V[1])||y<V[2]||y>V[3]){const a=Math.min(V[0],...P),b=Math.max(V[1],...P),c=Math.min(V[2],y),d=Math.max(V[3],y),r=.06*(b-a),q=.1*(d-c);return[a<V[0]?a-r:a,b>V[1]?b+r:b,c<V[2]?c-q:c,d>V[3]?d+q:d]}
+      if(!auto||nr===0||g.st!=='ziel'||g.nst===null)return V}
+    if(!auto||nr===0)return V;
     return fenster(V,[B[nr],B[nr+1],g.nst],[g.f(B[nr])])};
   const faktor=()=>zfaktor(F[key].view,plot);
   const info=()=>{const z=faktor(),nr=Math.floor(k/3),g=F[key],ab=Math.abs(g.f(B[nr+1]));
@@ -478,12 +491,14 @@ function Film(root,{formel=false,start=2}={}){
     const g=F[key],nr=Math.floor(k/3),ph=k%3,x=B[nr],y=g.f(x),z=B[nr+1],m=g.d(x),zm=faktor()>1.5;let s='';
     for(let q=0;q<nr;q++){const yq=g.f(B[q]);s+=p.line(B[q],yq,B[q+1],0,'var(--tang)','stroke-dasharray="7 5" opacity=".35"')}
     s+=p.band(g.f,g.view);
-    if(!zm)s+=p.txt(p.X(key==='kub'?2.12:2.3)-26,p.Y(key==='kub'?6.6:2.7),'f','var(--f)');
+    if(!zm&&!g.B)s+=p.txt(p.X(key==='kub'?2.12:2.3)-26,p.Y(key==='kub'?6.6:2.7),'f','var(--f)');
+    if(!zm&&g.lab)s+=p.txt(p.X(g.lab[0])-16,p.Y(g.lab[1])-8,'f','var(--f)');
     s+=p.line(x,0,x,ph?y:y*t,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"');
-    if(ph){const e=ph===1?t:1,ue=.12*(z-x);
+    if(ph&&steht()){const[a,b]=p.view,e=t;s+=p.line(x-(x-a)*e,y,x+(b-x)*e,y,'var(--tang)','stroke-dasharray="7 5"')}
+    else if(ph){const e=ph===1?t:1,ue=.12*(z-x);
       s+=p.line(x-(z-x)*.25*e,y-m*(z-x)*.25*e,x+(z-x+ue)*e,y+m*(z-x+ue)*e,'var(--tang)','stroke-dasharray="7 5"');
       if(e>.6&&!zm)s+=p.txt(p.X(x)+(z>x?18:16),p.Y(y)+(y<0?14:-4),'Tangente','var(--tang)',z>x?'text-anchor="start"':`text-anchor="${p.X(x)>p.w-100?'end':'start'}" dx="${p.X(x)>p.w-100?-34:0}"`)}
-    const rx=p.X(g.nst),ry=p.Y(0);s+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`;
+    const rx=p.X(g.nst??0),ry=p.Y(0);if(g.nst!==null)s+=`<path d="M${rx} ${ry-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`;
     for(let q=0;q<nr;q++)s+=p.dot(B[q],0,'var(--axis)',4.5);
     s+=p.dot(x,0,'var(--naeh)');if(ph||t>.95)s+=p.dot(x,y,'var(--naeh)');
     const L=B.slice(0,nr).map((v,q)=>({x:v,k:q,col:'var(--text2)'}));L.push({x,k:nr,col:'var(--naeh)'});
@@ -491,10 +506,11 @@ function Film(root,{formel=false,start=2}={}){
     s+=p.labels(L,g.f);
     if(zm)s+=uebersicht(p,g.view,g.f);
     return s;
-  },{alt:'Graph mit Tangenten. Der aktuelle Zustand ist daneben als Text beschrieben.'});
+  },{alt:'Graph mit Tangenten. Der aktuelle Zustand ist daneben als Text beschrieben.',pol:!!eigen});
   const zoome=sofort=>fahre(plot,ziel(),info,sofort);
   const cap=()=>{const nr=Math.floor(k/3),ph=k%3,a=M(xs(n(nr))),b=M(xs(n(nr+1)));
     return ph===0?(nr?`${a} ist die neue Näherung. Von dort geht es wieder parallel zur y-Achse zum Graphen.`:`Start: Von ${a} = ${de(x_0)} geht es parallel zur y-Achse zum Graphen.`)
+      :steht()?`Die Tangente ist hier waagerecht. Sie trifft die x-Achse nicht. Es gibt keine nächste Näherung.`
       :ph===1?`An diesem Punkt des Graphen wird die Tangente angelegt.`
       :`Die Tangente schneidet die x-Achse bei ${b} ${glatt(B[nr+1])?'=':'≈'} ${de(B[nr+1])}. Das ist die nächste Näherung.`};
   const ui=()=>{
@@ -502,32 +518,36 @@ function Film(root,{formel=false,start=2}={}){
     $('thead',root).innerHTML=`<tr><th>Schritt</th><th>alt</th>${formel?'':'<th>neu</th><th>Abstand</th>'}${formel?`<th>${M(f_(xn))}</th><th>${M(fs_(xn))}</th><th>neu</th>`:''}</tr>`;
     let h='';for(let q=0;q<N;q++){if(!(q<nr||(q===nr&&ph===2)))break;const a=B[q],b=B[q+1];
       h+=`<tr class="${q===nr?'akt':''}"><td><button data-r="${q}" aria-label="Schritt ${q+1} im Graphen zeigen">${q+1}</button></td><td>${de(a)}</td>`+(formel?`<td>${de(g.f(a))}</td><td>${de(g.d(a))}</td><td>${de(b)}</td>`:`<td>${de(b)}</td><td>${Math.abs(b-a)<5e-5?'&lt; 0,0001':de(Math.abs(b-a))}</td>`)+'</tr>'}
+    if(steht()&&ph){const a=B[N];h+=`<tr class="akt"><td>${N+1}</td><td>${de(a)}</td><td>${de(g.f(a))}</td><td>0</td><td>–</td></tr>`}
     $('tbody',root).innerHTML=h||`<tr><td colspan="5" style="color:var(--text2)">Hier erscheinen die Näherungen.</td></tr>`;
     if(formel){const a=B[nr],y=g.f(a);
-      $('.rech',root).innerHTML=M(xs(n(nr+1))+o('=')+xs(n(nr))+o('−')+fr(f_(xs(n(nr))),fs_(xs(n(nr))))+(ph===2?o([a,y,g.d(a)].every(glatt)?'=':'≈')+`<mn class="cx">${de(a)}</mn>`+o('−')+fr(`<mn class="cf">${de(y)}</mn>`,`<mn class="ct">${de(g.d(a))}</mn>`)+o(glatt(B[nr+1])?'=':'≈')+n(de(B[nr+1])):''),1)}
+      $('.rech',root).innerHTML=M(xs(n(nr+1))+o('=')+xs(n(nr))+o('−')+fr(f_(xs(n(nr))),fs_(xs(n(nr))))+(ph===2?o([a,y,g.d(a)].every(glatt)?'=':'≈')+`<mn class="cx">${de(a)}</mn>`+o('−')+fr(`<mn class="cf">${de(y)}</mn>`,`<mn class="ct">${de(g.d(a))}</mn>`)+o(glatt(B[nr+1])?'=':'≈')+n(de(B[nr+1])):''),1)+(steht()&&ph?'<p style="margin-top:6px">Der Nenner f′ ist hier 0. Durch 0 kann man nicht teilen.</p>':'')}
     $('[data-a=play]',root).textContent=spiel?'Anhalten':'Abspielen';
-    $('[data-a=back]',root).disabled=k===0;$('[data-a=next]',root).disabled=k===3*N-1;
+    $('[data-a=back]',root).disabled=k===0;$('[data-a=next]',root).disabled=k===kmax();
+    if(eigen){$('[data-a=ende]',root).disabled=k===kmax();clearTimeout(etimer);if(k===kmax())etimer=setTimeout(eigen,ruhig()?0:850)}
     $('[data-a=auto]',root).setAttribute('aria-pressed',auto);$('[data-a=voll]',root).setAttribute('aria-pressed',!auto);
   };
   const zeig=sofort=>{plot.render();ui();zoome(sofort)};
   const halt=()=>{spiel=false;cancelAnimationFrame(raf);clearTimeout(timer);t=1};
-  const vor=weiter=>{if(k>=3*N-1){halt();zeig();return}k++;
+  const vor=weiter=>{if(k>=kmax()){halt();zeig();return}k++;
     if(ruhig()){t=1;zeig();if(weiter&&spiel)timer=setTimeout(()=>vor(true),1200);return}
     t=0;ui();zoome();let s0=0;const lauf=z=>{s0=s0||z;const e=Math.min(1,(z-s0)/800);t=1-(1-e)**2;plot.render();if(e<1)raf=requestAnimationFrame(lauf);else{t=1;if(weiter&&spiel)timer=setTimeout(()=>vor(true),k%3===2?900:450)}};
     raf=requestAnimationFrame(lauf)};
   root.addEventListener('click',e=>{const r=e.target.closest('[data-r]'),a=e.target.closest('[data-a]')?.dataset.a;
     if(r){const q=+r.dataset.r;halt();k=q*3+2;zeig();$(`[data-r="${q}"]`,root)?.focus();return}
     if(!a)return;
-    if(a==='play'){if(spiel){halt();zeig()}else{if(k>=3*N-1)k=0;halt();spiel=true;zeig();timer=setTimeout(()=>vor(true),350)}}
+    if(a==='play'){if(spiel){halt();zeig()}else{if(k>=kmax())k=0;halt();spiel=true;zeig();timer=setTimeout(()=>vor(true),350)}}
     if(a==='next'){halt();vor(false)} if(a==='back'){halt();k--;zeig()}
     if(a==='neu'){halt();k=0;zeig()}
+    if(a==='ende'){halt();k=kmax();zeig()}
     if(a==='auto'){auto=true;ui();zoome()} if(a==='voll'){auto=false;ui();zoome()}
   });
   const neu=()=>{const v=zahl($('#'+u+'s').value),ms=$('.smsg',root);ms.hidden=true;
     if(v===null||v<1||v>2.2){ms.hidden=false;ms.textContent='Wähle einen Startwert von 1 bis 2,2. Andere Startwerte untersuchst du in Station 5.';return}
     halt();x_0=v;key=$('#'+u+'f').value;k=0;B=bahn();plot.view=F[key].view;zeig(true)};
   $('#'+u+'s')?.addEventListener('change',neu);
-  root.querySelector('select').addEventListener('change',neu);
+  root.querySelector('select')?.addEventListener('change',neu);
+  root._lade=s=>{halt();clearTimeout(etimer);x_0=s;N=F.eig.B.length-1;B=bahn();k=0;auto=true;plot.view=F.eig.view;zeig(true)};
   root._stopp=()=>{if(spiel){halt();zeig()}};
   ui();info();return root;
 }
@@ -572,7 +592,7 @@ const zeilen=[ // richtige Reihenfolge der Herleitung
 const MED={c:t=>20*t*Math.exp(-.5*t),f:t=>20*t*Math.exp(-.5*t)-5,d:t=>20*Math.exp(-.5*t)*(1-.5*t),ende:6.523371369152977,beginn:.28884270627501946};
 const T=i('t'),EX=sup(i('e'),o('−')+n('0,5')+T),LN=a=>`<mi>ln</mi>${kl(a)}`;
 const GL=n(20)+T+o('·')+EX+o('=')+n(5);
-const EINGABE={ubf:'[data-up]',e1:'#e1c',ta:'[data-tc=a]',tb:'[data-tc=b]',tcm:'[data-tc=c]',tcb:'[data-tc=c]',su21t:'#su21go',su23t:'#su23go'};
+const EINGABE={egt:'[data-egz]',egs:'[data-egf]',ubf:'[data-up]',e1:'#e1c',ta:'[data-tc=a]',tb:'[data-tc=b]',tcm:'[data-tc=c]',tcb:'[data-tc=c]',su21t:'#su21go',su23t:'#su23go'};
 
 /* ---------- Station 1: Das Problem ---------- */
 const SCHRITTE1=['Schätzen','Umformen','Sortieren','Merken'];
@@ -1332,6 +1352,7 @@ const UBZU=['','3/6','4/6','5/6','4/3','6/1'];
 const ubTest=(q,zu)=>q===4?(zu.every(z=>z==='4/3')?4:2):{5:3,7:5}[q];
 /* Schritte, zu denen es neue Übungsaufgaben gibt */
 const UBSCHR={36:1,43:4,46:2,57:3,61:5};
+const EGB=['x^3 - 3x + 1','e^x - 3x','sin(x) - 0,5x','ln(x) + x - 2'],ABC='ABCDEFGHIJKL';
 const HSTUFE=['Denkanstoß','Ansatz','Teilschritt','Erklärung'];
 const chips=key=>`<div class="chips"><strong>Hilfe</strong>${HSTUFE.map((b,z)=>`<button class="btn chip" data-h="${z}" aria-expanded="false" aria-controls="h${key}-${z}" ${z===1||z===2?'disabled title="Öffne zuerst die vorige Hilfe."':''}>${z+1} ${b}</button>`).join('')}</div>`;
 const hkasten=(key,z,h)=>`<div class="hl lese" id="h${key}-${z}" hidden><h2>Hilfe ${z+1}: ${HSTUFE[z]}</h2>${h}</div>`;
@@ -1347,6 +1368,18 @@ main.innerHTML=`<div class="page" id="start"></div>`+
   <div class="karte" style="margin:20px 0 24px"><div class="feld"><label for="ubt">Was möchtest du üben?</label><select id="ubt">${UBART.map((t,q)=>`<option value="${q}">${t}</option>`).join('')}</select></div><label class="opt" id="ubel" style="margin:14px 0 0"><input type="checkbox" id="ube"><span>Auch Aufgaben mit der e-Funktion</span></label></div>
   <div id="uba"></div>
   <div class="nav"><button class="btn" data-go="test">Zum Selbsttest</button><button class="btn text" data-un="w">Aufgabe überspringen</button></div></section>`+
+ `<section class="page" id="eigen" hidden><p class="pos">Ausprobieren</p><h1 tabindex="-1">Eigene Funktion</h1><p class="auftrag">Hier gibst du selbst eine Funktion ein. Du siehst ihren Graphen, wählst einen Startwert und verfolgst jeden Schritt im Film. Weiter unten warten vier Forscheraufträge.</p>${TU('Gib eine Funktion ein. Überlege dir zuerst selbst einen guten Startwert. Prüfe ihn dann im Film.')}
+  <div class="karte erk ws"><h2 class="h2k">1. Funktion eingeben</h2><div class="feld" style="margin-top:12px"><label for="egt">Deine Funktion</label><div class="zeile"><span>f(x) =</span><input type="text" id="egt" class="egt" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="90" aria-describedby="egl"><button class="btn pri" data-egz>Graph zeigen</button></div></div>
+   <div class="zeile egtasten" role="group" aria-label="Zeichen einfügen">${[['x²','^2'],['x³','^3'],['hoch','^'],['√','sqrt('],['e hoch','e^('],['ln','ln('],['sin','sin('],['cos','cos('],['(','('],[')',')']].map(t=>`<button class="btn" data-ege="${t[1]}">${t[0]}</button>`).join('')}</div>
+   <p id="egl" style="margin-top:14px;min-height:27px"></p><div class="fb" id="egfb" role="status" hidden></div>
+   <div class="zeile" style="margin-top:14px"><span>Beispiele:</span>${EGB.map((t,q)=>`<button class="btn" data-egb="${q}">${t.replace(/-/g,'−')}</button>`).join('')}</div>
+   <p class="cap2" style="margin-top:14px">Schreibe x^4 für x⁴ und e^(2x), wenn alles in der Klammer im Exponenten stehen soll. sin und cos rechnen im Bogenmaß.</p></div>
+  <div class="karte erk ws" id="egg" style="margin-top:24px" hidden><h2 class="h2k" id="egh2" tabindex="-1">2. Startwert wählen</h2><p id="egh" style="margin:8px 0 14px"></p><div class="ws2"><div class="plot" id="egp"></div><div class="steuer"><p id="egn"></p>
+    <div class="feld"><label for="egs">Startwert (oder am Graphen ziehen)</label><div class="zeile"><span>${M(x0+o('='))}</span><input type="text" id="egs" inputmode="decimal"></div></div><button class="btn pri" data-egf>Film zeigen</button><div class="fb" id="egsfb" role="status" hidden style="margin-top:0"></div>
+    <div id="egvs"><p style="font-weight:600;font-size:15px;margin-bottom:6px">Startwert vorschlagen für</p><div class="zeile" id="egvb"></div></div><p class="cap2" id="egvt" role="status" hidden></p></div></div></div>
+  <div id="egv" style="margin-top:24px" hidden><h2 class="h2k" id="egvt2" tabindex="-1">3. Der Film zu deiner Funktion</h2><p id="egvh" style="margin:6px 0 14px"></p><div id="egfilm"></div><div class="fb" id="egr" role="status" hidden></div></div>
+  <div class="karte" style="margin-top:24px"><h2 class="h2k">Forscheraufträge</h2><p style="margin-top:4px">Die Seite erkennt am Ende des Films, ob du einen Auftrag geschafft hast.</p><div class="zeile" id="egab" role="group" aria-label="Forscherauftrag wählen" style="margin-top:14px"></div><div id="egat"></div></div>
+  <div class="nav"><button class="btn" data-go="ueben">Zu den Übungsaufgaben</button><button class="btn" data-go="test">Zum Selbsttest</button></div></section>`+
  `<section class="page" id="test" hidden><p class="pos">Abschluss</p><h1 tabindex="-1">Selbsttest</h1><p class="auftrag">Sieben Aufgaben zeigen dir, was du schon sicher kannst. Sie gehören zu den Stationen 1 bis 6, Station 7 kommt nicht vor. Du brauchst Papier und einen Taschenrechner.</p><p class="auftrag">Zu jeder Antwort bekommst du am Ende einen Tipp oder eine Begründung. Es gibt keine Note.</p>${TU('Löse alle sieben Aufgaben ohne Merkheft. Klicke dann ganz unten auf „Test auswerten“.')}
   ${TEST.map((t,q)=>`<div class="karte erk ws" id="t${q+1}"><p class="pos">Aufgabe ${q+1} von ${TEST.length}</p><h2 tabindex="-1" style="margin-bottom:10px">${t.titel}</h2>${t.html}
    <div class="tnach" id="tn${q+1}" hidden><div class="zeile"><button class="btn" data-tl="${q+1}" aria-expanded="false" aria-controls="tl${q+1}">Lösungsweg zeigen</button></div><div class="hl lese" id="tl${q+1}" hidden><h3>Lösungsweg</h3>${t.loesung}</div></div></div>`).join('')}
@@ -1356,25 +1389,25 @@ main.innerHTML=`<div class="page" id="start"></div>`+
   <div class="karte"><h2 class="ah">Zum Mitnehmen</h2><p>Alle Regeln stehen kurz im Merkheft und ausführlich im Regelaufschrieb. Beide kannst du ausdrucken.</p><div class="zeile" style="margin-top:14px"><button class="btn" data-heftauf>Merkheft öffnen</button><button class="btn" data-go="regeln">Regelaufschrieb öffnen</button></div></div></section>`;
 
 /* ---------- Navigation ---------- */
-const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===9?'Selbsttest':o.s===10?'Übungsaufgaben':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
-const hash=o=>o.s===8?'#/regeln':o.s===9?'#/test':o.s===10?'#/ueben':o.s?`#/${o.s}${STEPS[o.s]?'/'+o.k:''}`:'#/start';
+const ortName=o=>o.s===0?'Startseite':o.s===8?'Regelaufschrieb':o.s===9?'Selbsttest':o.s===10?'Übungsaufgaben':o.s===11?'Eigene Funktion':STEPS[o.s]?`Station ${o.s}, ${posName(o.s,o.k).replace(/ von .*/,'')}`:`Station ${o.s}`;
+const hash=o=>o.s===8?'#/regeln':o.s===9?'#/test':o.s===10?'#/ueben':o.s===11?'#/eigen':o.s?`#/${o.s}${STEPS[o.s]?'/'+o.k:''}`:'#/start';
 const geh=(s,k=0)=>{const z=hash({s,k});if(location.hash===z)zeige();else location.hash=z};
-function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};if(/^#\/test/.test(location.hash))return{s:9,k:0};if(/^#\/ueben/.test(location.hash))return{s:10,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d+))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:STEPS[s]?Math.min(STEPS[s].length,Math.max(1,+(m[2]||1))):0}}
+function lese(){if(/^#\/regeln/.test(location.hash))return{s:8,k:0};if(/^#\/test/.test(location.hash))return{s:9,k:0};if(/^#\/ueben/.test(location.hash))return{s:10,k:0};if(/^#\/eigen/.test(location.hash))return{s:11,k:0};const m=location.hash.match(/^#\/(\d)(?:\/(\d+))?/);if(!m||+m[1]<1||+m[1]>7)return{s:0,k:0};const s=+m[1];return{s,k:STEPS[s]?Math.min(STEPS[s].length,Math.max(1,+(m[2]||1))):0}}
 const roll={};
 function zeige(erst){
   roll[hash(ort)]=scrollY;$$('.film').forEach(f=>f._stopp&&f._stopp());
   const rueck=zurueck&&zurueck._geh;ort=lese();
   if(zurueck&&(rueck||hash(zurueck)===hash(ort)))zurueck=null;
-  $('#start').hidden=ort.s!==0;$('#leer').hidden=ort.s===0||!!STEPS[ort.s]||ort.s>7;$('#regeln').hidden=ort.s!==8;$('#test').hidden=ort.s!==9;$('#uebung').hidden=ort.s!==10;document.body.dataset.ansicht=ort.s===8?'regeln':'';
+  $('#start').hidden=ort.s!==0;$('#leer').hidden=ort.s===0||!!STEPS[ort.s]||ort.s>7;$('#regeln').hidden=ort.s!==8;$('#test').hidden=ort.s!==9;$('#uebung').hidden=ort.s!==10;$('#eigen').hidden=ort.s!==11;document.body.dataset.ansicht=ort.s===8?'regeln':'';
   const akey=STEPS[ort.s]?KY(ort.s,ort.k):0;KEYS.forEach(key=>$('#s'+key).hidden=key!==akey);
   if(akey){Z.letzte=akey;const st=stp(akey);const hn=[st.heft??[]].flat().filter(q=>!Z.frei.includes(q));if(hn.length){Z.frei.push(...hn);$('#heftneu').hidden=false;$('#live').textContent='Neu im Merkheft: '+hn.map(q=>HEFT[q][0]).join(', ');heftBauen()}if(st.auto)fertig(akey);sichern()}
   if(ort.s===0)startBauen();
   if(ort.s===8)regelnBauen();
   if(ort.s&&!STEPS[ort.s]&&ort.s<8)leerBauen();
   wegBauen();retBauen();wegZu(false);
-  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · ${posName(ort.s,ort.k)}</span><span class="kurz"> · ${posName(ort.s,ort.k).replace(' von ','/')}</span>`:ort.s===8?'Regelaufschrieb':ort.s===9?'Selbsttest':ort.s===10?'Übungsaufgaben':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
+  $('#wegbtn').innerHTML=akey?`Station ${ort.s}<span class="lang"> von 7 · ${posName(ort.s,ort.k)}</span><span class="kurz"> · ${posName(ort.s,ort.k).replace(' von ','/')}</span>`:ort.s===8?'Regelaufschrieb':ort.s===9?'Selbsttest':ort.s===10?'Übungsaufgaben':ort.s===11?'Eigene Funktion':ort.s?`Station ${ort.s} von 7`:'Dein Weg';
   document.title=(ort.s?ortName(ort)+' – ':'')+'Newton-Verfahren – Lernumgebung';
-  if(!erst){const h=$('h1',ort.s===0?$('#start'):akey?$('#s'+akey):ort.s===8?$('#regeln'):ort.s===9?$('#test'):ort.s===10?$('#uebung'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
+  if(!erst){const h=$('h1',ort.s===0?$('#start'):akey?$('#s'+akey):ort.s===8?$('#regeln'):ort.s===9?$('#test'):ort.s===10?$('#uebung'):ort.s===11?$('#eigen'):$('#leer'));h&&h.focus({preventScroll:true});scrollTo(0,rueck?roll[hash(ort)]||0:0)}
 }
 function fertig(k){
   if(!Z.fertig.includes(k)){Z.fertig.push(k);neuFertig=k;sichern();wegBauen();neuFertig=-1}
@@ -1391,7 +1424,8 @@ function wegBauen(){
    return `<li class="st ${a?'akt':f?'fertig':''}${fe?' mite':''}"><button class="s" data-go="${s}" ${a&&s!==3?'aria-current="page"':''}><span class="dot" aria-hidden="true">${f&&!a?'✓':s}</span><span class="tx">${t[0]}${t[4]?`<span class="vt">${t[4]}</span>`:''}</span></button>`+
    (a&&STEPS[s]?`<ol class="sub">${WEG[s].map(k=>{const z=k-1,n=NAMEN[s][z],d=Z.fertig.includes(KY(s,z+1)),e=d&&Z.erk.includes(KY(s,z+1)),c=ort.k===z+1;return `<li class="${c?'akt ':''}${d?'fertig ':''}${e?'mite ':''}${neuFertig===KY(s,z+1)?'neu':''}"><button class="s" data-go="${s}/${z+1}" ${c?'aria-current="step"':''}><span class="dot" aria-hidden="true">${d?'✓':''}</span><span class="tx">${n}${STEPS[s][z].v||e?`<span class="vt">${[STEPS[s][z].v?'Vertiefung':'',e?'mit Erklärung':''].filter(Boolean).join(', ')}</span>`:''}<span style="position:absolute;clip-path:inset(50%)">${d?' (bearbeitet)':' (offen)'}</span></span></button></li>`}).join('')}</ol>`:'')+`</li>`}).join('')+
   `<li class="st ${ort.s===9?'akt':testFertig()?'fertig':''}"><button class="s" data-go="test" ${ort.s===9?'aria-current="page"':''}><span class="dot" aria-hidden="true">${ort.s!==9&&testFertig()?'✓':'?'}</span><span class="tx">Selbsttest<span class="vt">Was kannst du schon?</span></span></button></li>
-  <li class="st ${ort.s===10?'akt':''}"><button class="s" data-go="ueben" ${ort.s===10?'aria-current="page"':''}><span class="dot" aria-hidden="true">+</span><span class="tx">Übungsaufgaben<span class="vt">Immer neue Zahlen</span></span></button></li></ol><div class="nach"><h2>Nachschlagen</h2><ul>
+  <li class="st ${ort.s===10?'akt':''}"><button class="s" data-go="ueben" ${ort.s===10?'aria-current="page"':''}><span class="dot" aria-hidden="true">+</span><span class="tx">Übungsaufgaben<span class="vt">Immer neue Zahlen</span></span></button></li>
+  <li class="st ${ort.s===11?'akt':''}"><button class="s" data-go="eigen" ${ort.s===11?'aria-current="page"':''}><span class="dot" aria-hidden="true">f</span><span class="tx">Eigene Funktion<span class="vt">Mit Film und Forscheraufträgen</span></span></button></li></ol><div class="nach"><h2>Nachschlagen</h2><ul>
    <li class="st"><button class="s" data-heftauf><span class="dot" aria-hidden="true">${IC.heft}</span><span class="tx">Merkheft<span class="vt">Kurz, neben der Aufgabe</span></span></button></li>
    <li class="st ${ort.s===8?'akt':''}"><button class="s" data-go="regeln" ${ort.s===8?'aria-current="page"':''}><span class="dot" aria-hidden="true">${IC.regel}</span><span class="tx">Regelaufschrieb<span class="vt">Ausführlich, mit Beispielen</span></span></button></li></ul></div>
   <div class="foot">Dein Lernstand wird nur in diesem Browser gespeichert.<br><button class="btn text" data-loesch>Lernstand löschen</button></div>`;
@@ -1411,7 +1445,7 @@ function startBauen(){
   <div class="karte"><h3>So arbeitest du</h3><ul class="liste"><li>allein und in deinem eigenen Tempo</li><li>mit Hilfen vom Denkanstoß bis zur Erklärung</li><li>mit Merkheft und Regelaufschrieb zum Nachschlagen</li></ul></div></div>
   <div class="zwei"><div class="karte"><h3>Das brauchst du</h3><ul class="liste"><li>Papier und Stift</li><li>Taschenrechner</li><li>Lineal</li><li>für den Podcast in Station 7: Internet und Kopfhörer</li></ul></div><div class="karte"><h3>Das solltest du schon kennen</h3><ul class="liste"><li>Ableitung als Steigung der Tangente (die Tangente frischst du in Station 2 kurz auf)</li><li>Produktregel und Kettenregel</li><li>die e-Funktion und den natürlichen Logarithmus ln</li></ul></div></div>
   <div class="nav" style="margin-top:28px"><button class="btn pri" data-go="${ls}/${lk}">${da?`Weiter bei ${ortName({s:ls,k:lk})}`:'Beginnen'}</button></div>
-  <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li><li><button data-go="ueben"><span class="dot" aria-hidden="true">+</span><span><strong>Übungsaufgaben</strong><small>Weiter üben mit immer neuen Zahlen</small></span><span class="min">jederzeit</span></button></li></ol>
+  <h2 style="margin-top:40px">Dein Weg</h2><ol class="startliste">${STATIONEN.map((t,q)=>`<li><button data-go="${q+1}"><span class="dot" aria-hidden="true">${q+1}</span><span><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="min">${q===6?'Vertiefung':''}</span></button></li>`).join('')}<li><button data-go="test"><span class="dot" aria-hidden="true">?</span><span><strong>Selbsttest</strong><small>Prüfen, was du schon sicher kannst</small></span><span class="min">Abschluss</span></button></li><li><button data-go="ueben"><span class="dot" aria-hidden="true">+</span><span><strong>Übungsaufgaben</strong><small>Weiter üben mit immer neuen Zahlen</small></span><span class="min">jederzeit</span></button></li><li><button data-go="eigen"><span class="dot" aria-hidden="true">f</span><span><strong>Eigene Funktion</strong><small>Selbst eine Funktion eingeben und das Verfahren im Film ansehen</small></span><span class="min">jederzeit</span></button></li></ol>
   <h2 style="margin-top:40px">Gut zu wissen</h2><p style="margin-top:8px"><strong>Hilfe</strong> findest du unter jeder Aufgabe, vom kleinen Denkanstoß bis zur vollständigen Erklärung. Du darfst sie immer nutzen.</p><p style="margin-top:8px"><strong>Häkchen</strong> im Lernweg zeigen, was du bearbeitet hast. Hast du vor der Lösung die Erklärung geöffnet, steht dort „mit Erklärung“. Löse dann „Kurz selbst probieren“, und der Schritt zählt als selbst gelöst. Die Hilfen 1 bis 3 ändern daran nichts.</p><p style="margin-top:8px"><strong>Deine Antworten</strong> bleiben in diesem Browser gespeichert. Mit „Schritt neu beginnen“ ganz unten löschst du die Antworten eines Schritts und kannst ihn noch einmal üben. Deine eigenen Texte bleiben dabei erhalten.</p><p style="margin-top:8px"><strong>Merkheft</strong> heißt der Knopf oben rechts. Dort sammeln sich deine Regeln in Kurzform. Deine Aufgabe bleibt dabei geöffnet.</p><p style="margin-top:8px"><strong>Regelaufschrieb</strong> findest du im Lernweg unter „Nachschlagen“. Dort stehen dieselben Regeln ausführlich und mit Beispielen. Auch er füllt sich von selbst.</p>
   <h2 style="margin-top:40px">Quellen</h2><ul class="liste" style="margin-top:8px"><li>G. Walz: Fixpunkte und Nullstellen. Klartext für Nichtmathematiker. Springer, 2021. ${ext('https://doi.org/10.1007/978-3-658-35577-7','Zum Buch')}</li><li>M. Neher: Numerische Mathematik. Eine anschauliche modulare Einführung. Springer, 2024. ${ext('https://doi.org/10.1007/978-3-662-68815-1','Zum Buch')}</li><li>Projekt MmF, Universität Wien: Arbeitsblatt Newtonsches Näherungsverfahren.</li><li>Podcast Modellansatz, Folge 084: Newton-Verfahren. R. Winkler im Gespräch mit G. Thäter, KIT, 2016. ${ext('https://modellansatz.de/newton-verfahren','Zur Folge')}</li><li>G. Scaramuzzo u. a.: Electrical impedance tomography monitoring in adult ICU patients. Critical Care 28, 377, 2024. ${ext('https://doi.org/10.1186/s13054-024-05173-x','Zum Artikel')}</li></ul><p class="cap2" style="margin-top:8px">Aus diesen Quellen stammen Ideen und Belege. Die Aufgaben, Texte und Bilder sind für diese Lernumgebung neu entstanden. Die Links brauchen Internet.</p></div>`;
   const c=t=>20*t*Math.exp(-.5*t);
@@ -1514,13 +1548,13 @@ document.addEventListener('click',e=>{
   if('link' in d){const von={...ort};heftZu(false);const[s,k]=d.link==='regeln'?[8,0]:d.link.split('/');if(hash({s:+s,k:+k||0})!==hash(ort))zurueck=zurueck||von;return geh(+s,+k||0)}
   if('ret' in d){const z=zurueck;zurueck._geh=true;return geh(z.s,z.k)}
   if('retzu' in d){zurueck=null;return retBauen()}
-  if('go' in d){zurueck=null;if(d.go==='start')return geh(0);if(d.go==='regeln')return geh(8);if(d.go==='test')return geh(9);if(d.go==='ueben')return geh(10);const[s,k]=d.go.split('/');return geh(+s,+k||(STEPS[+s]?1:0))}
+  if('go' in d){zurueck=null;if(d.go==='start')return geh(0);if(d.go==='regeln')return geh(8);if(d.go==='test')return geh(9);if(d.go==='ueben')return geh(10);if(d.go==='eigen')return geh(11);const[s,k]=d.go.split('/');return geh(+s,+k||(STEPS[+s]?1:0))}
   if('weiter' in d||'skip' in d){const[t,k]=nachK(+(d.weiter||d.skip));return geh(t,k)}
   if('zur' in d){const[t,k]=vorK(+d.zur);return geh(t,k)}
   if('loesch' in d){if(d.sicher){try{localStorage.removeItem(KEY)}catch(x){}location.hash='#/start';location.reload();return}d.sicher='1';b.textContent='Wirklich löschen? Hier noch einmal tippen.';return}
   if('neus' in d){if(!d.sicher){d.sicher='1';b.textContent='Antworten dieses Schritts löschen? Hier noch einmal tippen.';return}return schrittNeu(+d.neus)}
   if('h' in d){const box=b.closest('.hilfe'),q=+box.id.slice(1),z=+d.h,el=$(`#h${q}-${z}`),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.classList.remove('tipp');
-    if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3){if(q===900)return ubErk();if(!Z.fertig.includes(q)&&stp(q).mini)Z.erk.push(q);fertig(q)}}return}
+    if(auf){const nx=$(`[data-h="${z+1}"]`,box);if(nx){nx.disabled=false;nx.removeAttribute('title')}if(z===3){if(q===900)return ubErk();if(q>900)return egErk(q-901);if(!Z.fertig.includes(q)&&stp(q).mini)Z.erk.push(q);fertig(q)}}return}
   if('m' in d){const key=+d.m,v=zahl($('#m'+key).value),fb=$('#fm'+key),[,w,l,tol,tp]=stp(key).mini;if(v===null)return FB(fb,'hm','Noch keine Zahl','Gib deine Antwort als Zahl ein.');return (tol?Math.abs(v-w)<=tol+1e-9:pruefZahl(v,w)==='ok')?FB(fb,'ok','Richtig',l):pruefZahl(v,w)==='fast'?FB(fb,'hm','Fast richtig','Dein Rechenweg stimmt vermutlich, aber der Wert ist zu grob gerundet.'+TIPP('Rechne mit mehr Nachkommastellen und runde erst am Schluss so, wie es in der Aufgabe steht.')):FB(fb,'no','Noch nicht',TIPP(tp||'Geh die Erklärung oben Zeile für Zeile mit den neuen Zahlen durch.'))}
   if('est' in d||'emu' in d){const id=d.est||d.emu,el=$('#e'+id+('est' in d?'s':'m')),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.textContent=b.textContent.replace(auf?'zeigen':'ausblenden',auf?'ausblenden':'zeigen');if('est' in d)eigFrei(id);return}
   if('taus' in d)return testAus(true);
@@ -1528,6 +1562,7 @@ document.addEventListener('click',e=>{
   if('tl' in d){if(b.getAttribute('aria-expanded')==='false'){Object.keys(TA).forEach(id=>{if(id[0]===d.tl&&!TA[id].text&&!Z.test.erst[id])Z.test.erst[id]='no'});sichern()}const el=$('#tl'+d.tl),auf=el.hidden;el.hidden=!auf;b.setAttribute('aria-expanded',auf);b.textContent=auf?'Lösungsweg ausblenden':'Lösungsweg zeigen';return}
   if('tz' in d){const k=$('#t'+d.tz);k.scrollIntoView({block:'start',behavior:ruhig()?'auto':'smooth'});$('h2',k).focus({preventScroll:true});return}
   if('tneu' in d){if(!d.sicher){d.sicher='1';b.textContent='Alle Antworten löschen? Hier noch einmal tippen.';return}delete d.sicher;b.textContent='Test neu starten';return testNeu()}
+  if(['egz','egb','ege','egv','egf','ega'].some(t=>t in d))return egKlick(d,b);
   if('ub' in d){const von={...ort};ubStart(+d.ub);zurueck=von;return geh(10)}
   if('un' in d){ubStart(d.un==='w'?Z.ueb.wahl:+d.un);return ubFokus()}
   if('up' in d)return ubPruef();
@@ -2303,6 +2338,171 @@ $('#ubt').addEventListener('change',e=>ubStart(+e.target.value));
 $('#ube').addEventListener('change',e=>{Z.ueb.e=e.target.checked;ubStart(Z.ueb.wahl)});
 $('#uebung').addEventListener('input',e=>{if(e.target.id==='ubf'||e.target.name==='ubw'){Z.ueb.v=e.target.value;$('#ubfb').hidden=true;sichern()}});
 if(Z.ueb)ubBauen();else ubStart(0);
+
+/* ---------- Eigene Funktion ----------
+   Die Eingabe wird nie als Programm ausgeführt. egLies zerlegt sie in einen Baum, egWert rechnet daraus f und f′ zugleich (exakt mit Ableitungsregeln), egSatz setzt die Formel. */
+const EGF={sin:[Math.sin,Math.cos],cos:[Math.cos,x=>-Math.sin(x)],tan:[Math.tan,x=>1/Math.cos(x)**2],ln:[Math.log,x=>1/x],exp:[Math.exp,Math.exp],sqrt:[Math.sqrt,x=>.5/Math.sqrt(x)]};
+function egLies(roh){
+  const HOCH={'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9},bad=(t,x)=>{const e=Error(t);e.tipp=x;throw e};
+  let s=String(roh).toLowerCase().replace(/\s/g,'').replace(/^(f\(x\)|y)=/,'').replace(/=0$/,'').replace(/[−–]/g,'-').replace(/[·×]/g,'*').replace(/[:÷]/g,'/').replace(/(\d),(\d)/g,'$1.$2').replace(/[⁰¹²³⁴-⁹]+/g,m=>'^'+[...m].map(c=>HOCH[c]).join('')).replace(/√/g,'sqrt').replace(/wurzel/g,'sqrt').replace(/π/g,'pi');
+  if(!s)bad('Noch keine Funktion','Gib einen Term mit x ein, zum Beispiel x^3 - 3x + 1.');
+  if(s.length>80)bad('Der Term ist zu lang','Nimm eine kürzere Funktion mit höchstens 80 Zeichen.');
+  if(s.includes('='))bad('Hier steht eine Gleichung','Bringe zuerst alles auf eine Seite. Gib dann nur diese Seite ein.');
+  if(s.includes('|'))bad('Beträge kann diese Seite nicht lesen','Nimm eine Funktion ohne Betrag.');
+  if(/log|lg/.test(s))bad('Meinst du den natürlichen Logarithmus?','Schreibe dafür ln(x).');
+  const T=s.match(/\d+(?:\.\d+)?|sin|cos|tan|ln|exp|sqrt|pi|./g);let p=0;
+  const start=k=>k!==undefined&&(/^[\dxe(]/.test(k)||k==='pi'||k in EGF);
+  const sum=()=>{let a=prod();while(T[p]==='+'||T[p]==='-'){const t=T[p++];a={t,a,b:prod()}}return a};
+  const prod=()=>{let a=vz();for(;;){if(T[p]==='*'||T[p]==='/'){const t=T[p++];a={t,a,b:vz()}}else if(start(T[p]))a={t:'*',a,b:pot()};else return a}};
+  const vz=()=>T[p]==='-'?(p++,{t:'n',a:vz()}):T[p]==='+'?(p++,vz()):pot();
+  const pot=()=>{const a=atom();if(T[p]!=='^')return a;p++;return{t:'^',a,b:vz()}};
+  const atom=()=>{const k=T[p++];
+    if(k===undefined)bad('Der Term ist nicht zu Ende','Nach dem letzten Zeichen fehlt noch etwas, zum Beispiel eine Zahl.');
+    if(/^\d/.test(k))return{t:'z',v:+k,s:k.replace('.',',')};
+    if(k==='x'||k==='e'||k==='pi')return{t:k};
+    if(k==='('){const a=sum();if(T[p]!==')')bad(T[p]===undefined?'Eine Klammer ist noch offen':'Diese Stelle verstehe ich nicht',T[p]===undefined?'Ergänze am Ende eine schließende Klammer.':'Prüfe die Zeichen in der Klammer.');p++;return a}
+    if(k in EGF){const nm=k==='sqrt'?'√':k;if(T[p]!=='(')bad(`Nach ${nm} fehlt eine Klammer`,`Schreibe zum Beispiel ${k}(x).`);return{t:'f',f:k,a:atom()}}
+    if(k===')')bad('Eine Klammer passt nicht','Vor der schließenden Klammer fehlt etwas, oder es gibt eine zu viel.');
+    if(/^[a-zäöüß]$/.test(k))bad('Diesen Buchstaben kenne ich nicht','Die Variable heißt hier x. Erlaubt sind außerdem e, pi, sin, cos, tan, ln und sqrt.');
+    if('*/^+'.includes(k))bad('Zwei Rechenzeichen stehen nebeneinander','Zwischen zwei Rechenzeichen gehört eine Zahl oder ein x.');
+    bad('Dieses Zeichen kenne ich nicht','Benutze Zahlen, x, + − * / ^ und Klammern.')};
+  const r=sum();if(p<T.length)bad(T[p]===')'?'Eine Klammer ist zu viel':'Diese Stelle verstehe ich nicht',T[p]===')'?'Zähle die öffnenden und schließenden Klammern.':'Prüfe die Schreibweise. Beispiele stehen unter dem Feld.');
+  r.mehr=/\^-?\d+(\.\d+)?x/.test(s);return r}
+/* f und f′ an der Stelle x, als Paar gerechnet */
+const egWert=k=>{const a=k.a&&egWert(k.a),b=k.b&&egWert(k.b);switch(k.t){
+  case'z':return()=>[k.v,0];case'x':return x=>[x,1];case'e':return()=>[Math.E,0];case'pi':return()=>[Math.PI,0];
+  case'+':return x=>{const u=a(x),v=b(x);return[u[0]+v[0],u[1]+v[1]]};case'-':return x=>{const u=a(x),v=b(x);return[u[0]-v[0],u[1]-v[1]]};
+  case'n':return x=>a(x).map(v=>-v);case'*':return x=>{const u=a(x),v=b(x);return[u[0]*v[0],u[1]*v[0]+u[0]*v[1]]};
+  case'/':return x=>{const u=a(x),v=b(x);return[u[0]/v[0],(u[1]*v[0]-u[0]*v[1])/v[0]**2]};
+  case'^':return x=>{const u=a(x),v=b(x),y=u[0]**v[0];return[y,(v[1]?y*v[1]*Math.log(u[0]):0)+(u[1]&&v[0]?v[0]*u[0]**(v[0]-1)*u[1]:0)]};
+  case'f':{const[g,h]=EGF[k.f];return x=>{const u=a(x);return[g(u[0]),u[1]?h(u[0])*u[1]:0]}}}};
+const egSatz=k=>{const S=egSatz,kla=(c,w)=>w?kl(S(c)):S(c),summe=c=>'+-n'.includes(c.t),ziffer=c=>c.t==='z'||c.t==='^'&&c.a.t==='z';switch(k.t){
+  case'z':return n(k.s);case'x':return X;case'e':return i('e');case'pi':return i('π');
+  case'+':case'-':return S(k.a)+o(k.t==='+'?'+':'−')+kla(k.b,k.b.t==='n'||k.t==='-'&&'+-'.includes(k.b.t));
+  case'n':return o('−')+kla(k.a,summe(k.a));
+  case'*':{let l=k.a;while(l.t==='n'||l.t==='*')l=l.t==='n'?l.a:l.b;
+    const eng=l.t!=='/'&&(summe(k.b)||l.t==='z'&&!ziffer(k.b)&&k.b.t!=='/'||l.t==='x'&&k.b.t==='f');return kla(k.a,'+-'.includes(k.a.t))+(eng?'':o('·'))+kla(k.b,summe(k.b))}
+  case'/':return fr(S(k.a),S(k.b));
+  case'^':return sup(kla(k.a,!['z','x','e','pi'].includes(k.a.t)),S(k.b));
+  case'f':return k.f==='sqrt'?`<msqrt><mrow>${S(k.a)}</mrow></msqrt>`:k.f==='exp'?sup(i('e'),S(k.a)):`<mi>${k.f}</mi>`+kl(S(k.a))}};
+const egFkt=t=>{const b=egLies(t),w=egWert(b);return{f:x=>w(x)[0],d:x=>w(x)[1],ml:egSatz(b),mehr:b.mehr,x:JSON.stringify(b).includes('"x"')}};
+/* Nullstellen in [-R, R]: Vorzeichenwechsel, dazu Stellen, an denen der Graph die Achse nur berührt */
+function egNst(g,R){const L=[],h=R/1000,f=g.f,X0=[],Y=[];for(let q=-1000;q<=1000;q++){const x=q*R/1000;X0.push(x);Y.push(f(x))}
+  const halb=(F,a,b)=>{const s=F(a)>0;for(let q=0;q<80;q++){const c=(a+b)/2;if((F(c)>0)===s)a=c;else b=c}return(a+b)/2};
+  const dazu=w=>{w=Math.abs(w)<1e-11?0:w;if(!L.some(v=>Math.abs(v-w)<h*1e-3))L.push(w)};
+  const wechsel=(a,b)=>{const w=halb(f,a,b);if(Math.abs(f(w))<=Math.min(Math.abs(f(a)),Math.abs(f(b)))+1e-12)dazu(w)};
+  for(let q=0;q<=2000;q++){const a=X0[q],b=X0[q+1],u=Y[q],v=Y[q+1];
+    /* null heißt: sehr klein im Vergleich zu den Nachbarn. So gilt e^x weit links nicht als Nullstelle. */
+    const null0=z=>{const m=Math.max(...[Y[z-1],Y[z+1]].filter(isFinite).map(Math.abs));return m>0&&Math.abs(Y[z])<=1e-13*m};
+    if(null0(q)){dazu(a);continue}
+    if(q===2000||!isFinite(u)||!isFinite(v)||null0(q+1))continue;
+    if(u*v<0){wechsel(a,b);continue}
+    const m=g.d(a),k=g.d(b);if(m*k<0&&u*m<0){const e=halb(g.d,a,b),y=f(e);if(Math.abs(y)<1e-9*Math.max(Math.abs(u),Math.abs(v)))dazu(e);else if(isFinite(y)&&y*u<0){wechsel(a,e);wechsel(e,b)}}}
+  return L.sort((a,b)=>a-b)}
+/* Newton-Verfahren ab s. st: ziel, flach (f′ = 0), aus (f nicht definiert), kreis, weit, lang */
+function egLauf(g,s){const B=[s],MAX=10,geb=(st,m={})=>({st,B:B.slice(0,MAX+1),nges:B.length-1,letzt:B[B.length-1],...m});
+  if(!isFinite(g.f(s)))return{st:'undef'};if(Math.abs(g.f(s))<1e-12)return{st:'schon'};
+  for(let q=0;q<80;q++){const x=B[q],y=g.f(x),m=g.d(x);
+    if(!isFinite(y)||!isFinite(m))return geb('aus');
+    if(Math.abs(m)<=1e-12*Math.abs(y))return geb('flach');
+    const z=x-y/m;B.push(z);
+    if(Math.abs(z)>1e4)return geb('weit');
+    if(Math.abs(z-x)<5e-5&&z.toFixed(4)===x.toFixed(4)){let w=z;for(let j=0;j<60;j++){const e=g.f(w)/g.d(w);if(!isFinite(e)||Math.abs(e)<1e-14)break;w-=e}
+      if(isFinite(g.f(w))&&Math.abs(g.f(w))<1e-7&&Math.abs(w-z)<.01)return geb('ziel',{w})}
+    const j=B.slice(0,-2).findIndex(v=>Math.abs(v-z)<1e-9);if(j>=0&&Math.abs(z-x)>1e-3)return geb('kreis',{p:B.length-1-j,j})}
+  const r=B.slice(-20),w=r.every((v,q)=>!q||v>r[q-1])||r.every((v,q)=>!q||v<r[q-1]);return geb(w&&Math.abs(r[19]-r[0])>5?'weit':'lang')}
+/* Ausschnitt für die Stellen xs: Höhe nach den mittleren Funktionswerten, damit steile Stücke den Rest nicht plattdrücken */
+function egSicht(g,xs,ys=[]){let a=Math.min(...xs),b=Math.max(...xs);const r=Math.max(.35*(b-a),(3-(b-a))/2,.4);a-=r;b+=r;
+  const Y=[];for(let q=0;q<=200;q++){const y=g.f(a+(b-a)*q/200);if(isFinite(y))Y.push(y)}Y.sort((u,v)=>u-v);
+  let c=Math.min(0,...ys,Y[Math.floor(Y.length*.12)]??0),d=Math.max(0,...ys,Y[Math.floor(Y.length*.88)]??0);if(d-c<1e-6){c-=1;d+=1}const p=.16*(d-c);return[a,b,c-p,d+p]}
+/* Vorschlag: möglichst ganze Zahl neben w, die in drei bis sechs Schritten zu w führt */
+function egVorschlag(g,w){const K=[];for(const st of[1,2,10])for(let q=Math.ceil((w-2)*st);q<=(w+2)*st;q++)K.push([Math.abs(q/st-w)<.2?1:0,st,Math.abs(Math.abs(q/st-w)-.8),q/st]);
+  K.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);let not=null;
+  for(const[, , ,s]of K){const l=egLauf(g,s);if(l.st!=='ziel'||Math.abs(l.w-w)>1e-3||l.B.some(x=>Math.abs(x-w)>3))continue;if(l.nges>=3&&l.nges<=6)return s;if(not===null&&l.nges<=25)not=s}
+  return not}
+/* Forscheraufträge: bei = Beispiel aus Hilfe 4, das allein noch nicht als selbst gelöst zählt */
+const EGA=[
+ {t:'Bring das Verfahren zum Stillstand',f:'Finde eine Funktion und einen Startwert, bei denen es keinen nächsten Wert gibt.',ok:l=>l.st==='flach',bei:['x^3-3x+1',[1,-1]],
+  h:['Wann trifft eine Tangente die x-Achse nie?','Suche am Graphen eine Stelle, an der die Tangente waagerecht ist.',`Nimm ${M(f_(X)+o('=')+p3+o('−')+n(3)+X+o('+')+n(1))}. Leite ab und setze die Ableitung gleich null.`,
+   `<p>Die Ableitung ist null für x = 1 und x = −1:</p>${blk(fs_(X)+o('=')+n(3)+p2+o('−')+n(3)+o('=')+n(0))}<p>Bei x = 1 ist f(1) = −1 und f′(1) = 0. Die Tangente ist waagerecht und trifft die x-Achse nicht. Es gibt keinen nächsten Wert.</p>`]},
+ {t:'Lande bei einer entfernten Nullstelle',f:'Finde einen Startwert, der nicht zur nächstgelegenen Nullstelle führt.',ok:(l,N,s)=>l.st==='ziel'&&N.length>1&&N.some(w=>Math.abs(w-s)<Math.abs(l.w-s)-1e-3),bei:['x^3-3x+1',[.95]],
+  h:['Du brauchst eine Funktion mit mehreren Nullstellen. Wo zeigt eine Tangente weit weg?','Je flacher die Tangente ist, desto weiter weg trifft sie die x-Achse. Starte also knapp neben einem Hoch- oder Tiefpunkt.',`Nimm ${M(f_(X)+o('=')+p3+o('−')+n(3)+X+o('+')+n(1))}. Der Tiefpunkt liegt bei x = 1. Probiere Startwerte etwas links davon.`,
+   `<p>Bei 0,95 ist der Graph fast waagerecht:</p>${blk(x1+o('=')+n('0,95')+o('−')+Q('−0,9926','−0,2925')+o('≈')+n('−2,4436'))}<p>Von dort geht es weiter zu −1,8794. Die Nullstellen bei 0,3473 und 1,5321 liegen aber viel näher am Startwert.</p>`]},
+ {t:'Suche, wo es nichts zu finden gibt',f:'Finde eine Funktion ohne Nullstelle. Beobachte, was die Näherungen machen.',ok:(l,N)=>!N.length&&l.st!=='ziel',bei:['x^2+1',[2]],
+  h:['Welche Graphen treffen die x-Achse nie?','Verschiebe den Graphen einer Funktion, die du kennst, weit genug nach oben.',`Nimm ${M(f_(X)+o('=')+p2+o('+')+n(1))} und den Startwert 2. Achte auf die Vorzeichen der Näherungen.`,
+   `<p>${M(p2+o('+')+n(1))} ist immer mindestens 1, der Graph trifft die x-Achse nie. Ab 2 erhält man 2; 0,75; −0,2917; 1,5685; … Die Näherungen springen hin und her und nähern sich keiner Zahl. Das Verfahren meldet nicht von selbst, dass es keine Nullstelle gibt.</p>`]},
+ {t:'Lass die Näherungen im Kreis laufen',f:'Finde eine Funktion und einen Startwert, bei denen sich die Näherungen wiederholen.',ok:l=>l.st==='kreis',bei:['x^3-5x',[1,-1]],
+  h:['Einen solchen Fall kennst du aus Station 5, Schritt 2. Was war dort besonders?','Einfach ist ein Wechsel zwischen a und −a. Welche Graphen sehen links und rechts vom Ursprung gleich aus, wenn man sie um den Ursprung dreht?',`Nimm ${M(f_(X)+o('=')+p3+o('−')+n(5)+X)}. Setze die nächste Näherung von a gleich −a und löse nach a auf.`,
+   `<p>Die Bedingung lautet:</p>${blk(i('a')+o('−')+fr(sup(i('a'),n(3))+o('−')+n(5)+i('a'),n(3)+sup(i('a'),n(2))+o('−')+n(5))+o('=')+o('−')+i('a'))}<p>Daraus folgt a = 1 oder a = −1 (a = 0 ist selbst eine Nullstelle). Ab 1 erhält man 1, −1, 1, −1, …</p><p>Rechne genauso mit ${M(p3+o('−')+n(20)+X)}: Welcher Startwert passt dort? Bei ${M(p3+o('−')+n(10)+X)} kommt eine Wurzel heraus. Rundet man sie, verlassen die Näherungen den Kreis nach einigen Schritten.</p>`]}
+];
+let EG=null,egFilm=null;Z.eig={t:'',s:'',auf:{},wahl:0,erk:[],film:false,...Z.eig};
+const egPlot=new Plot($('#egp'),[-5,5,-5,5],p=>{if(!EG)return'';const g=EG.g,s=zahl(Z.eig.s),y=s===null?NaN:g.f(s);let t=p.curve(g.f);
+  if(isFinite(y))t+=p.line(s,0,s,y,'var(--axis)','stroke-dasharray="3 4" style="stroke-width:1.75"')+p.dot(s,y,'var(--naeh)');
+  EG.N.forEach((w,q)=>{const x=p.X(w),v=p.Y(0),o=g.f(w-.02*(p.view[1]-p.view[0]))>0;t+=`<path d="M${x} ${v-7}l7 7l-7 7l-7-7z" fill="var(--text)" stroke="#fff" stroke-width="1.5"/>`+p.txt(x+(o?11:-11),v-12,ABC[q],'var(--text)','text-anchor="middle" style="font-weight:700"')});
+  if(isFinite(y))t+=p.dot(s,0,'var(--naeh)')+p.txt(p.X(s),p.Y(0)+((y<0)!==EG.N.some(w=>Math.abs(p.X(w)-p.X(s))<34)?-14:37),p.sub('x',0),'var(--naeh)');return t},{pol:true,alt:'Graph deiner Funktion. Die Nullstellen stehen daneben als Text.'});
+function egVorschau(){const e=$('#egl');try{const g=egFkt($('#egt').value);e.innerHTML=`So lese ich deine Eingabe: ${M(f_(X)+o('=')+g.ml)}`+(g.mehr?`<br><strong>Achtung:</strong> Im Exponenten steht jetzt nur die Zahl. Soll auch das x hinein, setze eine Klammer, zum Beispiel e^(2x).`:'')}catch(x){e.textContent=$('#egt').value.trim()?'Die Formel erscheint hier, sobald der Term vollständig ist.':'Hier erscheint deine Funktion als Formel.'}}
+function egZeig(still){const fb=$('#egfb'),t=$('#egt').value;fb.hidden=true;Z.eig.t=t;
+  const weg=()=>{EG=null;$('#egg').hidden=true;$('#egv').hidden=true;egFilm&&egFilm._stopp();sichern()};let g;
+  try{g=egFkt(t)}catch(e){weg();if(!e.tipp)throw e;return FB(fb,'hm',e.message,TIPP(e.tipp))}
+  if(!g.x){weg();return FB(fb,'hm','Hier fehlt das x','Der Graph wäre eine waagerechte Gerade.'+TIPP('Gib einen Term ein, in dem x vorkommt.'))}
+  let R=10,N=egNst(g,10);if(!N.length){const M2=egNst(g,100);if(M2.length){N=M2;R=100}}
+  const da=[];for(let q=-200;q<=200;q++){const y=g.f(q/20);if(isFinite(y))da.push([q/20,y])}
+  if(!da.length&&!N.length){weg();return FB(fb,'hm','Hier gibt es nichts zu zeichnen','Zwischen −10 und 10 ist diese Funktion nirgends definiert.'+TIPP('Prüfe, ob unter der Wurzel oder im Logarithmus etwas Positives steht.'))}
+  if(da.length&&da.every(v=>Math.abs(v[1]-da[0][1])<1e-12)){weg();return FB(fb,'hm','Diese Funktion ist überall gleich','Der Graph ist eine waagerechte Gerade, alle Tangenten sind es auch.'+TIPP('Nimm eine Funktion, deren Werte sich ändern.'))}
+  const viele=N.length;if(viele>12)N=[...N].sort((a,b)=>Math.abs(a)-Math.abs(b)).slice(0,12).sort((a,b)=>a-b);
+  if(!still){Z.eig.s='';Z.eig.film=false}
+  EG={g,N,R};const min=da.length&&!N.length?da.reduce((a,b)=>Math.abs(b[1])<Math.abs(a[1])||Math.abs(b[1])===Math.abs(a[1])&&Math.abs(b[0])<Math.abs(a[0])?b:a)[0]:0;
+  egPlot.view=egSicht(g,N.length?N:[min-1.5,min+1.5]);const V=egPlot.view;if(N.length===1){V[0]-=.6;V[1]+=.6}
+  $('#egg').hidden=false;$('#egv').hidden=true;$('#egh').innerHTML=M(f_(X)+o('=')+g.ml);
+  $('#egn').innerHTML=N.length?`Zwischen ${de(-R)} und ${de(R)} ${viele===1?'gibt es eine Nullstelle':`finde ich ${viele} Nullstellen`}${viele>12?'. Markiert sind die zwölf, die am nächsten bei 0 liegen':''}. Lies am Graphen ab, wo sie ungefähr ${N.length===1?'liegt':'liegen'}.`:`Zwischen −100 und 100 finde ich keine Nullstelle. Du kannst trotzdem einen Startwert wählen und beobachten, was passiert.`;
+  $('#egvs').hidden=!N.length;$('#egvb').innerHTML=N.map((w,q)=>`<button class="btn" data-egv="${q}" aria-label="Startwert für Nullstelle ${ABC[q]} vorschlagen">${ABC[q]}</button>`).join('');
+  $('#egs').value=Z.eig.s;$('#egsfb').hidden=true;$('#egvt').hidden=true;egPlot.render();sichern()}
+const egStart=(v,still)=>{Z.eig.s=v;if(!still)$('#egs').value=v;Z.eig.film=false;$('#egsfb').hidden=true;egPlot.render();sichern()};
+const egNah=(N,s)=>N.reduce((a,b)=>Math.abs(b-s)<Math.abs(a-s)?b:a,N[0]);
+/* Was am Ende des Films steht: [Art, Titel, Text] */
+function egErgebnis(){const{l,N,g}=EG,s=l.B[0],e=l.B.length-1,lz=l.letzt,vor=l.nges>e?'Der Film zeigt zehn Schritte, danach geht es noch weiter. ':'';
+  if(l.st==='ziel'){const nah=N.length?egNah(N,s):l.w,flach=Math.abs(g.d(l.w))<1e-3;
+    return['ok',l.nges>e?'Nur langsam zum Ziel':'Angekommen',(l.nges>e?`Der Film zeigt zehn Schritte. Erst nach ${l.nges} Schritten ändern sich vier Nachkommastellen nicht mehr.`:`Nach ${l.nges===1?'einem Schritt':l.nges+' Schritten'} ändern sich vier Nachkommastellen nicht mehr.`)+` Die Nullstelle liegt bei x ≈ ${de(l.w)}.`
+      +(Math.abs(nah-l.w)>1e-3?`<p class="fbx">Sie ist nicht die Nullstelle, die deinem Startwert am nächsten liegt. Das wäre ${de(nah)}.</p>`:'')+(flach?'<p class="fbx">An dieser Nullstelle ist die Steigung 0. Deshalb kommt das Verfahren nur langsam voran. Mehr dazu steht in der Vertiefung „Doppelte Nullstelle“ in Station 5.</p>':'')+'<p class="fbx">Sicher ist das Ergebnis erst mit der Probe an den Rundungsgrenzen.</p>']}
+  const T={flach:['Das Verfahren bleibt stehen',`An der Stelle ${de(lz)} ist die Tangente waagerecht. Sie trifft die x-Achse nicht, es gibt keinen nächsten Wert.`],
+    aus:['Hier geht es nicht weiter',`Die Näherung ${de(lz)} liegt an einer Stelle, an der f nicht definiert oder nicht ableitbar ist.`],
+    kreis:['Die Näherungen laufen im Kreis',`Nach ${l.p} Schritten kommt derselbe Wert wieder: ${l.B.slice(l.j,l.j+l.p+1).map(v=>de(v)).join(' → ')}. Von da an wiederholt sich alles.`],
+    weit:['Die Näherungen laufen davon','Sie entfernen sich immer weiter und kommen zu keiner Nullstelle.'],
+    lang:['Die Näherungen kommen nicht zur Ruhe','Auch nach 80 Schritten nähern sie sich keiner Zahl.']}[l.st];
+  return['hm',T[0],vor+T[1]+(N.length?egVorschlag(g,egNah(N,s))===null?'<p class="fbx">Auch die Seite findet für diese Nullstelle keinen Startwert, der funktioniert.</p>':TIPP('Wähle einen Startwert, der näher an einer Nullstelle liegt.'):'<p class="fbx">Das passt dazu, dass die Suche keine Nullstelle gefunden hat.</p>')]}
+function egFilmAb(still){const fb=$('#egsfb'),s=zahl($('#egs').value);fb.hidden=true;Z.eig.s=$('#egs').value;
+  if(s===null)return FB(fb,'hm','Noch kein Startwert','Gib eine Zahl ein oder ziehe den Punkt am Graphen.');
+  if(Math.abs(s)>1000)return FB(fb,'hm','Der Startwert liegt sehr weit weg','Wähle eine Zahl zwischen −1000 und 1000.');
+  const{g,N}=EG,l=egLauf(g,s);
+  if(l.st==='undef')return FB(fb,'hm','Hier ist f nicht definiert',TIPP('Wähle eine Stelle, an der du den Graphen siehst.'));
+  if(l.st==='schon')return FB(fb,'hm','Das ist schon eine Nullstelle','Der Funktionswert ist hier 0, es bleibt nichts zu tun.'+TIPP('Wähle einen Startwert daneben.'));
+  EG.l=l;const B=l.B,nah=B.slice(1,3).filter(x=>Math.abs(x-s)<6),nst=l.st==='ziel'?l.w:N.length?egNah(N,s):null,xs=[s,...nah];if(nst!==null&&Math.abs(nst-s)<12)xs.push(nst);
+  const view=egSicht(g,xs,[g.f(s)]);let lab=null;for(const t of[.86,.76,.94,.14,.24,.5]){const x=view[0]+(view[1]-view[0])*t,y=g.f(x);if(y>view[2]+.12*(view[3]-view[2])&&y<view[3]-.12*(view[3]-view[2])){lab=[x,y];break}}
+  F.eig={f:g.f,d:g.d,view,nst:nst!==null&&nst>view[0]&&nst<view[1]?nst:null,B,st:l.nges<B.length?l.st:'lang',lab};
+  $('#egv').hidden=false;$('#egvh').innerHTML=`${M(f_(X)+o('=')+g.ml)} mit dem Startwert ${M(x0+o('=')+n(de(s)))}`;$('#egr').hidden=true;
+  if(!egFilm)egFilm=Film($('#egfilm'),{formel:true,start:s,eigen:egEnde});else egFilm._lade(s);
+  Z.eig.film=true;sichern();if(!still){$('#egvt2').focus({preventScroll:true});$('#egv').scrollIntoView({block:'start',behavior:ruhig()?'auto':'smooth'})}}
+function egEnde(){if(!EG||!EG.l)return;FB($('#egr'),...egErgebnis());const s=EG.l.B[0];
+  EGA.forEach((a,q)=>{if(Z.eig.auf[q]==='s'||!a.ok(EG.l,EG.N,s))return;const b=egFkt(a.bei[0]),gleich=[.3,1.7,-2.2].every(x=>Math.abs(b.f(x)-EG.g.f(x))<1e-9)&&a.bei[1].some(x=>Math.abs(x-s)<1e-9);
+    const neu=Z.eig.erk.includes(q)&&gleich?'e':'s';if(Z.eig.auf[q]===neu)return;Z.eig.auf[q]=neu;Z.eig.wahl=q;
+    $('#egr').innerHTML+=`<p class="fbx"><strong>Forscherauftrag ${q+1} geschafft:</strong> ${a.t}.</p>`;egAuf()});sichern()}
+function egAuf(){const E=Z.eig,q=E.wahl,a=EGA[q],k=901+q;
+  $('#egab').innerHTML=EGA.map((_,z)=>`<button class="btn" data-ega="${z}" aria-pressed="${z===q}">${E.auf[z]?'✓ ':''}Auftrag ${z+1}</button>`).join('');
+  $('#egat').innerHTML=`<h3 style="margin-top:18px">${a.t}</h3><p style="margin-top:4px">${a.f}</p>${E.auf[q]?`<p class="cap2" style="margin-top:8px">${E.auf[q]==='s'?'✓ Selbst gelöst':'✓ Mit dem Beispiel aus der Erklärung geschafft. Findest du ein eigenes Beispiel? Dann zählt der Auftrag als selbst gelöst.'}</p>`:''}
+  <div class="hilfe" id="h${k}">${chips(k)}${a.h.map((h,z)=>hkasten(k,z,z<3?`<p>${h}</p>`:h+'<p style="margin-top:10px">Suche danach ein eigenes Beispiel. Dann zählt der Auftrag als selbst gelöst.</p>')).join('')}</div>`}
+const egErk=q=>{if(!Z.eig.erk.includes(q)){Z.eig.erk.push(q);sichern()}};
+$('#egt').addEventListener('input',()=>{Z.eig.t=$('#egt').value;$('#egfb').hidden=true;egVorschau();sichern()});
+$('#egs').addEventListener('input',e=>egStart(e.target.value,true));
+ziehbar(egPlot,x=>{if(EG){const w=(egPlot.view[1]-egPlot.view[0])/egPlot.w,st=w>.05?1:w>.005?.1:.01;egStart(de(Math.round(x/st)*st,2))}});
+function egKlick(d,b){
+  if('egz' in d){egZeig();return EG&&$('#egh2').focus()}
+  if('egb' in d){$('#egt').value=EGB[+d.egb];egVorschau();return egZeig()}
+  if('ege' in d){const t=$('#egt'),a=t.selectionStart??t.value.length,e=t.selectionEnd??a;t.setRangeText(d.ege,a,e,'end');t.focus();return t.dispatchEvent(new Event('input',{bubbles:true}))}
+  if('egv' in d){const q=+d.egv,w=EG.N[q],s=egVorschlag(EG.g,w),t=$('#egvt');t.hidden=false;if(s!==null)egStart(de(s));
+    t.innerHTML=s===null?`Für ${ABC[q]} finde ich keinen Startwert, der funktioniert. Wähle selbst einen und schau im Film, woran es liegt.`:`Vorschlag für ${ABC[q]}: ${M(x0+o('=')+n(de(s)))}. Er liegt in der Nähe von ${ABC[q]}, und die Tangente ist dort nicht waagerecht: ${M(fs_(n(de(s)))+eqo(EG.g.d(s))+n(de(EG.g.d(s))))}.`;return}
+  if('egf' in d)return egFilmAb();
+  if('ega' in d){Z.eig.wahl=+d.ega;sichern();egAuf();return $(`[data-ega="${d.ega}"]`).focus()}}
+$('#egt').value=Z.eig.t;egVorschau();egAuf();if(Z.eig.t.trim()){const film=Z.eig.film;egZeig(true);if(EG&&film&&Z.eig.s)egFilmAb(true)}
 
 /* ---------- Selbsttest auswerten ---------- */
 const tPlot2=new Plot($('#pt2'),[-.7,7.1,-2.4,9.8],p=>{const f=x=>x*x/4-1,aus=Z.test.aus;

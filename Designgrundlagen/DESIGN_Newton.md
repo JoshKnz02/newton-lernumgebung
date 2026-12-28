@@ -249,6 +249,7 @@ Der Vorwissen-Check ist der erste Schritt nach „Beginnen“.
 - Auch die Eingaben in den Stationen werden gespeichert. Beim Laden werden richtig gelöste Teile noch einmal geprüft, damit Rückmeldungen und Zeichnungen zurückkommen. Falsche Antworten stehen wieder im Feld, aber ohne Rückmeldung. Startwerte von Film und Bildern werden nicht gespeichert.
 - „Schritt neu beginnen“ löscht nach einer Rückfrage die Antworten und den Haken eines Schritts. Eigene Texte bleiben erhalten.
 - Übungsaufgaben entstehen aus einer Startzahl, nur sie wird gespeichert. Eine Aufgabe erscheint erst, wenn sie gut lösbar ist: höchstens sechs Schritte, eindeutige Nullstelle im genannten Bereich, sicheres Runden, eindeutige Probe.
+- **Eigene Funktion:** Die Eingabe wird zerlegt und nie als Programmcode ausgeführt. Die Seite zeigt immer als Formel, wie sie die Eingabe versteht. f′ wird mit den Ableitungsregeln berechnet, nicht angenähert. Der Film zeigt höchstens zehn Schritte, gerechnet werden bis zu 80. Liegt eine Näherung außerhalb des Bildes, wird der Ausschnitt größer.
 - **Überschriften:** Seitentitel h1, darunter immer h2, dann h3. Keine Ebene überspringen. `.h2k` ist eine h2 in der Größe einer h3.
 - **Zu prüfen:** Auf dem iPad öffnet sich eine lokale HTML-Datei möglicherweise nur in einer Vorschau ohne volle Funktion. Für Schüler ist deshalb der Weblink der Hauptzugang, die Datei dient der Abgabe und Desktop-Nutzung.
 

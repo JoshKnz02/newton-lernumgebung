@@ -235,6 +235,14 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - Jede Aufgabe hat vier Hilfen, Tipps zu typischen Fehlern und nach der Lösung eine Begründung. Wer die Erklärung öffnet, bekommt den Hinweis, es mit einer neuen Aufgabe allein zu versuchen.
 - Der Selbsttest behält feste Aufgaben. Nach der Auswertung führt „Neue Aufgaben dazu“ zur passenden Art, wo es eine gibt.
 
+**Eigene Funktion (eigene Seite `#/eigen`):** Die Lernenden geben selbst eine Funktion ein, sehen den Graphen, wählen einen Startwert und verfolgen das Verfahren im Film.
+
+- **Erst selbst denken:** Die Seite nennt nur die Zahl der Nullstellen und markiert sie im Graphen (A, B, C). Einen Startwert schlägt sie erst auf Knopfdruck vor.
+- **Am Ende des Films** steht, was passiert ist: angekommen, stehen geblieben, im Kreis, davongelaufen, außerhalb des Definitionsbereichs oder ohne Ruhe.
+- **Vier Forscheraufträge** mit je vier Hilfen: Stillstand, entfernte Nullstelle, keine Nullstelle, Kreislauf. Die Seite erkennt die Lösung selbst. Das Beispiel aus der Erklärung zählt erst mit einem eigenen Beispiel als selbst gelöst.
+- **Bewusst getrennt von den Stationen**, damit sie den Lernenden dort nicht das Rechnen abnimmt.
+- **Grenzen:** Gesucht wird von −10 bis 10, ohne Fund bis ±100. Sehr eng benachbarte Nullstellen kann die Suche übersehen. Beträge und Parameter sind nicht vorgesehen.
+
 **Umsetzung (eigene Seite `#/test`, von Anfang an erreichbar):**
 
 | Aufgabe | Lernziel | Inhalt | Lösung |
