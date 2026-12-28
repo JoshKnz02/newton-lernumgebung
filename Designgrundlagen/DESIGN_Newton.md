@@ -1,6 +1,6 @@
 # Design-Ergänzung: Lernumgebung Newton-Verfahren
 
-Version 0.4 · 27.12.2026 · ergänzt DESIGN.md 1.2
+Version 0.5 · 28.12.2026 · ergänzt DESIGN.md 1.2
 
 Änderungen in 0.4 nach der Rückmeldung aus der Gruppe: automatischer Zoom in allen Bildern, in denen Näherungen zusammenrücken (§7.3), Startseite ohne Ratenkauf (§10), Graph als Band beim Heranzoomen (§7.3).
 
@@ -62,7 +62,7 @@ Grundregel: **Nachschauen verlässt nie die Aufgabe.**
 
 - **Eine Linie** verbindet die Stationen. Nur die aktuelle Station ist aufgeklappt und zeigt ihre Schritte.
 - **Ein Schritt je Ansicht.** So entsteht keine lange Scrollseite. Ein Schritt enthält einen Auftrag und eine Darstellung.
-- **Zustände:** bearbeitet (Haken), aktuell (gefüllter Punkt), offen (leerer Kreis), jeweils auch als Text für Vorleseprogramme. „Bearbeitet“ sagt nichts über richtig oder falsch.
+- **Zustände:** bearbeitet (Haken), mit Erklärung erledigt (Haken im gestrichelten Kreis und der Text „mit Erklärung“), aktuell (gefüllter Punkt), offen (leerer Kreis), jeweils auch als Text für Vorleseprogramme. Eine Station ist gestrichelt, wenn mindestens ein Kernschritt mit Erklärung erledigt wurde.
 - **Kern und Vertiefung:** Vertiefungen zweigen seitlich vom Weg ab und tragen das Wort „Vertiefung“. „Weiter“ folgt immer dem Kernweg; die Vertiefung ist ein zweiter, weißer Button. Umgesetzt ab Station 4: Vertiefungen stehen im Lernweg hinter den Kernschritten, heißen „Vertiefung 1 von 3“ statt „Schritt 7“ und zählen nicht für den Haken der Station. Jede Vertiefung bietet einen Rückweg zum Hauptweg.
 - **Freier Zugang:** Alle Stationen sind anklickbar. Wer vorspringt, sieht einen Hinweis, worauf die Station aufbaut.
 - **Tablet hochkant und Smartphone:** Statt der Leiste steht oben ein schmaler Balken „Station 3 von 7 · Schritt 2 von 5“. Antippen öffnet den Lernweg.
@@ -98,7 +98,7 @@ Jeder Schritt endet gleich:
 
 Beispiel: „Die Tangente trifft die x-Achse näher an der Nullstelle.“ → „Bisher hast du das abgelesen. Jetzt berechnen wir die Stelle genau.“ → „Weiter: Formel herleiten“
 
-Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Lesen der Erklärung. Ein dezentes „Schritt überspringen“ ist immer vorhanden. Es gibt keine automatische Weiterleitung.
+Die Karte erscheint nach der bearbeiteten Aufgabe oder nach dem Öffnen der Erklärung. Wurde die Erklärung (Hilfe 4) vorher geöffnet, heißt sie „Mit Erklärung erledigt“ und sagt, wie der Schritt noch als selbst gelöst zählt: „Kurz selbst probieren“ richtig lösen. Der Ton bleibt freundlich, denn Hilfen sind erlaubt. Die Hilfen 1 bis 3 ändern nichts. Ein dezentes „Schritt überspringen“ ist immer vorhanden. Es gibt keine automatische Weiterleitung.
 
 ## 6. Hilfen
 
@@ -246,6 +246,8 @@ Der Vorwissen-Check ist der erste Schritt nach „Beginnen“.
 
 - Eine HTML-Datei mit eingebetteten Schriften, Formeln und eigenen Applets.
 - Der Lernstand wird nur im Browser des Geräts gespeichert. „Lernstand löschen“ ist vorhanden, auch wegen gemeinsam genutzter Schulgeräte. Ohne Speicherung bleibt alles bedienbar.
+- Auch die Eingaben in den Stationen werden gespeichert. Beim Laden werden richtig gelöste Teile noch einmal geprüft, damit Rückmeldungen und Zeichnungen zurückkommen. Falsche Antworten stehen wieder im Feld, aber ohne Rückmeldung. Startwerte von Film und Bildern werden nicht gespeichert.
+- „Schritt neu beginnen“ löscht nach einer Rückfrage die Antworten und den Haken eines Schritts. Eigene Texte bleiben erhalten.
 - **Zu prüfen:** Auf dem iPad öffnet sich eine lokale HTML-Datei möglicherweise nur in einer Vorschau ohne volle Funktion. Für Schüler ist deshalb der Weblink der Hauptzugang, die Datei dient der Abgabe und Desktop-Nutzung.
 
 ## 12. Zusätzliche Abnahmekriterien

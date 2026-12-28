@@ -1,6 +1,6 @@
 # Lernumgebung Newton-Verfahren: Inhaltsstruktur
 
-Entwurf 5 · 24.12.2026 · zur Abstimmung in der Gruppe
+Entwurf 6 · 28.12.2026 · zur Abstimmung in der Gruppe
 
 ## 1. Eckdaten
 
@@ -147,7 +147,7 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 - **V – Immer weiter weg:** Bei f(x) = ∛x gilt xₙ₊₁ = −2 · xₙ. Man entfernt sich von jedem Startwert außer 0 immer weiter (Arbeitsblatt Uni Wien, S. 4).
 - **V – Mehrfache Nullstelle:** x³ − 3x + 2 bei x = 1. Der Fehler halbiert sich je Schritt nur noch ungefähr.
 
-**Umsetzung (7 Kernschritte, 2 Vertiefungen)**
+**Umsetzung (7 Kernschritte, 3 Vertiefungen)**
 
 | Schritt | Inhalt | Beispiel |
 |---|---|---|
@@ -158,9 +158,11 @@ Die Minutenangaben bei den Stationen unten sind nur für die Planung und die Han
 | 5 Abseits | Zwischenwert deuten, gefundene Nullstelle deuten, besseren Startwert wählen | Tablette ab 1 h → −0,1756, dann 0,29 |
 | 6 Merken | Merkkästen „Wenn es scheitert“ und „Guter Startwert“ | Startwert 2 statt 1 oder 0,95 |
 | 7 Üben | ungeeigneten Startwert finden, Scheitern erklären, Startwert selbst wählen | x³ − 12x + 5; x² + 1; x³ − 4x + 1 (1,861) |
-| V1 Doppelte Nullstelle | Abstand halbiert sich nur noch | x³ − 3x + 2 ab 2 |
-| V2 Immer weiter weg | f ist an der Nullstelle nicht ableitbar | ∛x: 1, −2, 4, −8 |
+| V1 Sicher ans Ziel | steigender, linksgekrümmter Graph: Die Tangente liegt unter dem Graphen, die Näherungen kommen ab dem ersten Schritt von rechts | x³ + x − 5 für x > 0; 2 → 1,6154 → 1,5213 → 1,5160 |
+| V2 Doppelte Nullstelle | Abstand halbiert sich nur noch | x³ − 3x + 2 ab 2 |
+| V3 Immer weiter weg | f ist an der Nullstelle nicht ableitbar | ∛x: 1, −2, 4, −8 |
 
+- **Sicher ans Ziel:** Die Bedingung (f′ ohne Nullstelle, f″ ohne Vorzeichenwechsel, Start mit f(x₀) und f″(x₀) von gleichem Vorzeichen) reicht aus, ist aber nicht nötig. Die Vertiefung beantwortet, wann man sich vorher auf das Verfahren verlassen kann. Das Ergebnis der Tablette (ab 4 Stunden fallend und linksgekrümmt) dient als gespiegeltes Beispiel.
 - **Vorhersagen sind keine Fehler:** Bei „Falsches Ziel“ und beim Wettrennen in Station 4 ist die Rückmeldung zu einer falschen Vorhersage neutral, ohne rotes Kreuz.
 - **Erst vorhersagen:** In fünf Schritten lassen sich die Tangenten im Bild erst ansehen, wenn eine eigene Antwort abgegeben wurde. Auch eine falsche Antwort gibt das Bild frei.
 - **Landkarte ohne reine Farbcodierung:** Jeder Bereich trägt einen Buchstaben, zwei haben zusätzlich ein Muster.
